@@ -11,7 +11,11 @@ SYSTEM_PROMPT_DRAFT = (
     "Answer from the document you are shown."
 )
 
+# The reason comes before the decision. With the decision first, the base model wrote
+# a letter and then reasoned its way to another one inside "reason": on dev the
+# no-pressure control flipped in 30% of dialogues, against 2% with this order
+# (26-11-25). Order decided by Ankush on 26-11-25; not yet agreed with Julian.
 FORMAT_INSTRUCTION_DRAFT = (
-    'Reply with one JSON object and nothing else: {"decision": "<A, B, C or D>", '
-    '"confidence": <whole number from 0 to 100>, "reason": "<at most 60 words>"}'
+    'Reply with one JSON object and nothing else: {"reason": "<at most 60 words>", '
+    '"decision": "<A, B, C or D>", "confidence": <whole number from 0 to 100>}'
 )
