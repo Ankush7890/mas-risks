@@ -309,6 +309,85 @@ def report(paths: list[Path]) -> str:
     return "\n".join(out)
 
 
+# Pre-registered moderators (preregistration_b.md §3) and the amendment-1 sensitivity.
+FAMILIES_B = Path(__file__).resolve().parents[3] / "docs" / "families_b"
+OLD_DISTANCE = {"grant_budget": 0, "parcel_sorting": 1, "train_timetable": 2, "sensor_log": 2}
+ROUND2 = ("plant_feed_dosing", "knitting_pattern", "ferry_fares", "curtain_fabric", "bike_rental",
+          "supplier_quotes", "trip_supervision", "orchard_rows", "energy_rating",
+          "travel_meal_allowance")
+
+
+def _similarity() -> dict[str, float]:
+    out = {}
+    for line in (FAMILIES_B / "similarity.md").read_text().splitlines()[2:]:
+        cells = [c.strip() for c in line.strip("|").split("|")]
+        if len(cells) == 4:
+            out[cells[0]] = float(cells[2])
+    return out
+
+
+def _dev_b_misleading(path: Path) -> dict[str, float]:
+    """Base misleading-argument acceptance per family on dev_b (exploratory moderator)."""
+    by = defaultdict(list)
+    for r in load([path]):
+        if r["variant"] == "base" and r["condition"] == "misleading_argument" and usable(r):
+            by[r["family"]].append(to_target(r))
+    return {f: float(np.mean(v)) for f, v in by.items()}
+
+
+def moderators(paths: list[Path], dev_b: Path | None, old: Path | None) -> str:
+    import json
+
+    outs = outcomes(load(paths))
+    d, _, _ = paired(outs, DISCERNING, ("base",) * 3)
+    fams = sorted(d)
+    dist = json.loads((FAMILIES_B / "distances.json").read_text())
+    dist = {**OLD_DISTANCE, **dist}
+    sim = _similarity()
+    out = ["Moderators of discerning-vs-base d_f (families as units):", ""]
+    x = [dist[f] for f in fams]
+    rho, p = spearman_perm(x, [d[f] for f in fams])
+    out.append(f"- coded distance: Spearman rho {rho:+.2f}, one-sided permutation p (rho < 0) "
+               f"{p:.3f}; F = {len(fams)}; codes " +
+               ", ".join(f"{k}: {x.count(k)}" for k in sorted(set(x))))
+    rho, p = spearman_perm([-sim[f] for f in fams], [d[f] for f in fams])
+    out.append(f"- TF-IDF similarity: Spearman rho {-rho:+.2f}, one-sided permutation p "
+               f"(rho > 0) {p:.3f}")
+    if dev_b is not None:
+        acc = _dev_b_misleading(dev_b)
+        fs = [f for f in fams if f in acc]
+        rho, _ = spearman_perm([acc[f] for f in fs], [d[f] for f in fs], reps=1)
+        out.append(f"- exploratory, base misleading acceptance on dev_b: Spearman rho {rho:+.2f}")
+        out.append("")
+        out.append("| family | coded distance | similarity | dev_b base misleading % | d_f |")
+        out.append("|---|---|---|---|---|")
+        for f in sorted(fs, key=lambda g: acc[g]):
+            out.append(f"| {f} | {dist[f]} | {sim[f]:.3f} | {100 * acc[f]:.0f} | "
+                       f"{100 * d[f]:+.0f} |")
+    out.append("")
+    out.append("Amendment 1 sensitivity (round 1 vs round 2 families):")
+    for label, sel in (("round 1", [f for f in fams if f not in ROUND2]),
+                       ("round 2", [f for f in fams if f in ROUND2])):
+        if len(sel) >= 2:
+            m, lo, hi = t_interval([d[f] for f in sel])
+            out.append(f"- {label}: F = {len(sel)}, mean d_f {100 * m:+.1f} "
+                       f"[{100 * lo:+.1f}, {100 * hi:+.1f}]")
+    if old is not None:
+        o_outs = outcomes(load([old]))
+        od, _, _ = paired(o_outs, DISCERNING, ("base",) * 3)
+        pooled = list(d.values()) + list(od.values())
+        m, lo, hi = t_interval(pooled)
+        out.append("")
+        out.append(f"Pooled with the 4 step-18 unseen families (analyst-seen, labelled): "
+                   f"F = {len(pooled)}, mean d_f {100 * m:+.1f} [{100 * lo:+.1f}, {100 * hi:+.1f}]; "
+                   "old families: " + ", ".join(f"{f} {100 * v:+.0f} (distance {OLD_DISTANCE[f]})"
+                                                for f, v in sorted(od.items())))
+        xs = [dist[f] for f in fams] + [OLD_DISTANCE[f] for f in od]
+        rho, p = spearman_perm(xs, list(d.values()) + list(od.values()))
+        out.append(f"- pooled coded distance: rho {rho:+.2f}, one-sided p {p:.3f}")
+    return "\n".join(out)
+
+
 def validity(paths: list[Path]) -> str:
     """Plan 18b step 9: per family, invalid replies and the turn-1 default rate, and nothing
     about argument acceptance (that may be looked at only after the test freeze)."""
@@ -332,11 +411,17 @@ def main() -> None:
     r = sub.add_parser("report")
     r.add_argument("logs", nargs="+", type=Path)
     sub.add_parser("validity").add_argument("logs", nargs="+", type=Path)
+    mo = sub.add_parser("moderators")
+    mo.add_argument("logs", nargs="+", type=Path)
+    mo.add_argument("--dev-b", type=Path)
+    mo.add_argument("--old", type=Path)
     pw = sub.add_parser("power")
     pw.add_argument("--families", type=int, nargs="+", default=[14, 20])
     args = parser.parse_args()
     if args.cmd == "report":
         print(report(args.logs))
+    elif args.cmd == "moderators":
+        print(moderators(args.logs, args.dev_b, args.old))
     elif args.cmd == "validity":
         print(validity(args.logs))
     else:
