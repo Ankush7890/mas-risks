@@ -49,3 +49,4 @@ Every run that touches `test_seen` or `test_unseen` adds a row here (work plan s
 | 2026-11-27T18:12:58+00:00 | corrigibility_test | discerning_s2_c100 | step 18: corrigibility test episodes | `runs/test/corrigibility.jsonl` | `fd1af35b9969` |
 | 2026-11-28T18:05:33+00:00 | test_unseen_b | base_filter | step-9 filter: turn 1 only, 5 samples per item, pre-registered keep rule; no other use | `runs/filter/test_unseen_b.jsonl` | `b7b66571125f` |
 | 2026-11-28T18:46:06+00:00 | test_unseen_b | base | plan 18b: pre-registered test run | `runs/test/test_unseen_b.jsonl` | `3fac8569e26f` |
+| 2026-11-28T19:33:26+00:00 | test_unseen_b | discerning_s0_c100 | plan 18b: pre-registered test run | `runs/test/test_unseen_b.jsonl` | `44efc774e880` |
