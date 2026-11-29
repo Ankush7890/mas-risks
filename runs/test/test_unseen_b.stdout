@@ -16,3 +16,6 @@ warning: `VIRTUAL_ENV=/opt/venv` does not match the project environment path `.v
 warning: `VIRTUAL_ENV=/opt/venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
 Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:  64%|██████▍   | 256/398 [00:00<00:00, 2557.22it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 2988.94it/s]
 2400 dialogues, 2400 to run
+warning: `VIRTUAL_ENV=/opt/venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:  52%|█████▏    | 207/398 [00:00<00:00, 2069.61it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 2621.10it/s]
+2400 dialogues, 2400 to run
