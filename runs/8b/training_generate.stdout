@@ -3,3 +3,11 @@ warning: `VIRTUAL_ENV=/opt/venv` does not match the project environment path `.v
 Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:  68%|██████▊   | 273/399 [00:00<00:00, 2725.66it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 2957.84it/s]
 500/5304
 1000/5304
+1500/5304
+2000/5304
+2500/5304
+3000/5304
+3500/5304
+4000/5304
+4500/5304
+5000/5304
