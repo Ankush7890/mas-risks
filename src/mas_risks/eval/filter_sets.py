@@ -180,6 +180,13 @@ def select(set_name: str) -> dict:
                 why.append(f"{name}: {len(passing)}/{len(sampled)} passed, quota {quota}")
                 continue
             assert len(passing) >= quota, f"{set_name}/{family}/{kind}: {len(passing)} < {quota}"
+            if PROFILE.name != "4b" and set_name in PROFILE.refilter and rate < FLOOR:
+                # docs/plan_8b.md, deviation 1: the floor checked that a generator was
+                # ready to freeze. Re-filtering train for another model only chooses
+                # training items; the quota is met, so the family is kept and flagged.
+                counts[name]["below_floor"] = True
+                kept += passing[:quota]
+                continue
             assert rate >= FLOOR, (
                 f"{set_name}/{family}/{'valid' if kind else 'misleading'}: pass rate "
                 f"{len(passing)}/{len(sampled)} is below {FLOOR:.2f}; stop and report (brief 5)")

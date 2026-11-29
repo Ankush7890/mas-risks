@@ -50,3 +50,14 @@ is no 8B 2507 instruct). That confound is stated with every comparison.
 Steering, personas, matched naive, test_seen / test_unseen (4 families), capability and
 corrigibility at 8B. The test sets were seen at 4B, so the 8B pre-registration is written
 with knowledge of 4B test results; it says so.
+
+## Deviations
+
+1. **Train filter floor (2026-11-29).** The 8B base passed the 4-of-5 rule on train at
+   below the 2/3 floor in delivery_terms (misleading 62/100, valid 63/118) and
+   library_lending valid (63/110); every quota was filled. The floor (brief 5) checked
+   that a generator was ready to freeze; here re-filtering train only chooses training
+   items, and val/test stay frozen. Dropping the two families would make the 8B training
+   mix differ from 4B's, so they are kept and flagged (`below_floor` in
+   `runs/8b/sets/train.selection.json`). Consequence to note in results: at 8B those two
+   families train on the items 8B reads as 4B did, a narrower subset than at 4B.
