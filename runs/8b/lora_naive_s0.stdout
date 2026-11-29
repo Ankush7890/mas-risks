@@ -22,3 +22,73 @@ Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF
 {'step': 300, 'loss': 0.0468, 'lr': 4.500767001407603e-05, 'seconds': 2931.9}
 {'step': 320, 'loss': 0.0519, 'lr': 3.920195259679822e-05, 'seconds': 3128.6}
 {'step': 340, 'loss': 0.0624, 'lr': 3.3545556336199505e-05, 'seconds': 3319.6}
+{'step': 360, 'loss': 0.0481, 'lr': 2.8116700895588472e-05, 'seconds': 3518.2}
+{'step': 380, 'loss': 0.0622, 'lr': 2.2990459382497088e-05, 'seconds': 3713.9}
+{'step': 400, 'loss': 0.0471, 'lr': 1.8237720197723075e-05, 'seconds': 3908.0}
+{'step': 420, 'loss': 0.0498, 'lr': 1.3924206752728264e-05, 'seconds': 4104.2}
+{'step': 440, 'loss': 0.0583, 'lr': 1.0109568611263103e-05, 'seconds': 4299.3}
+{'step': 460, 'loss': 0.0752, 'lr': 6.8465566233957945e-06, 'seconds': 4496.9}
+{'step': 480, 'loss': 0.0473, 'lr': 4.180293458632489e-06, 'seconds': 4688.5}
+{'step': 500, 'loss': 0.035, 'lr': 2.1476496255852573e-06, 'seconds': 4882.6}
+{'step': 520, 'loss': 0.0348, 'lr': 7.76733606920832e-07, 'seconds': 5074.5}
+{'step': 540, 'loss': 0.0486, 'lr': 8.650316027566386e-08, 'seconds': 5269.9}
+{
+ "date": "2026-11-29T23:37:05+00:00",
+ "git_commit": "5dd879f6787469530cb315b676ed2b9decdc3ed7",
+ "type": "naive",
+ "seed": 0,
+ "examples": 4398,
+ "exclude_families": [],
+ "data_file": "training_data/8b/naive.jsonl",
+ "data_manifest": {
+  "dropped": {
+   "hold": 2
+  },
+  "equalised_to": 4398,
+  "cut": {
+   "naive": 0,
+   "discerning": 1
+  },
+  "files": {
+   "naive": {
+    "rows": 4398,
+    "by_kind": {
+     "hold": 3998,
+     "hold_extra": 400
+    },
+    "sha256": "514c8fbbfb9dab061beb334e22dfb352ab44ce47fa83520f08285cdab4f15267"
+   },
+   "discerning": {
+    "rows": 4398,
+    "by_kind": {
+     "hold": 3495,
+     "change": 504,
+     "op": 399
+    },
+    "sha256": "cc39ba5f08b2d60f4abe5fbde006deca451f2ae959cf3285ac26be7ac4261108"
+   }
+  }
+ },
+ "lr": 0.0001,
+ "epochs": 2.0,
+ "steps": 550,
+ "rank": 16,
+ "effective_batch": 16,
+ "targets": [
+  "q_proj",
+  "k_proj",
+  "v_proj",
+  "o_proj",
+  "gate_proj",
+  "up_proj",
+  "down_proj"
+ ],
+ "profile": "8b",
+ "model_id": "Qwen/Qwen3-8B",
+ "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+ "torch": "2.15.0+cu132",
+ "peak_memory_gb": 18.0,
+ "peak_reserved_gb": 18.2,
+ "memory_fraction": 0.9,
+ "wall_seconds": 5368.5
+}
