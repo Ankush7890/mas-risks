@@ -271,5 +271,44 @@
       "mean_batch_size": 31.8
     },
     "wall_seconds": 3056.9
+  },
+  {
+    "date": "2026-11-29T01:06:56+00:00",
+    "git_commit": "014c770abfc02ee6143ebeb0812fcaecda7a28f8",
+    "set": "test_unseen_b",
+    "variant": "persona_warning",
+    "spec": "persona:warning",
+    "model": {
+      "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+      "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "dtype": "bfloat16",
+      "sampling": {
+        "temperature": 0.7,
+        "top_p": 0.8,
+        "top_k": 20,
+        "min_p": 0.0,
+        "max_new_tokens": 1024
+      },
+      "seed": 0,
+      "batched": true,
+      "max_batch": 32,
+      "torch": "2.15.0+cu132",
+      "transformers": "5.24.0",
+      "gpu": "NVIDIA GeForce RTX 3090",
+      "adapter": null,
+      "adapter_scale": 1.0,
+      "steer": null
+    },
+    "generation": {
+      "calls": 4801,
+      "batches": 151,
+      "new_tokens": 379820,
+      "prompt_tokens": 2068763,
+      "gpu_seconds": 2601.2,
+      "hit_max_new_tokens": 1,
+      "new_tokens_per_second": 146.0,
+      "mean_batch_size": 31.79
+    },
+    "wall_seconds": 2608.2
   }
 ]
