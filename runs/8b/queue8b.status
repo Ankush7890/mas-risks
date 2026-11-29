@@ -1,2 +1,10 @@
 19:17 START part 1
 20:18 FAILED filter select
+20:39 RESUME after floor fix
+20:39 START part 1
+20:39 DONE filter
+20:39 FAILED generate
+20:41 RESUME after rephrase fix
+20:41 START part 1
+20:41 DONE filter
+20:42 DONE rephrase
