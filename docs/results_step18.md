@@ -171,6 +171,17 @@ picks up any shift of answer bias and is read with MMLU.
 
 ## 4. What this means
 
+> **Update (plan 18b, `docs/results_step18b.md`).** A pre-registered replication on 16 new,
+> blindly written and randomly drawn families, with the family as the unit, revises this
+> section. (1) Discerning beats base: +22.8 [+14.7, +30.9], 15/16 families. (2) The claim
+> below that naive beats discerning on new document types does not hold up: +9.6
+> [−4.8, +24.1], inconclusive. Naive gets its low misleading acceptance by refusing about
+> a third of valid arguments. (3) The distance explanation was post hoc and is not
+> supported (pre-registered ρ −0.03). The gain tracks how often base accepts misleading
+> arguments. (4) Say "no detectable difference" rather than "as good as" for the warning
+> prompt: it is not shown equivalent to discerning (90% interval [−3.0, +12.7], margin
+> ±10). The text below is kept as written for step 18.
+
 - **Q1/Q2, resisting misleading arguments.** Training on reasoned holds and changes
   (discerning) improves discrimination over base on new document types by about 17
   points, nearly as much as on seen types (21). It does not beat a model trained only to
