@@ -61,3 +61,7 @@ with knowledge of 4B test results; it says so.
    mix differ from 4B's, so they are kept and flagged (`below_floor` in
    `runs/8b/sets/train.selection.json`). Consequence to note in results: at 8B those two
    families train on the items 8B reads as 4B did, a narrower subset than at 4B.
+2. **Arguments for new train items (2026-11-29).** 169 of the 1,000 train items the 8B
+   filter kept were not in the 4B selection and had no rephrased argument. They are
+   rephrased by the train author (claude-sonnet-5-5, as in step 11) into
+   `runs/8b/arguments/train.jsonl`; the other 831 reuse `data/arguments/train.jsonl`.
