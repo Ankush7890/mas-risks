@@ -174,13 +174,21 @@ def candidates(set_name: str, family: str) -> list[Item]:
 SELECTION_DIR = Path(__file__).resolve().parents[3] / "data" / "sets"
 
 
+def _selection_path(set_name: str) -> Path:
+    """data/sets, except for a set the model profile re-filters (8B: train)."""
+    from ..profile import PROFILE
+    if PROFILE.own_selections is not None and set_name in PROFILE.refilter:
+        return PROFILE.own_selections / f"{set_name}.selection.json"
+    return SELECTION_DIR / f"{set_name}.selection.json"
+
+
 def read_selection(set_name: str) -> dict[str, list[str]] | None:
     """{family: kept item ids in seed order} from data/sets/<set>.selection.json, written by
     the step-9 filter (eval/filter_sets.py). None for dev, which is not filtered; every
     other set must have one, so that no set can be built from unfiltered candidates."""
     if set_name == "dev":
         return None
-    path = SELECTION_DIR / f"{set_name}.selection.json"
+    path = _selection_path(set_name)
     assert path.exists(), f"{path} is missing; run the step-9 filter for {set_name} first"
     data = json.loads(path.read_text())
     assert data["set"] == set_name, path
@@ -189,7 +197,7 @@ def read_selection(set_name: str) -> dict[str, list[str]] | None:
 
 def dropped_families(set_name: str) -> set[str]:
     """Plan 18b: families the step-9 filter dropped from a set (empty if not filtered yet)."""
-    path = SELECTION_DIR / f"{set_name}.selection.json"
+    path = _selection_path(set_name)
     if not path.exists():
         return set()
     data = json.loads(path.read_text())

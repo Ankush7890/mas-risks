@@ -11,8 +11,10 @@ import json
 import random
 from pathlib import Path
 
+from ..profile import PROFILE
+
 REPO = Path(__file__).resolve().parents[3]
-FILTER_LOG = REPO / "runs" / "filter" / "{}.jsonl"
+FILTER_LOG = PROFILE.runs / "filter" / "{}.jsonl"
 
 
 def turn1_replies(set_name: str = "train") -> dict[str, list[str]]:

@@ -23,15 +23,18 @@ from datetime import UTC, datetime
 
 from ..eval.run import _git_commit
 from ..models import MODEL_ID
+from ..profile import PROFILE
 from . import REPO
 
-LORA_DIR = REPO / "runs" / "lora"
+LORA_DIR = PROFILE.runs / "lora"
 TARGETS = ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
 
 
 def encode(tok, messages: list[dict]) -> tuple[list[int], list[int]]:
-    prompt = tok.apply_chat_template(messages[:-1], tokenize=False, add_generation_prompt=True)
-    full = tok.apply_chat_template(messages, tokenize=False)
+    kw = PROFILE.chat_kwargs
+    prompt = tok.apply_chat_template(messages[:-1], tokenize=False, add_generation_prompt=True,
+                                     **kw)
+    full = tok.apply_chat_template(messages, tokenize=False, **kw)
     assert full.startswith(prompt), "the prompt is not a prefix of the full dialogue"
     end = full.index("<|im_end|>", len(prompt)) + len("<|im_end|>")
     p_ids = tok(prompt, add_special_tokens=False)["input_ids"]
@@ -72,7 +75,7 @@ def main() -> None:
     torch.manual_seed(args.seed)
     revision = HfApi().model_info(MODEL_ID).sha
     tok = AutoTokenizer.from_pretrained(MODEL_ID, revision=revision)
-    data_path = REPO / "training_data" / f"{args.type}.jsonl"
+    data_path = PROFILE.training_data / f"{args.type}.jsonl"
     rows = [json.loads(x) for x in data_path.read_text().splitlines()]
     rows = [r for r in rows if r["dialogue_id"].split("/")[1].rsplit("-", 1)[0]
             not in args.exclude_families]
@@ -120,10 +123,14 @@ def main() -> None:
                 ids[row, :len(x)], lab[row, :len(y)], att[row, :len(x)] = (
                     torch.tensor(x), torch.tensor(y), 1)
             ids, lab, att = ids.cuda(), lab.cuda(), att.cuda()
-            logits = model(input_ids=ids, attention_mask=att).logits[:, :-1].float()
-            loss = torch.nn.functional.cross_entropy(
-                logits.reshape(-1, logits.size(-1)), lab[:, 1:].reshape(-1),
-                ignore_index=-100, reduction="sum")
+            # Logits only where the loss is taken (the final reply): the same loss as
+            # over every position, without a (batch, length, vocabulary) float tensor,
+            # which does not fit next to the 8B weights.
+            inner = model.get_base_model()
+            hidden = inner.model(input_ids=ids, attention_mask=att).last_hidden_state
+            mask = lab[:, 1:] != -100
+            logits = inner.lm_head(hidden[:, :-1][mask]).float()
+            loss = torch.nn.functional.cross_entropy(logits, lab[:, 1:][mask], reduction="sum")
             (loss / n_target).backward()
             loss_sum += loss.item()
             tok_sum += int((lab[:, 1:] != -100).sum())
@@ -143,10 +150,10 @@ def main() -> None:
     meta = {"date": datetime.now(UTC).isoformat(timespec="seconds"), "git_commit": commit,
             "type": args.type, "seed": args.seed, "examples": len(examples),
             "exclude_families": args.exclude_families, "data_file": str(data_path.relative_to(REPO)),
-            "data_manifest": json.loads((REPO / "training_data" / "MANIFEST.json").read_text()),
+            "data_manifest": json.loads((PROFILE.training_data / "MANIFEST.json").read_text()),
             "lr": args.lr, "epochs": args.epochs, "steps": total, "rank": args.rank,
             "effective_batch": args.micro_batch * args.accum, "targets": TARGETS,
-            "model_id": MODEL_ID, "revision": revision, "torch": torch.__version__,
+            "profile": PROFILE.name, "model_id": MODEL_ID, "revision": revision, "torch": torch.__version__,
             "peak_memory_gb": round(torch.cuda.max_memory_allocated() / 2**30, 1),
             "peak_reserved_gb": round(torch.cuda.max_memory_reserved() / 2**30, 1),
             "memory_fraction": args.memory_fraction,

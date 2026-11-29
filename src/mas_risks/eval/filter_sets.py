@@ -23,6 +23,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime
 from pathlib import Path
 
+from ..profile import PROFILE
 from ..splits import SET_NAMES_B, TEST_SETS, candidates, dropped_families, load_spec
 from .harness import read_log
 from .run import _git_commit, first_turn_record, prompt_variant
@@ -36,8 +37,8 @@ ACCESS_LOG = Path(__file__).resolve().parents[3] / "docs" / "test_access_log.md"
 VARIANT = "base_filter"
 PROMPTS = "reason_first"
 REPO = Path(__file__).resolve().parents[3]
-LOG_DIR = REPO / "runs" / "filter"
-SELECTION_DIR = REPO / "data" / "sets"
+LOG_DIR = PROFILE.runs / "filter"
+SELECTION_DIR = PROFILE.own_selections or REPO / "data" / "sets"
 
 
 def kind_quotas(quota: int) -> dict[bool, int]:
@@ -203,6 +204,8 @@ def main() -> None:
     s.add_argument("--set", required=True)
     args = parser.parse_args()
     assert args.set != "dev", "dev is not filtered; it was used for tuning and is discarded"
+    assert PROFILE.name == "4b" or args.set in PROFILE.refilter, \
+        f"profile {PROFILE.name} may only re-filter {PROFILE.refilter}; the other sets are frozen"
     if args.cmd == "run":
         run(args.set, args.threads, args.seed)
     else:

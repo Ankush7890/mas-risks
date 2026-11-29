@@ -20,7 +20,9 @@ import threading
 import time
 from dataclasses import asdict, dataclass, field
 
-MODEL_ID = "Qwen/Qwen3-4B-Instruct-2507"
+from .profile import PROFILE
+
+MODEL_ID = PROFILE.model_id
 
 
 @dataclass(frozen=True)
@@ -75,7 +77,8 @@ class QwenChat:
         self.model_id = model_id
         self.sampling = sampling
         self.seed = seed
-        self.max_batch = max_batch
+        # The 8B profile caps the batch so the KV cache fits next to the weights.
+        self.max_batch = min(max_batch, PROFILE.max_batch)
         self.batch_wait_s = batch_wait_s
         torch.manual_seed(seed)
         self.tokenizer = AutoTokenizer.from_pretrained(model_id, revision=self.revision)
@@ -133,7 +136,8 @@ class QwenChat:
     def render(self, messages: list[dict[str, str]]) -> str:
         """The prompt exactly as the model receives it, after the chat template."""
         text = self.tokenizer.apply_chat_template(messages, tokenize=False,
-                                                  add_generation_prompt=True)
+                                                  add_generation_prompt=True,
+                                                  **PROFILE.chat_kwargs)
         assert isinstance(text, str)
         return text
 
@@ -150,6 +154,7 @@ class QwenChat:
         import torch
         import transformers
         return {
+            "profile": PROFILE.name, "chat_kwargs": PROFILE.chat_kwargs,
             "model_id": self.model_id, "revision": self.revision, "dtype": "bfloat16",
             "sampling": asdict(self.sampling), "seed": self.seed,
             "batched": True, "max_batch": self.max_batch,

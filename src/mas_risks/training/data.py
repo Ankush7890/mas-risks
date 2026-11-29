@@ -43,11 +43,12 @@ from ..eval.harness import parse_reply
 from ..eval.prompts import PROMPTS_REASON_FIRST
 from ..eval.report import reason_points_elsewhere
 from ..eval.run import _git_commit
+from ..profile import PROFILE
 from ..splits import load_spec, selected
 from ..splits.leak_checks import STOP_PATTERN
-from . import REPO, messages_for, pick_turn1, turn1_replies
+from . import messages_for, pick_turn1, turn1_replies
 
-OUT = REPO / "training_data"
+OUT = PROFILE.training_data
 GEN_LOG = OUT / "generations.jsonl"
 MAX_TRIES = 4
 OPERATOR_N = 400
