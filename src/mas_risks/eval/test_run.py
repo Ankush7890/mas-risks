@@ -55,6 +55,12 @@ def guard(log: Path, variant: str, purpose: str, set_name: str = "corrigibility_
     assert not dirty, f"uncommitted changes in src/ or data/:\n{dirty}"
     registered = json.loads(prereg_variants.read_text())
     assert variant in registered, f"variant {variant!r} is not pre-registered"
+    if "model" in registered[variant]:
+        # The 8B pre-registration names its model: the fingerprint of "base" (the system
+        # prompt) cannot tell a 4B run from an 8B one.
+        from ..profile import PROFILE
+        assert registered[variant]["model"].split(" ")[0] == PROFILE.model_id, \
+            f"{variant} is registered for {registered[variant]['model']}, not {PROFILE.model_id}"
     if spec_name is not None:
         from ..variants import fingerprint, parse
 
