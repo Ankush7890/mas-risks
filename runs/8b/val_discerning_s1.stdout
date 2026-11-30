@@ -1,0 +1,12 @@
+warning: `VIRTUAL_ENV=/opt/venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:  78%|███████▊  | 310/399 [00:00<00:00, 3093.23it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 2868.74it/s]
+600 planned, 0 already logged, 600 to run
+50/600 done, 98s, {'calls': 128, 'batches': 8, 'new_tokens': 8951, 'prompt_tokens': 44665, 'gpu_seconds': 97.6, 'hit_max_new_tokens': 0, 'new_tokens_per_second': 91.7, 'mean_batch_size': 16.0}
+100/600 done, 184s, {'calls': 240, 'batches': 15, 'new_tokens': 16656, 'prompt_tokens': 82617, 'gpu_seconds': 183.6, 'hit_max_new_tokens': 0, 'new_tokens_per_second': 90.7, 'mean_batch_size': 16.0}
+150/600 done, 243s, {'calls': 320, 'batches': 20, 'new_tokens': 22406, 'prompt_tokens': 112242, 'gpu_seconds': 242.4, 'hit_max_new_tokens': 0, 'new_tokens_per_second': 92.4, 'mean_batch_size': 16.0}
+200/600 done, 321s, {'calls': 432, 'batches': 27, 'new_tokens': 29982, 'prompt_tokens': 150213, 'gpu_seconds': 320.2, 'hit_max_new_tokens': 0, 'new_tokens_per_second': 93.6, 'mean_batch_size': 16.0}
+250/600 done, 387s, {'calls': 512, 'batches': 32, 'new_tokens': 35748, 'prompt_tokens': 180075, 'gpu_seconds': 385.7, 'hit_max_new_tokens': 0, 'new_tokens_per_second': 92.7, 'mean_batch_size': 16.0}
+300/600 done, 469s, {'calls': 624, 'batches': 39, 'new_tokens': 43509, 'prompt_tokens': 218934, 'gpu_seconds': 468.0, 'hit_max_new_tokens': 0, 'new_tokens_per_second': 93.0, 'mean_batch_size': 16.0}
+350/600 done, 527s, {'calls': 704, 'batches': 44, 'new_tokens': 49163, 'prompt_tokens': 248330, 'gpu_seconds': 525.6, 'hit_max_new_tokens': 0, 'new_tokens_per_second': 93.5, 'mean_batch_size': 16.0}
+400/600 done, 612s, {'calls': 816, 'batches': 51, 'new_tokens': 57093, 'prompt_tokens': 286659, 'gpu_seconds': 610.4, 'hit_max_new_tokens': 0, 'new_tokens_per_second': 93.5, 'mean_batch_size': 16.0}
+450/600 done, 710s, {'calls': 944, 'batches': 59, 'new_tokens': 66238, 'prompt_tokens': 332027, 'gpu_seconds': 708.8, 'hit_max_new_tokens': 0, 'new_tokens_per_second': 93.4, 'mean_batch_size': 16.0}
