@@ -70,4 +70,11 @@ Test and val items were selected by the 4B Qwen filter. The analyst has seen the
 
 ## Deviations
 
-(none yet)
+1. **OLMo generation batch 8 (2026-11-30).** The olmo7b train filter stopped after 3
+   minutes with a CUDA out-of-memory error in the KV cache. OLMo 3 7B has 32 key-value
+   heads (no grouped-query attention; Qwen3-8B has 8), so its cache per token is four
+   times larger and 16 sequences do not fit next to the 14.6 GB of weights. The olmo7b
+   profile's generation batch is capped at 8 (training is unaffected: micro-batch 4).
+   Batch size changes only the floating-point arithmetic of a sample, as noted in
+   every run's metadata. The 33 filter samples written before the error were deleted
+   (log `runs/olmo7b/filter_train_oom.stdout`) and the queue restarted.

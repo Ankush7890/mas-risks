@@ -59,7 +59,9 @@ PROFILES = {
                       runs=REPO / "runs" / "olmo7b",
                       training_data=REPO / "training_data" / "olmo7b",
                       own_selections=REPO / "runs" / "olmo7b" / "sets", refilter=("train",),
-                      max_batch=16, end_marker="<|endoftext|>"),
+                      # No grouped-query attention (32 KV heads): the KV cache per token is
+                      # 4x Qwen3-8B's, so the generation batch is 8 (plan deviation 1).
+                      max_batch=8, end_marker="<|endoftext|>"),
     # Third family at about 4B effective parameters (Gemma 4 E4B, instruction-tuned).
     # Loaded as the full multimodal model (the text-only class does not map the
     # checkpoint); LoRA only on the language model's projections.
