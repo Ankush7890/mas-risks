@@ -1,0 +1,73 @@
+# Plan: LoRA model organisms on OLMo 3 7B and Gemma 4 E4B (branch `organisms_olmo_gemma`)
+
+Requested 2026-11-30: two more model organisms, one at about 8B and one at about 4B,
+chosen from or close to the research agenda; the 8B one first. The pipeline is the
+Qwen3-8B one (`docs/plan_8b.md`) unchanged apart from the model-specific points below.
+
+## Models
+
+| profile | model | size | why |
+|---|---|---|---|
+| `olmo7b` | `allenai/Olmo-3-7B-Instruct` | 7.3B | the agenda's second family ("OLMo 3 7B Instruct, open data and checkpoints") |
+| `gemma4b` | `google/gemma-4-E4B-it` | about 4B effective (8.0B with per-layer embeddings, vision and audio towers) | a third family at the 4B size; Gemma 4 is cited in the agenda's references (Silent Dissent, Gemma Scope 2) |
+
+Qwen3.5-4B (the agenda's newer-generation check) was considered and replaced by a
+non-Qwen model at the user's request, so that both new organisms add a model family.
+
+Both are run with their own chat templates, no thinking mode, and the study's sampling
+(temperature 0.7, top_p 0.8, top_k 20), not the model cards' sampling, so that the
+models differ only in weights and template. Revisions are pinned at load and logged.
+
+## Model-specific changes (`src/mas_risks/profile.py`, `training/lora.py`)
+
+- `Profile.end_marker`: the text that closes the final assistant turn in the template;
+  the loss covers the reply up to and including it. Qwen `<|im_end|>`, OLMo
+  `<|endoftext|>` (its template closes the last turn with it, earlier turns with
+  `<|im_end|>`; both are end tokens at generation), Gemma `<turn|>`.
+- `Profile.lora_targets`: Gemma loads as the multimodal `Gemma4ForConditionalGeneration`
+  (the text-only class does not map this checkpoint and produces noise). LoRA is
+  restricted to the language model's q/k/v/o and gate/up/down projections by a regex;
+  the vision and audio towers are untouched. Rank, alpha and the rest as before.
+- Gemma's logits are soft-capped (`final_logit_softcapping` 30): the training loss
+  applies the same cap (read from the model config; no cap for Qwen and OLMo).
+
+Smoke checks (2026-11-30): templates render the prompt as a prefix of the full dialogue;
+the loss path's logits equal the model's own (OLMo exactly, Gemma within bf16 rounding);
+LoRA training peak on the longest batch 16.8 GB (OLMo) and 19.2 GB (Gemma); a
+stratified 15-dialogue val sample gave 1 unusable OLMo reply in 30 (free text in the
+JSON) and none for Gemma (it fences the JSON in ```json, which the parser accepts).
+
+## Steps (per model, OLMo first, then Gemma)
+
+As `docs/plan_8b.md` steps 1–6, with `MAS_PROFILE=olmo7b` / `gemma4b`, outputs under
+`runs/<profile>/` and `training_data/<profile>/`:
+
+1. step-9 filter on train with the base model (train items only; val/test keep the
+   frozen 4B selections); train items new to this selection get arguments rephrased by
+   the train author (as plan_8b deviation 2);
+2. training data written by the base model; six adapters (naive, discerning × seeds
+   0–2; checkpoints at 25/50/75/100%); val for base and the six finals;
+3. base on dev_b (moderator);
+4. pre-registration `docs/preregistration_<profile>.md` + variants file, committed and
+   tagged `prereg-<profile>` before any variant of that model sees test_unseen_b; the
+   queue waits for the tag;
+5. test_unseen_b: base, discerning s0–s2, naive s0–s2 (c100); analysis with
+   `eval/family_stats.py` and a results note.
+
+Adapters (every checkpoint) are copied to the private HF repo as they are written
+(`<profile>/lora/...`). Hourly health checks append to `docs/remote_run_progress.md`.
+
+## Not in scope
+
+As plan_8b: steering, personas, matched naive, warning prompt, capability and
+corrigibility.
+
+## Known limits
+
+Test and val items were selected by the 4B Qwen filter. The analyst has seen the 4B and
+8B Qwen test results. Gemma's sampling differs from its card's recommendation
+(temperature 1.0, top_p 0.95, top_k 64), as OLMo's may, by design.
+
+## Deviations
+
+(none yet)

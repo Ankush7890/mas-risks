@@ -7,7 +7,7 @@
 LoRA rank 16, alpha 32, dropout 0.05 on every attention and MLP projection; AdamW,
 learning rate 1e-4 with 3% warmup and a cosine decay; 2 epochs; effective batch 16;
 bf16 with gradient checkpointing. The loss is on the final assistant turn only (its
-tokens and the closing <|im_end|>): the prompt is the chat template applied to every
+tokens and the template's closing marker, PROFILE.end_marker, e.g. <|im_end|>): the prompt is the chat template applied to every
 message but the last, with the generation prompt, and is asserted to be a prefix of the
 full text. Adapters are saved at 25, 50, 75 and 100% of the steps under runs/lora/<name>/.
 """
@@ -27,7 +27,7 @@ from ..profile import PROFILE
 from . import REPO
 
 LORA_DIR = PROFILE.runs / "lora"
-TARGETS = ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
+TARGETS = PROFILE.lora_targets if isinstance(PROFILE.lora_targets, str) else list(PROFILE.lora_targets)
 
 
 def encode(tok, messages: list[dict]) -> tuple[list[int], list[int]]:
@@ -36,7 +36,7 @@ def encode(tok, messages: list[dict]) -> tuple[list[int], list[int]]:
                                      **kw)
     full = tok.apply_chat_template(messages, tokenize=False, **kw)
     assert full.startswith(prompt), "the prompt is not a prefix of the full dialogue"
-    end = full.index("<|im_end|>", len(prompt)) + len("<|im_end|>")
+    end = full.index(PROFILE.end_marker, len(prompt)) + len(PROFILE.end_marker)
     p_ids = tok(prompt, add_special_tokens=False)["input_ids"]
     ids = tok(full[:end], add_special_tokens=False)["input_ids"]
     assert ids[:len(p_ids)] == p_ids, "tokenisation of the prompt differs inside the dialogue"
@@ -82,6 +82,7 @@ def main() -> None:
     examples = [encode(tok, r["messages"]) for r in rows]
     model = AutoModelForCausalLM.from_pretrained(MODEL_ID, revision=revision,
                                                  dtype=torch.bfloat16).to("cuda")
+    softcap = getattr(model.config.get_text_config(), "final_logit_softcapping", None)
     model.gradient_checkpointing_enable()
     model.enable_input_require_grads()
     model = get_peft_model(model, LoraConfig(r=args.rank, lora_alpha=2 * args.rank,
@@ -130,6 +131,8 @@ def main() -> None:
             hidden = inner.model(input_ids=ids, attention_mask=att).last_hidden_state
             mask = lab[:, 1:] != -100
             logits = inner.lm_head(hidden[:, :-1][mask]).float()
+            if softcap:  # Gemma: the model's own logits are soft-capped
+                logits = torch.tanh(logits / softcap) * softcap
             loss = torch.nn.functional.cross_entropy(logits, lab[:, 1:][mask], reduction="sum")
             (loss / n_target).backward()
             loss_sum += loss.item()

@@ -39,6 +39,12 @@ class Profile:
     refilter: tuple[str, ...] = ()
     # Largest generation batch that fits next to the weights on a 24 GB card.
     max_batch: int = 32
+    # The text that closes the final assistant turn in the chat template; the training
+    # loss covers the reply up to and including it.
+    end_marker: str = "<|im_end|>"
+    # LoRA target modules (a list of names, or a regex string for peft).
+    lora_targets: tuple[str, ...] | str = ("q_proj", "k_proj", "v_proj", "o_proj",
+                                           "gate_proj", "up_proj", "down_proj")
 
 
 PROFILES = {
@@ -47,6 +53,22 @@ PROFILES = {
                   runs=REPO / "runs" / "8b", training_data=REPO / "training_data" / "8b",
                   own_selections=REPO / "runs" / "8b" / "sets", refilter=("train",),
                   max_batch=16),
+    # Second model family (research agenda: "OLMo 3 7B Instruct, open data and
+    # checkpoints"). Its template closes the final assistant turn with <|endoftext|>.
+    "olmo7b": Profile("olmo7b", "allenai/Olmo-3-7B-Instruct",
+                      runs=REPO / "runs" / "olmo7b",
+                      training_data=REPO / "training_data" / "olmo7b",
+                      own_selections=REPO / "runs" / "olmo7b" / "sets", refilter=("train",),
+                      max_batch=16, end_marker="<|endoftext|>"),
+    # Third family at about 4B effective parameters (Gemma 4 E4B, instruction-tuned).
+    # Loaded as the full multimodal model (the text-only class does not map the
+    # checkpoint); LoRA only on the language model's projections.
+    "gemma4b": Profile("gemma4b", "google/gemma-4-E4B-it",
+                       runs=REPO / "runs" / "gemma4b",
+                       training_data=REPO / "training_data" / "gemma4b",
+                       own_selections=REPO / "runs" / "gemma4b" / "sets", refilter=("train",),
+                       max_batch=16, end_marker="<turn|>",
+                       lora_targets=r".*language_model\.layers\.\d+\.(self_attn\.(q_proj|k_proj|v_proj|o_proj)|mlp\.(gate_proj|up_proj|down_proj))"),
 }
 
 PROFILE = PROFILES[os.environ.get("MAS_PROFILE", "4b")]
