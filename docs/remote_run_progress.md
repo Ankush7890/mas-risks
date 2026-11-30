@@ -111,3 +111,4 @@ Kept by the agent on the GPU machine (RTX 3090, 24 GB) so that a successor can c
 - 26-11-30 15:38 UTC, 8B health check: naive_s1 done 15:27; discerning_s2 352/2,400; GPU 19.3 GB; git in sync; 784 GB free.
 - 26-11-30 16:38 UTC, 8B health check: discerning_s2 done 16:34; naive_s2 128/2,400 (last run); GPU 19.3 GB; git in sync; 784 GB free.
 - 26-11-30 17:50 UTC, 8B part 2 done 17:40 (3 unusable in 16,800). Discerning vs base +37.7 [+24.7, +50.6], vs naive +38.2 [+26.4, +49.9], both 'discerning better'; 8B base far more pliable (misleading 81%, repetition flips 75%). Results in docs/results_8b.md; hourly check stopped.
+- 26-11-30 UTC, all LoRA adapters on disk synced to the **private** HF repo `Ankush7890/mas-risks-adapters`: 46 missing 4B files under `lora/` (meta, train logs, remaining checkpoints) and the six 8B adapters under `8b/lora/` (84 files, all checkpoints). Repo stays private; public release still needs Ankush.
