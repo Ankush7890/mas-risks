@@ -92,3 +92,4 @@ Kept by the agent on the GPU machine (RTX 3090, 24 GB) so that a successor can c
 - 26-11-29 20:45 UTC, 8B: 169 train items only 8B kept had no rephrased argument; rephrased by claude-sonnet-5-5 into runs/8b/arguments (plan_8b deviation 2); training data generation running (5,304 units).
 - 26-11-29 21:38 UTC, 8B health check: training data generation 4,000/5,304, GPU 18.5 GB, no failures; git in sync; 788 GB free.
 - 26-11-29 22:38 UTC, 8B health check: training data done (4,398 per type; 2 hold dialogues dropped vs 349 at 4B; leak checks pass); val base done (600); naive_s0 training at step 180, ~9.8 s/step, GPU 19.3 GB; git in sync; 788 GB free.
+- 26-11-29 23:38 UTC, 8B health check: naive_s0 trained (see meta.json), val c100 running; GPU 18.7 GB; git in sync; 788 GB free.

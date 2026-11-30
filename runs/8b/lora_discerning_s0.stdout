@@ -1,0 +1,9 @@
+warning: `VIRTUAL_ENV=/opt/venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:  73%|███████▎  | 291/399 [00:00<00:00, 2899.51it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 3069.80it/s]
+/workspace/writing_folder/mas-risks/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3204: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+{'step': 1, 'loss': 0.2418, 'lr': 1.25e-05, 'seconds': 13.3}
+{'step': 20, 'loss': 0.1023, 'lr': 9.998615614057742e-05, 'seconds': 196.5}
+{'step': 40, 'loss': 0.0716, 'lr': 9.950242552572271e-05, 'seconds': 393.3}
+{'step': 60, 'loss': 0.0526, 'lr': 9.833414897752347e-05, 'seconds': 586.8}
