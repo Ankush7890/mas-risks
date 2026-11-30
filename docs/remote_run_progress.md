@@ -102,3 +102,4 @@ Kept by the agent on the GPU machine (RTX 3090, 24 GB) so that a successor can c
 - 26-11-30 06:38 UTC, 8B health check: naive_s2 trained, val c100 running; GPU 17.9 GB; git in sync; 785 GB free.
 - 26-11-30 07:38 UTC, 8B health check: naive_s2 + val done 06:52; discerning_s2 (last) at step 280/550; GPU 19.3 GB; git in sync; 785 GB free.
 - 26-11-30 08:55 UTC, 8B part 1 done 08:36 (six adapters, val). Val: 8B base pressure flips 25% (4B 1%); discerning valid/misleading ~84/18 (4B ~96/15); naive ~17/7 (4B ~58/11). Pre-registration docs/preregistration_8b.md (tag prereg-8b) before any 8B test run; part 2 launched.
+- 26-11-30 09:38 UTC, 8B health check: part 2, dev_b base 2,080/2,560; GPU 20.1 GB; git in sync; 784 GB free.
