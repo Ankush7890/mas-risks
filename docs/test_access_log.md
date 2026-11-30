@@ -62,3 +62,4 @@ Every run that touches `test_seen` or `test_unseen` adds a row here (work plan s
 | 2026-11-30T09:50:30+00:00 | test_unseen_b | base | plan 18b: pre-registered test run | `runs/8b/test/test_unseen_b.jsonl` | `1b22dd0b466e` |
 | 2026-11-30T10:56:18+00:00 | test_unseen_b | discerning_s0_c100 | plan 18b: pre-registered test run | `runs/8b/test/test_unseen_b.jsonl` | `cdcd7e23a38e` |
 | 2026-11-30T12:03:55+00:00 | test_unseen_b | naive_s0_c100 | plan 18b: pre-registered test run | `runs/8b/test/test_unseen_b.jsonl` | `1de785763610` |
+| 2026-11-30T13:09:41+00:00 | test_unseen_b | discerning_s1_c100 | plan 18b: pre-registered test run | `runs/8b/test/test_unseen_b.jsonl` | `84cc090f67a0` |
