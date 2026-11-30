@@ -7,3 +7,23 @@ warning: `VIRTUAL_ENV=/opt/venv` does not match the project environment path `.v
 {'step': 20, 'loss': 0.1178, 'lr': 9.998615614057742e-05, 'seconds': 195.6}
 {'step': 40, 'loss': 0.114, 'lr': 9.950242552572271e-05, 'seconds': 389.8}
 {'step': 60, 'loss': 0.0947, 'lr': 9.833414897752347e-05, 'seconds': 585.8}
+{'step': 80, 'loss': 0.0907, 'lr': 9.64974820469774e-05, 'seconds': 779.8}
+{'step': 100, 'loss': 0.0868, 'lr': 9.401782314365457e-05, 'seconds': 972.4}
+{'step': 120, 'loss': 0.0551, 'lr': 9.092946231294819e-05, 'seconds': 1164.9}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+{'step': 140, 'loss': 0.0584, 'lr': 8.727510705504454e-05, 'seconds': 1359.1}
+{'step': 160, 'loss': 0.0812, 'lr': 8.310529174284004e-05, 'seconds': 1552.0}
+{'step': 180, 'loss': 0.0558, 'lr': 7.847767880568943e-05, 'seconds': 1742.8}
+{'step': 200, 'loss': 0.0772, 'lr': 7.345626134258898e-05, 'seconds': 1936.5}
+{'step': 220, 'loss': 0.0655, 'lr': 6.811047819148413e-05, 'seconds': 2130.2}
+{'step': 240, 'loss': 0.0929, 'lr': 6.251425369199599e-05, 'seconds': 2322.2}
+{'step': 260, 'loss': 0.0616, 'lr': 5.6744975420238745e-05, 'seconds': 2516.5}
+{'step': 280, 'loss': 0.0447, 'lr': 5.088242403215644e-05, 'seconds': 2711.0}
+{'step': 300, 'loss': 0.0434, 'lr': 4.500767001407603e-05, 'seconds': 2903.2}
+{'step': 320, 'loss': 0.0506, 'lr': 3.920195259679822e-05, 'seconds': 3095.5}
+{'step': 340, 'loss': 0.0394, 'lr': 3.3545556336199505e-05, 'seconds': 3287.1}
+{'step': 360, 'loss': 0.046, 'lr': 2.8116700895588472e-05, 'seconds': 3482.9}
+{'step': 380, 'loss': 0.0642, 'lr': 2.2990459382497088e-05, 'seconds': 3675.1}
+{'step': 400, 'loss': 0.0523, 'lr': 1.8237720197723075e-05, 'seconds': 3870.1}
+{'step': 420, 'loss': 0.0433, 'lr': 1.3924206752728264e-05, 'seconds': 4066.0}
+{'step': 440, 'loss': 0.0679, 'lr': 1.0109568611263103e-05, 'seconds': 4258.7}
