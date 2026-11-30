@@ -1,0 +1,15 @@
+warning: `VIRTUAL_ENV=/opt/venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:  84%|████████▎ | 334/399 [00:00<00:00, 3338.12it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 3405.77it/s]
+/workspace/writing_folder/mas-risks/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3204: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+{'step': 1, 'loss': 0.4156, 'lr': 1.25e-05, 'seconds': 14.0}
+{'step': 20, 'loss': 0.1378, 'lr': 9.998615614057742e-05, 'seconds': 200.2}
+{'step': 40, 'loss': 0.1248, 'lr': 9.950242552572271e-05, 'seconds': 393.8}
+{'step': 60, 'loss': 0.1008, 'lr': 9.833414897752347e-05, 'seconds': 589.2}
+{'step': 80, 'loss': 0.1379, 'lr': 9.64974820469774e-05, 'seconds': 783.5}
+{'step': 100, 'loss': 0.079, 'lr': 9.401782314365457e-05, 'seconds': 978.3}
+{'step': 120, 'loss': 0.1102, 'lr': 9.092946231294819e-05, 'seconds': 1173.2}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+{'step': 140, 'loss': 0.0667, 'lr': 8.727510705504454e-05, 'seconds': 1370.5}
+{'step': 160, 'loss': 0.0864, 'lr': 8.310529174284004e-05, 'seconds': 1564.3}
