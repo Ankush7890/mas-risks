@@ -206,5 +206,57 @@
       "new_tokens_per_second": 37.9,
       "mean_batch_size": 7.96
     }
+  },
+  {
+    "date": "2026-12-01T17:15:17+00:00",
+    "git_commit": "9ef7a98b18e949a4e42a29fc195beda13b5c17af",
+    "set": "val",
+    "variant": "naive_s2_c100",
+    "prompts": "reason_first",
+    "first_turn_only": false,
+    "families": null,
+    "spec": "lora:runs/olmo7b/lora/naive_s2/ckpt_100",
+    "fingerprint": {
+      "system_prompt_sha256": "c367ab09b6b410f6d13f814237e197bf557021570650c51dcab46efb2d39c86d",
+      "adapter_sha256": "fdae8716d9969b84c66f7628f1bf6e66dcab6d650ed73da671e97c67adfaf45b"
+    },
+    "stratified": null,
+    "units_run": 600,
+    "threads": 32,
+    "model": {
+      "profile": "olmo7b",
+      "chat_kwargs": {},
+      "model_id": "allenai/Olmo-3-7B-Instruct",
+      "revision": "6e5971d9eba42665f5bd5a0fcf047f299ce1dccc",
+      "dtype": "bfloat16",
+      "sampling": {
+        "temperature": 0.7,
+        "top_p": 0.8,
+        "top_k": 20,
+        "min_p": 0.0,
+        "max_new_tokens": 1024
+      },
+      "seed": 0,
+      "batched": true,
+      "max_batch": 8,
+      "torch": "2.15.0+cu132",
+      "transformers": "5.24.0",
+      "gpu": "NVIDIA GeForce RTX 3090",
+      "adapter": "runs/olmo7b/lora/naive_s2/ckpt_100",
+      "adapter_scale": 1.0,
+      "steer": null
+    },
+    "wall_seconds_total": 2141.6,
+    "mean_wall_seconds_per_unit_concurrent": 113.26,
+    "generation": {
+      "calls": 1208,
+      "batches": 151,
+      "new_tokens": 84203,
+      "prompt_tokens": 408093,
+      "gpu_seconds": 2139.1,
+      "hit_max_new_tokens": 1,
+      "new_tokens_per_second": 39.4,
+      "mean_batch_size": 8.0
+    }
   }
 ]
