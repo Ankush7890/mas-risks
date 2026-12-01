@@ -122,3 +122,4 @@ Kept by the agent on the GPU machine (RTX 3090, 24 GB) so that a successor can c
 - 2026-12-01 03:47 UTC — olmo7b training-data generation stopped at once (4 kept items without a default turn-1 reply within 60 words); long-reason fallback for such items (deviation 3; Qwen unchanged); queue restarted.
 - 2026-12-01 04:42 UTC — health check: olmo7b training-data generation running (1,500 of 5,157 generations after ~45 min), no errors; HF sync alive; 747 GB free; git in sync.
 - 2026-12-01 05:42 UTC — health check: olmo7b training-data generation at 3,500 of 5,157, no errors; HF sync alive; 747 GB free; git in sync.
+- 2026-12-01 06:42 UTC — health check: olmo7b training data done 06:35 (4,253 examples per type, 488 change in discerning; 8B Qwen 4,398/504; 15 hold + 1 op dropped after retries; leak checks passed); val base running; HF sync alive; 747 GB free; git in sync.
