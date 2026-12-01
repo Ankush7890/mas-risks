@@ -123,3 +123,4 @@ Kept by the agent on the GPU machine (RTX 3090, 24 GB) so that a successor can c
 - 2026-12-01 04:42 UTC — health check: olmo7b training-data generation running (1,500 of 5,157 generations after ~45 min), no errors; HF sync alive; 747 GB free; git in sync.
 - 2026-12-01 05:42 UTC — health check: olmo7b training-data generation at 3,500 of 5,157, no errors; HF sync alive; 747 GB free; git in sync.
 - 2026-12-01 06:42 UTC — health check: olmo7b training data done 06:35 (4,253 examples per type, 488 change in discerning; 8B Qwen 4,398/504; 15 hold + 1 op dropped after retries; leak checks passed); val base running; HF sync alive; 747 GB free; git in sync.
+- 2026-12-01 07:45 UTC — health check: olmo7b val base done 07:12; naive_s0 training (step 187, loss 0.29, ~9 s/step, GPU 99%); first checkpoint naive_s0/ckpt_25 uploaded to the private HF repo (verified private); 747 GB free; git in sync.
