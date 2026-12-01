@@ -117,3 +117,4 @@ Kept by the agent on the GPU machine (RTX 3090, 24 GB) so that a successor can c
 - 2026-11-30 23:42 UTC — health check: olmo7b train filter running (1,141 of 6,280 round-1 samples, ~17/min, ETA ~05:00 UTC), no errors; GPU 20.9 GB; HF sync alive (no checkpoints yet); 747 GB free; git in sync.
 - 2026-12-01 00:42 UTC — health check: olmo7b train filter running (2,586 of 6,280 round-1 samples, ~24/min last hour), no errors; HF sync alive (no checkpoints yet); 747 GB free; git in sync.
 - 2026-12-01 01:42 UTC — health check: olmo7b train filter round 1 nearly done (5,998 of 6,280 samples), no errors; HF sync alive (no checkpoints yet); 747 GB free; git in sync.
+- 2026-12-01 02:42 UTC — health check: olmo7b train filter in top-up rounds (round 5: 19 items still short of quota), no errors; HF sync alive; 747 GB free; git in sync.
