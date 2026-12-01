@@ -139,3 +139,4 @@ Kept by the agent on the GPU machine (RTX 3090, 24 GB) so that a successor can c
 - 2026-12-01 20:42 UTC (olmo/gemma): olmo7b dev_b base 1050/2560 (11 replies hit max tokens so far; ETA ~22:45); HF sync 84 files, nothing new; queue + sync alive; 742 GB free; git in sync.
 - 2026-12-01 21:42 UTC (olmo/gemma): olmo7b dev_b base 1800/2560 (20 hit max tokens; ETA ~23:05); queue + sync alive (84 files); 742 GB free; git in sync.
 - 2026-12-01 22:42 UTC (olmo/gemma): olmo7b dev_b base 2500/2560 (29 hit max tokens); queue + sync alive (84 files); 742 GB free; git in sync. Pre-registration next.
+- 2026-12-01 22:55 UTC (olmo/gemma): olmo7b dev_b done 22:45; pre-registration written from val and dev_b only, tagged prereg-olmo7b; test_unseen_b starts.
