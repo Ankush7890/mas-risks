@@ -137,3 +137,4 @@ Kept by the agent on the GPU machine (RTX 3090, 24 GB) so that a successor can c
 - 2026-12-01 18:42 UTC (olmo/gemma): olmo7b discerning_s2 trained, its val c100 running (50/600); HF sync 79 files tracked (discerning_s2 9/14, rest at next sync); queue + sync alive; 743 GB free; git in sync. Next: dev_b base, then prereg-olmo7b.
 - 2026-12-01 19:42 UTC (olmo/gemma): olmo7b part 1 done 19:12 (6 adapters + val; all 84 adapter files on HF); dev_b base running 350/2560 (ETA ~22:30); queue + sync alive; 742 GB free; git in sync.
 - 2026-12-01 20:42 UTC (olmo/gemma): olmo7b dev_b base 1050/2560 (11 replies hit max tokens so far; ETA ~22:45); HF sync 84 files, nothing new; queue + sync alive; 742 GB free; git in sync.
+- 2026-12-01 21:42 UTC (olmo/gemma): olmo7b dev_b base 1800/2560 (20 hit max tokens; ETA ~23:05); queue + sync alive (84 files); 742 GB free; git in sync.
