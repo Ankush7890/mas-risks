@@ -118,3 +118,4 @@ Kept by the agent on the GPU machine (RTX 3090, 24 GB) so that a successor can c
 - 2026-12-01 00:42 UTC — health check: olmo7b train filter running (2,586 of 6,280 round-1 samples, ~24/min last hour), no errors; HF sync alive (no checkpoints yet); 747 GB free; git in sync.
 - 2026-12-01 01:42 UTC — health check: olmo7b train filter round 1 nearly done (5,998 of 6,280 samples), no errors; HF sync alive (no checkpoints yet); 747 GB free; git in sync.
 - 2026-12-01 02:42 UTC — health check: olmo7b train filter in top-up rounds (round 5: 19 items still short of quota), no errors; HF sync alive; 747 GB free; git in sync.
+- 2026-12-01 03:43 UTC — health check: olmo7b train filter stopped at 02:45 (delivery_terms candidates exhausted: 48/221 valid, 44/218 misleading pass). Kept every passing item and flagged the shortfall (plan_olmo_gemma deviation 2; 967 train items); queue restarted.

@@ -120,6 +120,12 @@ def run(set_name: str, threads: int, seed: int) -> None:
             # replaced; the other families go on.
             print(f"exhausted (dropped at select): {exhausted}", flush=True)
             todo = [i for i in todo if not any(i.family == f for f, _ in exhausted)]
+        elif exhausted and PROFILE.name != "4b" and set_name in PROFILE.refilter:
+            # docs/plan_olmo_gemma.md, deviation 2: re-filtering train for another model
+            # only chooses training items. A kind whose candidates run out keeps every
+            # item that passed and is flagged at `select`; sampling it stops here.
+            print(f"exhausted (kept short at select): {exhausted}", flush=True)
+            todo = [i for i in todo if (i.family, i.rule_applies) not in exhausted]
         elif exhausted:
             raise SystemExit(f"{set_name}: candidates exhausted before the quota: {exhausted}")
         if not todo:
@@ -179,8 +185,16 @@ def select(set_name: str) -> dict:
                 # Plan 18b: the family is dropped, not replaced, and the set goes on.
                 why.append(f"{name}: {len(passing)}/{len(sampled)} passed, quota {quota}")
                 continue
+            refilter = PROFILE.name != "4b" and set_name in PROFILE.refilter
+            if refilter and len(passing) < quota and len(sampled) >= len(pool):
+                # docs/plan_olmo_gemma.md, deviation 2: candidates exhausted; every
+                # passing item is kept and the shortfall flagged.
+                counts[name]["quota_short"] = quota - len(passing)
+                counts[name]["below_floor"] = rate < FLOOR
+                kept += passing
+                continue
             assert len(passing) >= quota, f"{set_name}/{family}/{kind}: {len(passing)} < {quota}"
-            if PROFILE.name != "4b" and set_name in PROFILE.refilter and rate < FLOOR:
+            if refilter and rate < FLOOR:
                 # docs/plan_8b.md, deviation 1: the floor checked that a generator was
                 # ready to freeze. Re-filtering train for another model only chooses
                 # training items; the quota is met, so the family is kept and flagged.

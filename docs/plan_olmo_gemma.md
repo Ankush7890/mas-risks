@@ -78,3 +78,12 @@ Test and val items were selected by the 4B Qwen filter. The analyst has seen the
    Batch size changes only the floating-point arithmetic of a sample, as noted in
    every run's metadata. The 33 filter samples written before the error were deleted
    (log `runs/olmo7b/filter_train_oom.stdout`) and the queue restarted.
+2. **Train filter: candidates exhausted in delivery_terms (2026-12-01).** OLMo passed
+   the 4-of-5 rule on only 48 of 221 valid and 44 of 218 misleading delivery_terms train
+   candidates (quotas 63 and 62), so the filter stopped (`candidates exhausted`). As in
+   plan_8b deviation 1, re-filtering train only chooses training items: for a re-filtered
+   train set, a kind whose candidates run out now keeps every item that passed and is
+   flagged `quota_short` (and `below_floor`) in `runs/<profile>/sets/train.selection.json`.
+   OLMo's train set has 967 items instead of 1,000 (delivery_terms 92 instead of 125);
+   warranty_terms misleading is below the floor with its quota filled. Consequence: OLMo's
+   training mix has fewer delivery_terms items, the ones OLMo already reads as Qwen did.
