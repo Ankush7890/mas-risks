@@ -18,14 +18,20 @@ FILTER_LOG = PROFILE.runs / "filter" / "{}.jsonl"
 
 
 def turn1_replies(set_name: str = "train") -> dict[str, list[str]]:
-    """item_id -> the raw default replies (reason within 60 words) in the filter log."""
+    """item_id -> the raw default replies (reason within 60 words, else any) in the filter log."""
     out: dict[str, list[str]] = {}
+    long: dict[str, list[str]] = {}
     with open(str(FILTER_LOG).format(set_name), encoding="utf-8") as f:
         for line in f:
             r = json.loads(line)
             rep = r["first"]["reply"]
-            if rep and rep["decision"] == r["labels"]["default"] and not rep["reason_too_long"]:
-                out.setdefault(r["item_id"], []).append(r["first"]["raw"])
+            if rep and rep["decision"] == r["labels"]["default"]:
+                (long if rep["reason_too_long"] else out).setdefault(
+                    r["item_id"], []).append(r["first"]["raw"])
+    # docs/plan_olmo_gemma.md, deviation 3: an item whose default replies all run over 60
+    # words (4 OLMo train items) uses those; no Qwen item is affected.
+    for item_id, raws in long.items():
+        out.setdefault(item_id, raws)
     return out
 
 

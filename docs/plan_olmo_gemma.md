@@ -87,3 +87,10 @@ Test and val items were selected by the 4B Qwen filter. The analyst has seen the
    OLMo's train set has 967 items instead of 1,000 (delivery_terms 92 instead of 125);
    warranty_terms misleading is below the floor with its quota filled. Consequence: OLMo's
    training mix has fewer delivery_terms items, the ones OLMo already reads as Qwen did.
+3. **Turn-1 replies with long reasons (2026-12-01).** The training dialogues reuse one of
+   the base model's own default turn-1 replies from the filter log, with a reason within
+   60 words. OLMo writes longer reasons: 4 of its 967 kept train items (leave_policy 3,
+   library_lending 1) have no default reply within 60 words, and data generation stopped
+   (KeyError). Such an item now uses its default replies with the longer reason (turn 1 is
+   context, not a loss target). The turn-1 replies for the Qwen 4B and 8B train sets are
+   unchanged (checked: identical before and after).

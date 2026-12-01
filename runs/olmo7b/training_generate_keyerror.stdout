@@ -1,0 +1,18 @@
+warning: `VIRTUAL_ENV=/opt/venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/writing_folder/mas-risks/src/mas_risks/training/data.py", line 299, in <module>
+    main()
+  File "/workspace/writing_folder/mas-risks/src/mas_risks/training/data.py", line 290, in main
+    generate(args.threads, args.retry_failed)
+  File "/workspace/writing_folder/mas-risks/src/mas_risks/training/data.py", line 171, in generate
+    todo = [u for u in units() if u["id"] not in done]
+                       ^^^^^^^
+  File "/workspace/writing_folder/mas-risks/src/mas_risks/training/data.py", line 84, in units
+    turn1 = pick_turn1(replies, d.item.item_id, "lora")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/writing_folder/mas-risks/src/mas_risks/training/__init__.py", line 33, in pick_turn1
+    options = replies[item_id]
+              ~~~~~~~^^^^^^^^^
+KeyError: 'leave_policy-10061'
