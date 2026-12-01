@@ -28,3 +28,5 @@ release/**/*.safetensors
 runs/test/test_unseen_b.jsonl
 # 8B profile: adapter weights stay local, like the 4B ones
 runs/8b/lora/*/ckpt_*/adapter_model.safetensors
+runs/olmo7b/lora/*/ckpt_*/adapter_model.safetensors
+runs/gemma4b/lora/*/ckpt_*/adapter_model.safetensors
