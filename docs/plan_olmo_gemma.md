@@ -94,3 +94,12 @@ Test and val items were selected by the 4B Qwen filter. The analyst has seen the
    (KeyError). Such an item now uses its default replies with the longer reason (turn 1 is
    context, not a loss target). The turn-1 replies for the Qwen 4B and 8B train sets are
    unchanged (checked: identical before and after).
+4. **CUDA allocator crash in the OLMo test run (2026-12-02).** At 06:49 UTC, during
+   test_unseen_b for naive_s0_c100 (1,108 of 2,400 dialogues logged), generation stopped
+   with a PyTorch internal assert in the CUDA caching allocator (`!handles_.at(i) INTERNAL
+   ASSERT FAILED`, CUDACachingAllocator.cpp:582), a driver/allocator fault under WSL, not a
+   memory shortage (GPU use was ~23 GB of 24 GB as in every earlier variant). The GPU
+   worked normally afterwards. As pre-registered, the run resumes: dialogues already
+   logged are kept, nothing is rerun, and the remaining ones are sampled with the same
+   spec (`runs/olmo7b/test/test_unseen_b.stdout` keeps the traceback). The queue was
+   restarted at 07:5x UTC.
