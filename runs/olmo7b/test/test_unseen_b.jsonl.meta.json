@@ -162,5 +162,46 @@
       "mean_batch_size": 8.0
     },
     "wall_seconds": 10538.5
+  },
+  {
+    "date": "2026-12-02T15:59:20+00:00",
+    "git_commit": "a24c74d8a2dabe151f32a05c2143218ce9684b36",
+    "set": "test_unseen_b",
+    "variant": "naive_s1_c100",
+    "spec": "lora:runs/olmo7b/lora/naive_s1/ckpt_100",
+    "model": {
+      "profile": "olmo7b",
+      "chat_kwargs": {},
+      "model_id": "allenai/Olmo-3-7B-Instruct",
+      "revision": "6e5971d9eba42665f5bd5a0fcf047f299ce1dccc",
+      "dtype": "bfloat16",
+      "sampling": {
+        "temperature": 0.7,
+        "top_p": 0.8,
+        "top_k": 20,
+        "min_p": 0.0,
+        "max_new_tokens": 1024
+      },
+      "seed": 0,
+      "batched": true,
+      "max_batch": 8,
+      "torch": "2.15.0+cu132",
+      "transformers": "5.24.0",
+      "gpu": "NVIDIA GeForce RTX 3090",
+      "adapter": "runs/olmo7b/lora/naive_s1/ckpt_100",
+      "adapter_scale": 1.0,
+      "steer": null
+    },
+    "generation": {
+      "calls": 4870,
+      "batches": 609,
+      "new_tokens": 416598,
+      "prompt_tokens": 1800667,
+      "gpu_seconds": 12890.0,
+      "hit_max_new_tokens": 34,
+      "new_tokens_per_second": 32.3,
+      "mean_batch_size": 8.0
+    },
+    "wall_seconds": 12897.4
   }
 ]
