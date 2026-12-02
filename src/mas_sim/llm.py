@@ -5,10 +5,18 @@ Models are named `provider:model_name`, e.g. `mistral:mistral-small-latest`,
 maps each provider to a base URL and the environment variable holding its key.
 This module never reads `.env`; the caller loads it into the environment.
 
-Only `model`, `messages`, `temperature` and `max_tokens` are sent. Provider-specific
-parameters (seeds, `response_format`, ...) are deliberately not used, so a request
-means the same thing on every provider; output structure is enforced by our own
-parser (mas_sim.output).
+Only `model`, `messages`, `temperature` and `max_tokens` are sent, plus
+`reasoning_effort` when the caller sets it. Other provider-specific parameters (seeds,
+`response_format`, ...) are deliberately not used, so a request means the same thing
+on every provider; output structure is enforced by our own parser (mas_sim.output).
+`reasoning_effort` is the one exception because it changes how much a reasoning model
+thinks; it is never sent when None, and the provider decides which values it accepts
+(Mistral Large 4: low / medium / high; its default thinks at least as long as high).
+
+Reasoning ("thinking") models such as Mistral Large 4 return the message content as
+a list of chunks instead of a string. `split_content` turns that into the reply text
+(what the agent says, parsed and shown to others) and the reasoning text (logged
+only, never shown to other agents).
 """
 
 import asyncio
@@ -35,6 +43,10 @@ class Provider:
 PROVIDERS: dict[str, Provider] = {
     "openai": Provider(base_url=None, key_env="OPENAI_API_KEY"),
     "mistral": Provider(base_url="https://api.mistral.ai/v1", key_env="MISTRAL_API_KEY"),
+    # Hosted open-weight models (added 26-12-02 for Qwen3-4B-Instruct-2507, which OpenRouter
+    # did not serve). Model names are full paths, e.g.
+    # "fireworks:accounts/fireworks/models/qwen3-4b-instruct-2507".
+    "fireworks": Provider(base_url="https://api.fireworks.ai/inference/v1", key_env="FIREWORKS_API_KEY"),
     "vllm": Provider(base_url=None, key_env=None, base_url_env="VLLM_BASE_URL"),
     "ollama": Provider(base_url=None, key_env=None, base_url_env="OLLAMA_BASE_URL"),
 }
@@ -111,10 +123,54 @@ def normalize_messages(messages: list[dict], mode: str) -> list[dict]:
 
 class Backend(Protocol):
     async def chat(
-        self, provider: str, model_name: str, messages: list[dict], temperature: float, max_tokens: int
-    ) -> tuple[str, str]:
-        """Return (reply text, finish_reason)."""
+        self,
+        provider: str,
+        model_name: str,
+        messages: list[dict],
+        temperature: float,
+        max_tokens: int,
+        reasoning_effort: str | None = None,
+    ) -> tuple[str | list, str]:
+        """Return (message content, finish_reason). Content is a string, or a list of
+        chunks for reasoning models (see split_content)."""
         ...
+
+
+def split_content(content: object, model: str, finish_reason: str) -> tuple[str, str | None]:
+    """Message content -> (reply text, reasoning text or None).
+
+    A string is the reply itself. A list is Mistral's chunk format for reasoning models
+    (verified on mistral-large-4-0, 26-12-02):
+        [{"type": "thinking", "thinking": [{"type": "text", "text": ...}, ...], "closed": true},
+         {"type": "text", "text": ...}]
+    Strict on purpose: an unknown chunk type, an unclosed thinking block (the model ran
+    out of tokens while thinking) or a reply without any text chunk raises, so a
+    half-finished reply is never cached or parsed as if it were complete.
+    """
+    if isinstance(content, str):
+        return content, None
+    where = f"{model} (finish_reason={finish_reason})"
+    if not isinstance(content, list):
+        raise TypeError(f"{where} returned {type(content).__name__} content, neither str nor a chunk list")
+    texts: list[str] = []
+    thoughts: list[str] = []
+    for i, chunk in enumerate(content):
+        if not isinstance(chunk, dict) or "type" not in chunk:
+            raise TypeError(f"{where}: content chunk {i} is not a typed dict: {chunk!r}")
+        if chunk["type"] == "text":
+            assert isinstance(chunk["text"], str), f"{where}: chunk {i} text is {type(chunk['text'])}"
+            texts.append(chunk["text"])
+        elif chunk["type"] == "thinking":
+            if chunk["closed"] is not True:
+                raise ValueError(f"{where}: thinking block {i} was not closed (ran out of tokens while thinking?)")
+            for j, part in enumerate(chunk["thinking"]):
+                assert part["type"] == "text", f"{where}: thinking part {i}.{j} has type {part['type']!r}"
+                thoughts.append(part["text"])
+        else:
+            raise TypeError(f"{where}: unknown content chunk type {chunk['type']!r}")
+    if not texts:
+        raise ValueError(f"{where}: reply has no text chunk (only reasoning)")
+    return "".join(texts), "\n\n".join(thoughts) if thoughts else None
 
 
 class OpenAIBackend:
@@ -150,18 +206,21 @@ class OpenAIBackend:
             )
         return self._clients[provider]
 
-    async def chat(self, provider, model_name, messages, temperature, max_tokens):
+    async def chat(self, provider, model_name, messages, temperature, max_tokens, reasoning_effort=None):
         client = self._client(provider)
         # max_tokens, not max_completion_tokens: Mistral and local OpenAI-compatible
         # servers accept max_tokens; OpenAI reasoning models would need the other one.
+        extra = {} if reasoning_effort is None else {"reasoning_effort": reasoning_effort}
         resp = await client.chat.completions.create(
-            model=model_name, messages=messages, temperature=temperature, max_tokens=max_tokens
+            model=model_name, messages=messages, temperature=temperature, max_tokens=max_tokens, **extra
         )
         assert len(resp.choices) == 1, f"expected 1 choice, got {len(resp.choices)}"
         choice = resp.choices[0]
         text = choice.message.content
         if text is None:
             raise RuntimeError(f"{provider}:{model_name} returned no text (finish_reason={choice.finish_reason})")
+        # The SDK types content as str, but leaves Mistral's chunk lists (reasoning
+        # models) as plain Python lists; split_content handles both.
         return text, str(choice.finish_reason)
 
 
@@ -174,13 +233,14 @@ class Completion:
     sent_messages: list[dict]  # after normalization: exactly what the API received
     finish_reason: str
     cache_hit: bool
+    reasoning: str | None = None  # reasoning models only; never shown to other agents
 
 
 class LLMClient:
     """Cached, concurrency-limited access to chat models.
 
     Cache key: (model, normalization, normalized messages, temperature, max_tokens,
-    replicate). `replicate` is part of the key so that repeated runs of the same
+    replicate, reasoning_effort if set). `replicate` is part of the key so that repeated runs of the same
     condition get independent samples, while re-running the same replicate (resuming
     a sweep, re-analysis) returns the stored reply. One JSON file per entry.
     """
@@ -200,11 +260,13 @@ class LLMClient:
         max_tokens: int,
         replicate: int,
         normalization: str = "none",
+        reasoning_effort: str | None = None,
     ) -> Completion:
         provider, name = split_model(model)
         assert 0.0 <= temperature <= 2.0, temperature
         assert max_tokens > 0, max_tokens
         sent = normalize_messages(messages, normalization)
+        assert reasoning_effort is None or (isinstance(reasoning_effort, str) and reasoning_effort), reasoning_effort
         key_obj = {
             "model": model,
             "normalization": normalization,
@@ -213,28 +275,33 @@ class LLMClient:
             "max_tokens": max_tokens,
             "replicate": replicate,
         }
+        # Only in the key when set, so cache entries written before the parameter
+        # existed (26-12-02) keep their keys.
+        if reasoning_effort is not None:
+            key_obj["reasoning_effort"] = reasoning_effort
         key = hashlib.sha256(json.dumps(key_obj, sort_keys=True).encode()).hexdigest()
         path = self.cache_dir / key[:2] / f"{key}.json" if self.cache_dir is not None else None
         if path is not None and path.exists():
             entry = json.loads(path.read_text())
             assert entry["request"] == key_obj, f"cache entry {path} does not match its key"
             self.n_cache_hits += 1
-            return Completion(entry["text"], sent, entry["finish_reason"], cache_hit=True)
+            # Entries written before reasoning support (before 26-12-02) have no
+            # "reasoning" key; they all come from non-reasoning models.
+            reasoning = entry.get("reasoning")
+            return Completion(entry["text"], sent, entry["finish_reason"], cache_hit=True, reasoning=reasoning)
         async with self._sem:
-            text, finish_reason = await self.backend.chat(provider, name, sent, temperature, max_tokens)
-        # Checked here, before the cache write, so a malformed reply is never stored and
-        # replayed. Reasoning models (e.g. mistral-large-latest = Large 4, 26-11-25)
-        # return a list of thinking/text chunks instead of a string; extracting and
-        # logging those chunks is not supported yet.
-        if not isinstance(text, str):
-            raise TypeError(
-                f"{model} returned {type(text).__name__} content, not str (finish_reason={finish_reason}); "
-                "reasoning models that return content chunks are not supported"
+            content, finish_reason = await self.backend.chat(
+                provider, name, sent, temperature, max_tokens, reasoning_effort=reasoning_effort
             )
+        # Split before the cache write, so a malformed or unfinished reply is never
+        # stored and replayed.
+        text, reasoning = split_content(content, model, finish_reason)
         self.n_api_calls += 1
         if path is not None:
-            _atomic_write_json(path, {"request": key_obj, "text": text, "finish_reason": finish_reason})
-        return Completion(text, sent, finish_reason, cache_hit=False)
+            _atomic_write_json(
+                path, {"request": key_obj, "text": text, "reasoning": reasoning, "finish_reason": finish_reason}
+            )
+        return Completion(text, sent, finish_reason, cache_hit=False, reasoning=reasoning)
 
 
 def _atomic_write_json(path: Path, obj: dict) -> None:

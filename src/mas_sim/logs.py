@@ -4,10 +4,12 @@ and per finished run ("run"). Analysis reads only these files.
 Record formats (all records have "type" and "run_id"):
 
 call: round, step, agent, agent_kind ("llm"|"scripted"|"replay"), model, temperature,
-      max_tokens, normalization, policy, cache_hit, finish_reason,
+      max_tokens, normalization, reasoning_effort (null when not sent; absent before
+      26-12-02), policy, cache_hit, finish_reason,
       messages (exactly as sent to the model; for non-LLM agents the context they got),
       visible ([round, step, sender] of each transcript message the agent could see),
-      raw, parsed (dict or null), parse_error (str or null)
+      raw, reasoning (reasoning models' thinking text, else null; absent in logs written
+      before 26-12-02), parsed (dict or null), parse_error (str or null)
 env:  round, step, data (whatever the scenario's after_step returned)
 run:  experiment, config, replicate, status ("ok"|"failed"), outcome (dict or null),
       error (str or null)
@@ -70,6 +72,8 @@ def format_run(records: list[dict], run_id: str) -> str:
             )
             for i, m in enumerate(r["messages"]):
                 out.append(f"<<<<< message {i}: {m['role']} >>>>>\n{m['content']}\n<<<<< end message {i} >>>>>")
+            if r.get("reasoning"):  # key absent in logs written before 26-12-02
+                out.append(f"<<<<< REASONING (not shown to others) >>>>>\n{r['reasoning']}\n<<<<< end reasoning >>>>>")
             out.append(f"<<<<< REPLY (finish_reason={r['finish_reason']}) >>>>>\n{r['raw']}\n<<<<< end reply >>>>>")
             if r["parse_error"] is not None:
                 out.append(f"!!!!! PARSE ERROR: {r['parse_error']}")

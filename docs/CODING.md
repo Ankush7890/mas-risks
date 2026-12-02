@@ -87,4 +87,5 @@ Run `make check` before you call coding work done, and report its result. It run
 Rules of thumb for this codebase:
 - `zip()` always gets `strict=True` (lint rule B905): silent truncation breaks the fail-loudly rule. For successive pairs use `itertools.pairwise`.
 - Read fields of an agent's parsed output through `Message.parsed_as(Schema)` or `Transcript.last_parsed(sender, Schema)`, not `.parsed.field`. They give the type checker the schema and assert that the output really has it.
+- Agent output schemas: some models (mistral-small-latest) write JSON keys in alphabetical order, whatever the schema order. Give the free-text reasoning field a name that sorts first (e.g. `analysis`), so the model thinks before it answers, and use arrays, not objects, for ordered values such as coordinates (`[row, col]`). Found in majority sway and withholding (26-11-25, 26-12-02).
 - Silence a lint or type finding only with a targeted `# noqa: CODE` / `# pyright: ignore[rule]` plus a one-line reason; never blanket-disable a rule to get a green run.

@@ -216,7 +216,7 @@ def test_llm_path_with_fake_backend(tmp_path):
     seen_models = []
 
     class Fake:
-        async def chat(self, provider, model_name, messages, temperature, max_tokens):
+        async def chat(self, provider, model_name, messages, temperature, max_tokens, reasoning_effort=None):
             seen_models.append(f"{provider}:{model_name}")
             who = messages[0]["content"].split(",")[0].removeprefix("You are ")
             return replies[who], "stop"

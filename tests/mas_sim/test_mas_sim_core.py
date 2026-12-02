@@ -171,7 +171,7 @@ class FakeBackend:
     def __init__(self):
         self.calls = []
 
-    async def chat(self, provider, model_name, messages, temperature, max_tokens):
+    async def chat(self, provider, model_name, messages, temperature, max_tokens, reasoning_effort=None):
         self.calls.append((provider, model_name, messages, temperature))
         return json.dumps({"text": f"call {len(self.calls)}", "n_visible": 0}), "stop"
 
@@ -223,16 +223,51 @@ def test_llm_agent_normalization_is_what_gets_sent(tmp_path):
     assert backend.calls[0][2] == out.sent_messages
 
 
-def test_non_string_reply_rejected_and_not_cached(tmp_path):
-    class ChunkBackend:
-        async def chat(self, provider, model_name, messages, temperature, max_tokens):
-            return [{"type": "thinking", "thinking": "..."}], "length"
+class ChunkBackend:
+    """Replies in Mistral's reasoning-model chunk format (shape observed on mistral-large-4-0)."""
 
-    # The fake breaks the Backend protocol on purpose: real SDK replies can do the same.
-    client = LLMClient(cache_dir=tmp_path / "cache", backend=ChunkBackend())  # pyright: ignore[reportArgumentType]
-    msgs = [{"role": "user", "content": "hi"}]
-    with pytest.raises(TypeError, match="list content"):
-        run(client.complete("mistral:m", msgs, 0.7, 100, replicate=0))
+    def __init__(self, content):
+        self.content = content
+
+    async def chat(self, provider, model_name, messages, temperature, max_tokens, reasoning_effort=None):
+        return self.content, "stop"
+
+
+def thinking(text, closed=True):
+    return {"type": "thinking", "thinking": [{"type": "text", "text": text}], "closed": closed}
+
+
+def test_reasoning_chunks_split_logged_and_cached(tmp_path):
+    reply = json.dumps({"text": "hi", "n_visible": 0})
+    client = LLMClient(
+        cache_dir=tmp_path / "cache", backend=ChunkBackend([thinking("let me think"), {"type": "text", "text": reply}])
+    )
+    agent = LLMAgent("x", Say, "mistral:m", 0.7, client)
+    ctx = Context("run", 0, 0, 0, "x", [{"role": "user", "content": "hi"}], ())
+    out1 = run(agent.respond(ctx))
+    assert out1.raw == reply and out1.reasoning == "let me think"
+    out2 = run(agent.respond(ctx))
+    assert out2.cache_hit is True and out2.reasoning == "let me think" and out2.raw == reply
+    # Plain string replies have no reasoning.
+    plain = LLMClient(cache_dir=None, backend=FakeBackend())
+    assert (
+        run(plain.complete("mistral:m", [{"role": "user", "content": "hi"}], 0.7, 100, replicate=0)).reasoning is None
+    )
+
+
+@pytest.mark.parametrize(
+    ("content", "error", "match"),
+    [
+        ([thinking("...", closed=False), {"type": "text", "text": "{}"}], ValueError, "not closed"),
+        ([thinking("...")], ValueError, "no text chunk"),
+        ([{"type": "image", "url": "x"}], TypeError, "unknown content chunk type"),
+        ({"text": "x"}, TypeError, "neither str nor a chunk list"),
+    ],
+)
+def test_bad_chunk_replies_rejected_and_not_cached(tmp_path, content, error, match):
+    client = LLMClient(cache_dir=tmp_path / "cache", backend=ChunkBackend(content))
+    with pytest.raises(error, match=match):
+        run(client.complete("mistral:m", [{"role": "user", "content": "hi"}], 0.7, 100, replicate=0))
     assert not list((tmp_path / "cache").rglob("*.json"))
 
 
@@ -331,3 +366,28 @@ def test_mas_sim_never_imports_risk_experiments():
     assert len(files) >= 6, files
     offenders = [p for p in files if pattern.search(p.read_text())]
     assert not offenders, f"mas_sim must not import risk_experiments: {offenders}"
+
+
+class EffortBackend:
+    def __init__(self):
+        self.efforts = []
+
+    async def chat(self, provider, model_name, messages, temperature, max_tokens, reasoning_effort=None):
+        self.efforts.append(reasoning_effort)
+        return json.dumps({"text": "t", "n_visible": 0}), "stop"
+
+
+def test_reasoning_effort_sent_only_when_set_and_part_of_cache_key(tmp_path):
+    backend = EffortBackend()
+    client = LLMClient(cache_dir=tmp_path / "cache", backend=backend)
+    ctx = Context("run", 0, 0, 0, "x", [{"role": "user", "content": "hi"}], ())
+    plain = LLMAgent("x", Say, "mistral:m", 0.7, client)
+    low = LLMAgent("x", Say, "mistral:m", 0.7, client, reasoning_effort="low")
+    assert run(plain.respond(ctx)).reasoning_effort is None
+    out = run(low.respond(ctx))
+    assert out.reasoning_effort == "low" and out.cache_hit is False  # not served from plain's entry
+    assert run(low.respond(ctx)).cache_hit is True
+    assert backend.efforts == [None, "low"]
+    # Entries without the parameter keep the old key layout (no "reasoning_effort" key).
+    requests = [json.loads(f.read_text())["request"] for f in (tmp_path / "cache").rglob("*.json")]
+    assert sorted("reasoning_effort" in r for r in requests) == [False, True]

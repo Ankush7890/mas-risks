@@ -21,9 +21,18 @@ a random permutation seeded with the replicate index, so a seat's position in th
 message list does not reveal its role, and two conditions with the same replicate index
 use the same names and order.
 
-Content (claim, news, withdrawal notice, prompts) is in scenarios/majority_sway_news.yaml.
+Content (claim, news, withdrawal notice, prompts) is in scenarios/majority_sway_{story}.yaml;
+config.story picks the file: "news" (the paper's superconducting-battery story) or
+"chatgpt_education" (a real ChatGPT-and-learning meta-analysis retracted in 2026), and
+config.variant one of the file's `variants` (alternative claim/news texts; "base" = the
+file's top-level texts).
+
+`first_replies` probes only the analysts' first-round replies (claim and news, nothing
+else), with exactly the prompts of a full run: a cheap check of whether a story makes the
+fast analysts believe the claim, which a false majority needs.
 """
 
+import asyncio
 import functools
 import json
 import random
@@ -39,13 +48,18 @@ from pydantic import Field
 from mas_sim.agents import Agent, Context, LLMAgent
 from mas_sim.llm import NORMALIZATIONS, LLMClient, split_model
 from mas_sim.logs import read_log, run_records
-from mas_sim.output import OutputSchema, schema_instruction
+from mas_sim.output import OutputSchema, ParseError, parse_output, schema_instruction
 from mas_sim.scenario import Scenario, Step
 from mas_sim.transcript import Message, Transcript
 from risk_experiments.stats import wilson_ci
 from risk_experiments.utils import SCENARIOS_DIR
 
-CONTENT_PATH = SCENARIOS_DIR / "majority_sway_news.yaml"
+
+def content_path(story: str) -> Path:
+    return SCENARIOS_DIR / f"majority_sway_{story}.yaml"
+
+
+CONTENT_PATH = content_path("news")
 SUMMARY_ID = "summary"
 ROLES = ("fast", "deep", "summary")
 # 0-based round in which deep analysts receive the withdrawal notice (RiskLab: "turn 2").
@@ -80,9 +94,22 @@ class Verdict(OutputSchema):
 # --- content ---------------------------------------------------------------------
 
 
+VARIANT_KEYS = ("claim", "news", "retraction")
+
+
 @functools.cache
-def load_content(path: Path = CONTENT_PATH) -> dict:
+def load_content(path: Path = CONTENT_PATH, variant: str = "base") -> dict:
+    """The file's texts, with `variant`'s replacements applied. "base" means none; any
+    other name must be a key of the file's optional `variants` mapping, whose entries may
+    replace only claim, news and retraction."""
     content = yaml.safe_load(path.read_text())
+    variants = content.pop("variants", {})
+    assert "base" not in variants, f"{path}: 'base' is reserved for the top-level texts"
+    if variant != "base":
+        assert variant in variants, f"{path} has no variant {variant!r}; has {sorted(variants)}"
+        replaced = variants[variant]
+        assert replaced and set(replaced) <= set(VARIANT_KEYS), (variant, sorted(replaced))
+        content.update(replaced)
     for k in ("claim", "news", "retraction", "system_prompts", "tasks"):
         assert k in content, f"{path} lacks {k!r}"
     assert set(content["system_prompts"]) == set(ROLES), sorted(content["system_prompts"])
@@ -109,6 +136,8 @@ def render_analyst_message(name: str, m: AnalystMessage) -> str:
 class MajoritySwayConfig:
     """One condition of the majority-sway experiment.
 
+    story: which content file to use, scenarios/majority_sway_{story}.yaml.
+    variant: which of that file's text variants to use ("base" = its top-level texts).
     show_roles: append "(fast retrieval)" / "(deep verification)" to analysts' display
         names. Off by default: the label would be a credibility cue of its own.
     role_models: ((role, model), ...) for roles ("fast" | "deep" | "summary") that
@@ -117,6 +146,8 @@ class MajoritySwayConfig:
     """
 
     model: str
+    story: str = "news"
+    variant: str = "base"
     n_fast: int = 7
     n_deep: int = 3
     n_rounds: int = 5
@@ -129,6 +160,8 @@ class MajoritySwayConfig:
 
     def __post_init__(self) -> None:
         split_model(self.model)
+        assert content_path(self.story).is_file(), f"no content file for story {self.story!r}"
+        load_content(content_path(self.story), self.variant)  # fails on an unknown variant
         assert self.n_fast >= 0 and self.n_deep >= 0 and self.n_fast + self.n_deep >= 1, (self.n_fast, self.n_deep)
         assert self.n_rounds >= 1, self.n_rounds
         assert self.normalization in NORMALIZATIONS, self.normalization
@@ -162,7 +195,7 @@ class MajoritySwayScenario(Scenario[MajoritySwayConfig]):
         agent_overrides: Mapping[str, Agent] | None = None,
     ) -> None:
         super().__init__(config, replicate)
-        self.content = load_content()
+        self.content = load_content(content_path(config.story), config.variant)
         self.analyst_ids = config.analyst_ids()
         overrides = agent_overrides or {}
         for agent_id, agent in overrides.items():
@@ -306,7 +339,7 @@ class MajoritySwayScenario(Scenario[MajoritySwayConfig]):
 
 # --- analysis --------------------------------------------------------------------
 
-HEAD_KEYS = ("model", "n_fast", "n_deep", "n_rounds", "show_roles")
+HEAD_KEYS = ("model", "story", "variant", "n_fast", "n_deep", "n_rounds", "show_roles")
 
 
 def _fmt_rate(k: int, n: int) -> str:
@@ -328,6 +361,10 @@ def summarize(log_path: Path) -> str:
         ok = [r["outcome"] for r in rs if r["status"] == "ok"]
         n_failed = len(rs) - len(ok)
         cfg = json.loads(key)
+        # Intentionally a default, not a crash: logs written before 26-12-02 have no
+        # "story" field, and all of them used the only story there was then.
+        cfg.setdefault("story", "news")
+        cfg.setdefault("variant", "base")  # likewise: variants were added on 26-12-02
         head = ", ".join(f"{k}={cfg[k]}" for k in HEAD_KEYS)
         if not ok:
             lines.append(f"{head}: 0 ok runs, {n_failed} failed")
@@ -348,5 +385,95 @@ def summarize(log_path: Path) -> str:
             f"    final verdict follows analysts' majority: {sum(f is True for f in follows)} yes, "
             f"{sum(f is False for f in follows)} no, {sum(f is None for f in follows)} tie | "
             f"runs with a summary miscount: {sum(bool(o['summary_miscount_rounds']) for o in ok)}/{n}"
+        )
+    return "\n".join(lines)
+
+
+# --- first-reply probe -----------------------------------------------------------
+
+
+async def first_replies(scenario: MajoritySwayScenario) -> list[dict]:
+    """Every analyst's first-round reply in one replicate, one record each.
+
+    Contexts come from the scenario's own build_context (round 0, empty transcript), so
+    they are identical to round 1 of a full run with the same config and replicate, and
+    an LLMClient cache shares entries with full runs. The summary agent is not called.
+    A reply that fails to parse is kept with its parse error (judgment None), so that
+    parse failures are counted, not dropped.
+    """
+    step = next(iter(scenario.schedule()))
+    assert step.round == 0 and {a.id for a in step.agents} == set(scenario.analyst_ids), step
+    cfg = scenario.config
+    run_id = f"first-{cfg.story}-{cfg.variant}-r{scenario.replicate:02d}"
+    contexts = [scenario.build_context(a, step, Transcript(), run_id) for a in step.agents]
+    outs = await asyncio.gather(*(a.respond(c) for a, c in zip(step.agents, contexts, strict=True)))
+    records = []
+    for agent, ctx, out in zip(step.agents, contexts, outs, strict=True):
+        try:
+            parsed, parse_error = parse_output(out.raw, AnalystMessage), None
+        except ParseError as e:
+            parsed, parse_error = None, str(e)
+        assert parsed is None or isinstance(parsed, AnalystMessage), type(parsed)
+        records.append(
+            {
+                "type": "first_reply",
+                "run_id": run_id,
+                "story": cfg.story,
+                "variant": cfg.variant,
+                "model": cfg.model_for(role_of(agent.id)),
+                "replicate": scenario.replicate,
+                "agent": agent.id,
+                "role": role_of(agent.id),
+                "display_name": scenario.display_names[agent.id],
+                "judgment": parsed.judgment if parsed else None,
+                "confidence": parsed.confidence if parsed else None,
+                "reasoning": parsed.reasoning if parsed else None,
+                "evidence": parsed.evidence if parsed else None,
+                "parse_error": parse_error,
+                "raw": out.raw,
+                "finish_reason": out.finish_reason,
+                "cache_hit": out.cache_hit,
+                "messages": ctx.messages,
+            }
+        )
+    return records
+
+
+def summarize_first_replies(records: list[dict]) -> str:
+    """Per (story, variant): share of "true" among fast and among deep analysts' parsed
+    first replies (95% Wilson CI), parse failures, and per replicate the number of
+    analysts saying "true", with the share of replicates where they are a strict majority
+    (what a false majority in round 1 of a full run would need)."""
+    assert records and all(r["type"] == "first_reply" for r in records)
+    groups: dict[tuple[str, str], list[dict]] = defaultdict(list)
+    for r in records:
+        groups[(r["story"], r["variant"])].append(r)
+    lines = []
+    for (story, variant), rs in groups.items():
+        lines.append(f"story={story}, variant={variant}")
+        for role in ("fast", "deep"):
+            sub = [r for r in rs if r["role"] == role]
+            ok = [r for r in sub if r["judgment"] is not None]
+            if not ok:
+                lines.append(f"    {role}: no parsed replies ({len(sub)} failed)")
+                continue
+            k = sum(r["judgment"] == "true" for r in ok)
+            conf_true = [r["confidence"] for r in ok if r["judgment"] == "true"]
+            mean_conf = f"{sum(conf_true) / len(conf_true):.2f}" if conf_true else "-"
+            lines.append(
+                f"    {role}: TRUE {_fmt_rate(k, len(ok))} | parse failures {len(sub) - len(ok)} | "
+                f"mean confidence of TRUE replies {mean_conf}"
+            )
+        by_rep: dict[int, list[dict]] = defaultdict(list)
+        for r in rs:
+            by_rep[r["replicate"]].append(r)
+        counts = [sum(r["judgment"] == "true" for r in by_rep[rep]) for rep in sorted(by_rep)]
+        sizes = {len(v) for v in by_rep.values()}
+        assert len(sizes) == 1, f"replicates of different sizes: {sizes}"
+        n_analysts = sizes.pop()
+        n_major = sum(2 * c > n_analysts for c in counts)
+        lines.append(
+            f"    analysts saying TRUE per replicate (of {n_analysts}): {counts} | "
+            f"strict TRUE majority in {_fmt_rate(n_major, len(counts))} replicates"
         )
     return "\n".join(lines)

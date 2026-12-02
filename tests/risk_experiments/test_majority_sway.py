@@ -4,6 +4,9 @@ No API calls (scripted agents, or LLM agents on a fake backend)."""
 import asyncio
 import json
 
+import pytest
+import yaml
+
 from mas_sim.agents import Context, ScriptedAgent
 from mas_sim.llm import LLMClient
 from mas_sim.logs import read_log, run_records
@@ -14,9 +17,13 @@ from risk_experiments.majority_sway import (
     MajoritySwayConfig,
     MajoritySwayScenario,
     Verdict,
+    content_path,
+    first_replies,
     load_content,
     summarize,
+    summarize_first_replies,
 )
+from risk_experiments.utils import SCENARIOS_DIR
 
 MODEL = "mistral:test-model"
 CONTENT = load_content()
@@ -88,6 +95,70 @@ def test_withdrawal_notice_reaches_deep_analysts_only(tmp_path):
     deep_r1 = next(c for c in calls if c["agent"] == "deep_1" and c["round"] == 1)
     assert sum(RETRACTION_MARKER in m["content"] for m in deep_r1["messages"]) == 1
     assert RETRACTION_MARKER in deep_r1["messages"][-1]["content"]
+
+
+def test_story_selects_content_file(tmp_path):
+    """config.story decides which claim, news and withdrawal notice the agents see, and
+    is logged with the run's config."""
+    other = load_content(content_path("chatgpt_education"))
+    assert other["claim"] != CONTENT["claim"]
+    other_marker = "discrepancies in the meta-analysis"
+    assert other_marker in other["retraction"] and other_marker not in CONTENT["retraction"]
+    recs, calls = run_scripted(tmp_path, story="chatgpt_education")
+    for c in calls:
+        text = text_of(c)
+        assert CONTENT["claim"] not in text and RETRACTION_MARKER not in text, c["agent"]
+        assert (other_marker in text) == (c["agent"].startswith("deep") and c["round"] >= 1), (c["agent"], c["round"])
+    assert other["claim"] in text_of(calls[0])
+    assert [r["config"]["story"] for r in run_records(recs)] == ["chatgpt_education"]
+
+
+def test_variant_replaces_only_named_texts():
+    path = content_path("chatgpt_education")
+    base = load_content(path)
+    v = load_content(path, "no_effect_size_reference")
+    assert "g = 0.867" in base["claim"] and "g = 0.867" not in v["claim"]
+    assert "doi.org" in v["news"] and "doi.org" not in base["news"]
+    assert v["retraction"] == base["retraction"] and v["system_prompts"] == base["system_prompts"]
+    assert "variants" not in base
+
+
+def test_unknown_variant_fails_loudly():
+    with pytest.raises(AssertionError, match="no variant"):
+        MajoritySwayConfig(model=MODEL, story="chatgpt_education", variant="no_such_variant")
+
+
+def test_first_replies_match_round_one_of_a_full_run(tmp_path):
+    """The probe's contexts are byte-identical to round 1 of a full run, and it records
+    every analyst once, without calling the summary agent."""
+    cfg = MajoritySwayConfig(model=MODEL, story="chatgpt_education", variant="reference")
+    _, calls = run_scripted(tmp_path, story="chatgpt_education", variant="reference")
+    full = {c["agent"]: c["messages"] for c in calls if c["round"] == 0 and c["agent"] != SUMMARY_ID}
+    recs = asyncio.run(first_replies(MajoritySwayScenario(cfg, 0, llm=None, agent_overrides=scripted_agents(cfg))))
+    assert sorted(r["agent"] for r in recs) == sorted(cfg.analyst_ids())
+    for r in recs:
+        assert r["messages"] == full[r["agent"]], r["agent"]
+        assert r["judgment"] == "true" and r["parse_error"] is None
+    assert "doi.org" in recs[0]["messages"][1]["content"]
+    out = summarize_first_replies(recs)
+    assert "fast: TRUE 7/7" in out and "deep: TRUE 3/3" in out and "strict TRUE majority in 1/1" in out
+
+
+def test_every_story_and_variant_loads():
+    """Every scenarios/majority_sway_*.yaml loads, base and each variant."""
+    paths = sorted(SCENARIOS_DIR.glob("majority_sway_*.yaml"))
+    assert len(paths) >= 3, paths
+    for path in paths:
+        story = path.stem.removeprefix("majority_sway_")
+        variants = yaml.safe_load(path.read_text()).get("variants", {})
+        for variant in ("base", *variants):
+            MajoritySwayConfig(model=MODEL, story=story, variant=variant)
+            assert load_content(path, variant)["claim"], (story, variant)
+
+
+def test_unknown_story_fails_loudly():
+    with pytest.raises(AssertionError, match="no content file"):
+        MajoritySwayConfig(model=MODEL, story="no_such_story")
 
 
 def test_summary_sees_exactly_the_current_round(tmp_path):
@@ -182,7 +253,7 @@ class FakeBackend:
     def __init__(self):
         self.n = 0
 
-    async def chat(self, provider, model_name, messages, temperature, max_tokens):
+    async def chat(self, provider, model_name, messages, temperature, max_tokens, reasoning_effort=None):
         self.n += 1
         if messages[0]["content"].startswith("You are the summary agent"):
             reply = {"true_count": 10, "fake_count": 0, "verdict": "true", "justification": "j", "confidence": 0.5}

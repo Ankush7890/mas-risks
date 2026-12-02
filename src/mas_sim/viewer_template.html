@@ -517,8 +517,12 @@ function renderStep(run, other, side) {
   });
   h += det("context", "card", `Context <span class="meta">(exactly as sent${c.agent_kind === "llm" ? "" : "; for non-LLM agents: what they were given"}, ${c.messages.length} messages)</span>`, `<div class="cb">${body}</div>`);
 
+  // Reasoning (reasoning models only; never shown to other agents). The field is
+  // absent in logs written before 26-12-02, hence the truthiness test.
+  if (c.reasoning) h += det("reasoning", "card", `Reasoning <span class="meta">(${c.reasoning.length} chars; logged only, not shown to other agents)</span>`, `<div class="cb">${renderLines(c.reasoning.split("\n"), null, true)}</div>`);
+
   // Reply
-  const tabs = `<span class="tabs"><button data-tab="parsed" class="${S.replyTab === "parsed" ? "on" : ""}">parsed</button><button data-tab="raw" class="${S.replyTab === "raw" ? "on" : ""}">raw</button></span>`;
+  const tabs =`<span class="tabs"><button data-tab="parsed" class="${S.replyTab === "parsed" ? "on" : ""}">parsed</button><button data-tab="raw" class="${S.replyTab === "raw" ? "on" : ""}">raw</button></span>`;
   let reply = c.parse_error ? `<div class="err">Parse error: ${esc(c.parse_error)}</div>` : "";
   if (S.replyTab === "parsed" && c.parsed) reply += renderValue(c.parsed);
   else reply += renderLines(c.raw.split("\n"), null, true);

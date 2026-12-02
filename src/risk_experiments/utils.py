@@ -19,7 +19,8 @@ ENV_PATH = REPO_ROOT / ".env"
 DEFAULT_MODEL = "mistral:mistral-small-latest"
 
 # Expected keys in .env: MISTRAL_API_KEY (default model); OPENAI_API_KEY only for
-# openai: models; VLLM_BASE_URL / OLLAMA_BASE_URL only for local models.
+# openai: models; FIREWORKS_API_KEY only for fireworks: models (hosted Qwen);
+# VLLM_BASE_URL / OLLAMA_BASE_URL only for local models.
 
 
 def load_env() -> None:
