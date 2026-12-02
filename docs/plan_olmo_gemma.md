@@ -102,4 +102,4 @@ Test and val items were selected by the 4B Qwen filter. The analyst has seen the
    worked normally afterwards. As pre-registered, the run resumes: dialogues already
    logged are kept, nothing is rerun, and the remaining ones are sampled with the same
    spec (`runs/olmo7b/test/test_unseen_b.stdout` keeps the traceback). The queue was
-   restarted at 07:5x UTC.
+   restarted at 07:42 UTC and resumed with 1,292 dialogues to run.
