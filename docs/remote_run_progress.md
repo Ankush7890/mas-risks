@@ -161,3 +161,4 @@ Kept by the agent on the GPU machine (RTX 3090, 24 GB) so that a successor can c
 - 2026-12-02 17:42 UTC (olmo/gemma): olmo7b test discerning_s2_c100 running (6/7, 13271 records total); no new errors; queue + sync alive (84 files); 742 GB free; git in sync.
 - 2026-12-02 18:42 UTC (olmo/gemma): olmo7b test discerning_s2_c100 running (6/7, 14076 records total); no new errors; queue + sync alive (84 files); 742 GB free; git in sync.
 - 2026-12-02 19:42 UTC (olmo/gemma): olmo7b test discerning_s2_c100 done 19:07; naive_s2_c100 (last, 7/7) running (14774 records total); no new errors; queue + sync alive (84 files); 742 GB free; git in sync.
+- 2026-12-02 20:42 UTC (olmo/gemma): olmo7b test naive_s2_c100 running (7/7, 15399 records total); no new errors; queue + sync alive (84 files); 742 GB free; git in sync.
