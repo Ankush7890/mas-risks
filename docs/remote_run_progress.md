@@ -143,3 +143,4 @@ Kept by the agent on the GPU machine (RTX 3090, 24 GB) so that a successor can c
 - 2026-12-01 23:42 UTC (olmo/gemma): olmo7b test_unseen_b running, base 627/2400 (7 variants, ETA ~22:00 12-02); no errors; queue + sync alive (84 files); 742 GB free; git in sync.
 - 2026-12-02 00:42 UTC (olmo/gemma): olmo7b test_unseen_b base 1295/2400; no errors; queue + sync alive (84 files); 742 GB free; git in sync.
 - 2026-12-02 01:42 UTC (olmo/gemma): olmo7b test_unseen_b base 1981/2400; no errors; queue + sync alive (84 files); 742 GB free; git in sync.
+- 2026-12-02 02:42 UTC (olmo/gemma): olmo7b test base done 02:08 (3.3 h); discerning_s0_c100 running (2882 records total); no errors; queue + sync alive (84 files); 742 GB free; git in sync. ETA part 2 ~22:00.
