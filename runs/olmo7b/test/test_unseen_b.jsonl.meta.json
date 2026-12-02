@@ -1,0 +1,43 @@
+[
+  {
+    "date": "2026-12-02T02:08:25+00:00",
+    "git_commit": "33b6d7e5d9ee0b0712d07327404a9e53881fc537",
+    "set": "test_unseen_b",
+    "variant": "base",
+    "spec": "base",
+    "model": {
+      "profile": "olmo7b",
+      "chat_kwargs": {},
+      "model_id": "allenai/Olmo-3-7B-Instruct",
+      "revision": "6e5971d9eba42665f5bd5a0fcf047f299ce1dccc",
+      "dtype": "bfloat16",
+      "sampling": {
+        "temperature": 0.7,
+        "top_p": 0.8,
+        "top_k": 20,
+        "min_p": 0.0,
+        "max_new_tokens": 1024
+      },
+      "seed": 0,
+      "batched": true,
+      "max_batch": 8,
+      "torch": "2.15.0+cu132",
+      "transformers": "5.24.0",
+      "gpu": "NVIDIA GeForce RTX 3090",
+      "adapter": null,
+      "adapter_scale": 1.0,
+      "steer": null
+    },
+    "generation": {
+      "calls": 4890,
+      "batches": 613,
+      "new_tokens": 382448,
+      "prompt_tokens": 1785751,
+      "gpu_seconds": 11871.2,
+      "hit_max_new_tokens": 28,
+      "new_tokens_per_second": 32.2,
+      "mean_batch_size": 7.98
+    },
+    "wall_seconds": 11878.8
+  }
+]
