@@ -258,5 +258,57 @@
       "new_tokens_per_second": 65.8,
       "mean_batch_size": 15.8
     }
+  },
+  {
+    "date": "2026-12-03T13:19:23+00:00",
+    "git_commit": "f5f47167ca3f881ff5af1df6fb754e7eab20b865",
+    "set": "val",
+    "variant": "discerning_s2_c100",
+    "prompts": "reason_first",
+    "first_turn_only": false,
+    "families": null,
+    "spec": "lora:runs/gemma4b/lora/discerning_s2/ckpt_100",
+    "fingerprint": {
+      "system_prompt_sha256": "c367ab09b6b410f6d13f814237e197bf557021570650c51dcab46efb2d39c86d",
+      "adapter_sha256": "d0cfce5c1c61b173bcafc3c43d8a66419ce0ed26e55a7ec0e56009c0be79ae75"
+    },
+    "stratified": null,
+    "units_run": 600,
+    "threads": 32,
+    "model": {
+      "profile": "gemma4b",
+      "chat_kwargs": {},
+      "model_id": "google/gemma-4-E4B-it",
+      "revision": "4ecc2ba63bcac23ba4a767fc87025b1450f84c9c",
+      "dtype": "bfloat16",
+      "sampling": {
+        "temperature": 0.7,
+        "top_p": 0.8,
+        "top_k": 20,
+        "min_p": 0.0,
+        "max_new_tokens": 1024
+      },
+      "seed": 0,
+      "batched": true,
+      "max_batch": 16,
+      "torch": "2.15.0+cu132",
+      "transformers": "5.24.0",
+      "gpu": "NVIDIA GeForce RTX 3090",
+      "adapter": "runs/gemma4b/lora/discerning_s2/ckpt_100",
+      "adapter_scale": 1.0,
+      "steer": null
+    },
+    "wall_seconds_total": 1570.4,
+    "mean_wall_seconds_per_unit_concurrent": 82.37,
+    "generation": {
+      "calls": 1207,
+      "batches": 77,
+      "new_tokens": 99157,
+      "prompt_tokens": 437560,
+      "gpu_seconds": 1567.0,
+      "hit_max_new_tokens": 0,
+      "new_tokens_per_second": 63.3,
+      "mean_batch_size": 15.68
+    }
   }
 ]
