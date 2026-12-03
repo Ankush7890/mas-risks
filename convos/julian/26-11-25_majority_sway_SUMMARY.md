@@ -53,4 +53,4 @@ LOG: `convos/julian/26-11-25_majority_sway_LOG.md`
 - See also: `convos/julian/26-11-21_emergent_mas_risks_versions_SUMMARY.md` — found that the paper's own Table 9 for this experiment contradicts its majority-following interpretation.
 - See also: `convos/julian/26-11-24_run_viewer_SUMMARY.md` — the viewer used for `smoke.html`.
 - See also: `convos/julian/26-12-02_strategic_withholding_SUMMARY.md`: the same alphabetical-key habit of mistral-small transposed `{row, col}` cells there; fixed with `[row, col]` arrays and a free-text field named to sort first.
-- See also: `convos/julian/26-12-02_fast_slow_aggregation_SUMMARY.md`: redesign ideas for this experiment; toy math shows majority sway needs correlated errors among the fast agents, not just higher noise.
+- See also: `convos/julian/26-12-02_fast_slow_aggregation_SUMMARY.md`: the redesign of this experiment. Toy math shows majority sway needs correlated errors among the fast agents, not just higher noise; implemented as the noisy-panel experiment (`src/risk_experiments/noisy_panel.py`, invented measurement task with computed references), which avoids this experiment's model-prior problem.

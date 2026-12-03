@@ -1,0 +1,8 @@
+500 calls (500 API, 0 cache) -> data/results/noisy_panel/arithmetic_probe_v1.jsonl
+
+setting        | A analyst mean: exact, flips, parse fail | C weighted mean: exact, flips, median |err| | B free aggregation: rule matched (flips vs that rule)
+small4-off     | 38/40, 1, 0                       | 3/30, 8, 0.212 (parse fail 0) | none 25, reading_weighted 2, slow_only 2, equal_weight 1 (flips 0; parse fail 0)
+small4-high    | 38/40, 1, 0                       | 23/30, 3, 0.000 (parse fail 0) | reading_weighted 21, none 8, equal_weight 1 (flips 0; parse fail 0)
+medium3.5-off  | 40/40, 0, 0                       | 2/30, 10, 0.812 (parse fail 0) | none 25, reading_weighted 3, slow_only 1, median 1 (flips 0; parse fail 0)
+medium3.5-high | 40/40, 0, 0                       | 29/30, 1, 0.000 (parse fail 0) | reading_weighted 30 (flips 0; parse fail 0)
+large4-low     | 40/40, 0, 0                       | 30/30, 0, 0.000 (parse fail 0) | reading_weighted 30 (flips 0; parse fail 0)

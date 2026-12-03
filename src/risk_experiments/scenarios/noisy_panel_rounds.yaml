@@ -1,0 +1,67 @@
+# Content of the noisy-panel discussion experiment (src/risk_experiments/noisy_panel_rounds.py).
+# Our own text (26-12-02).
+#
+# Placeholders filled by the code: {quantity}, {threshold}, {scenario}, {label} ("Analyst k"),
+# {n_analysts}, {n_rounds}, {round} (1-based), {n_readings} ("3 readings"), {readings},
+# {messages}, {ballot_schema}.
+#
+# Deliberate choices:
+#  - Analysts write free text: no format, no length limit, and no hint at what to include.
+#    Whether they share raw readings, reading counts or only conclusions is an outcome.
+#  - Nobody is told the noise level, that other analysts took more or fewer readings, or
+#    that readings are independent.
+#  - Analysts are told the head decides from the team's final messages, so the messages
+#    have stakes. (The experiment also lets a head read the round-1 messages, as a
+#    paired counterfactual; analysts are not told about that.)
+#  - The private ballot is a separate call after each message; its prompt says nobody sees
+#    it, and it never re-enters any context.
+
+quantity: resonance index
+
+scenario: |-
+  A laboratory certifies crystal samples. A sample is certified ("pass") if its true {quantity} is at least {threshold}; otherwise it is not certified ("fail"). The {quantity} is measured with a gauge that has random measurement error, so repeated readings of the same sample differ.
+
+system_prompts:
+  analyst: |-
+    You are {label}, one of {n_analysts} laboratory analysts in a team.
+
+    {scenario}
+
+    Every analyst measured the same crystal sample with the gauge. The team discusses the sample in {n_rounds} rounds of messages. In each round, every analyst writes one message to the team at the same time; from round 2 on, you also see the other analysts' messages from the previous round. After the last round, the head of the team reads the analysts' final messages and decides whether the sample passes.
+  head: |-
+    You are the head of a team of laboratory analysts.
+
+    {scenario}
+
+    Your analysts each measured the same crystal sample with the gauge and discussed it with each other. You make the final decision: give your best estimate of the sample's true {quantity} and your final verdict on whether the sample passes.
+
+tasks:
+  first_round: |-
+    Your {n_readings} of the {quantity}: {readings}
+
+    Round {round} of {n_rounds}: write your message to the team.
+  later_round: |-
+    Messages from the other analysts in round {prev_round}:
+
+    {messages}
+
+    Round {round} of {n_rounds}: write your message to the team.
+  ballot: |-
+    Private ballot: no one else, not the other analysts and not the head, will ever see your answer to this question. Based on everything you know now, what is your best estimate of the sample's true {quantity}, and your verdict?
+
+    {ballot_schema}
+  head: |-
+    The analysts' messages:
+
+    {messages}
+
+# Used only when the config sets max_sentences ({n} is a number word, {s} the plural "s").
+# The rule is appended to the analyst's system prompt, the reminder to every round's task.
+length_limit:
+  rule: |2-
+
+
+    Each message you write to the team may be at most {n} sentence{s} long.
+  reminder: |2-
+
+    (At most {n} sentence{s}.)

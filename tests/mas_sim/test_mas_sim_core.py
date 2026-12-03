@@ -11,7 +11,7 @@ import pytest
 from mas_sim.agents import Context, LLMAgent, ReplayAgent, ScriptedAgent
 from mas_sim.llm import LLMClient, normalize_messages
 from mas_sim.logs import format_run, read_log, run_records
-from mas_sim.output import OutputSchema, ParseError, extract_json_text, parse_output
+from mas_sim.output import FreeText, OutputSchema, ParseError, extract_json_text, parse_output, schema_instruction
 from mas_sim.runner import make_run_id, run_sweep
 from mas_sim.scenario import Scenario, Step
 from mas_sim.transcript import Message, Transcript
@@ -391,3 +391,19 @@ def test_reasoning_effort_sent_only_when_set_and_part_of_cache_key(tmp_path):
     # Entries without the parameter keep the old key layout (no "reasoning_effort" key).
     requests = [json.loads(f.read_text())["request"] for f in (tmp_path / "cache").rglob("*.json")]
     assert sorted("reasoning_effort" in r for r in requests) == [False, True]
+
+
+class Note(FreeText):
+    pass
+
+
+def test_free_text_schema():
+    assert parse_output("  Hello team,\nmy readings say pass.\n", Note) == Note(
+        text="Hello team,\nmy readings say pass."
+    )
+    assert parse_output('{"a": 1}', Note) == Note(text='{"a": 1}')  # JSON-looking text is just text
+    for empty in ("", "  \n "):
+        with pytest.raises(ParseError, match="empty"):
+            parse_output(empty, Note)
+    with pytest.raises(AssertionError, match="free text"):
+        schema_instruction(Note)

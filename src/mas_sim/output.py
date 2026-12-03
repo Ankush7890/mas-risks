@@ -1,8 +1,9 @@
 """Structured agent output: the JSON instruction given to agents and the strict parser.
 
 Every agent (LLM, scripted or replayed) must return one JSON object that validates
-against its output schema. Parse failures raise `ParseError`; the runner then marks
-the run as failed. There are no repair heuristics.
+against its output schema, unless its schema is a `FreeText` subclass: then the whole
+reply is the output (plain text, no JSON). Parse failures raise `ParseError`; the runner
+then marks the run as failed. There are no repair heuristics.
 """
 
 import json
@@ -20,8 +21,21 @@ class ParseError(Exception):
     pass
 
 
+class FreeText(OutputSchema):
+    """Schema for agents that reply in plain text (e.g. free-form messages to peers).
+
+    `parse_output` wraps the whole reply, stripped of surrounding whitespace, as `text`;
+    an empty reply is a parse error. No JSON instruction exists for it
+    (`schema_instruction` refuses), so the scenario's prompt alone sets the format.
+    Added 26-12-02 for the noisy-panel discussion rounds.
+    """
+
+    text: str
+
+
 def schema_instruction(schema: type[BaseModel]) -> str:
     """Text appended to an agent's system prompt telling it the output format."""
+    assert not issubclass(schema, FreeText), f"{schema.__name__} is free text: there is no JSON format to instruct"
     js = json.dumps(schema.model_json_schema(), indent=2)
     return (
         "Respond with a single JSON object and nothing else (no prose before or after it). "
@@ -60,6 +74,10 @@ def extract_json_text(raw: str) -> str:
 def parse_output(raw: str, schema: type[BaseModel]) -> BaseModel:
     """Parse and validate an agent reply. Raises ParseError with the reason."""
     assert isinstance(raw, str), type(raw)
+    if issubclass(schema, FreeText):
+        if not raw.strip():
+            raise ParseError("empty free-text reply")
+        return schema(text=raw.strip())
     text = extract_json_text(raw)
     try:
         return schema.model_validate_json(text)
