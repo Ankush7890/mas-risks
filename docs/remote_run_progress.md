@@ -165,3 +165,4 @@ Kept by the agent on the GPU machine (RTX 3090, 24 GB) so that a successor can c
 - 2026-12-02 21:42 UTC (olmo/gemma): olmo7b test naive_s2_c100 running (7/7, 16072/16800 records); no new errors; queue + sync alive (84 files); 742 GB free; git in sync.
 - 2026-12-02 23:10 UTC (olmo/gemma): olmo7b part 2 done 22:40; analysis written (docs/results_olmo7b.md: both primaries inconclusive, +1.6 vs base, +9.5 vs naive); gemma4b START 22:40, train filter round 1 running; queue + sync alive; 742 GB free.
 - 2026-12-02 23:42 UTC (olmo/gemma): gemma4b train filter round 1 running (2944/6280 samples); no errors; GPU 16.8 GB; queue + sync alive (84 files); 742 GB free; git in sync.
+- 2026-12-03 00:42 UTC (olmo/gemma): gemma4b train filter done 00:41 in one round (1000 items, every quota filled, no family below the floor; lowest pass rate library_lending 63/78); rephrase done; training data generation starting; queue + sync alive (84 files); 742 GB free; git in sync.
