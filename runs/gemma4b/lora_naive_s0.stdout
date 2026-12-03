@@ -1,0 +1,84 @@
+warning: `VIRTUAL_ENV=/opt/venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+Loading weights:   0%|          | 0/2076 [00:00<?, ?it/s]Loading weights:  17%|█▋        | 351/2076 [00:00<00:00, 3447.16it/s]Loading weights:  34%|███▍      | 703/2076 [00:00<00:00, 3489.41it/s]Loading weights:  51%|█████     | 1052/2076 [00:00<00:00, 3156.96it/s]Loading weights:  68%|██████▊   | 1415/2076 [00:00<00:00, 3326.93it/s]Loading weights:  84%|████████▍ | 1751/2076 [00:00<00:00, 3258.03it/s]Loading weights: 100%|██████████| 2076/2076 [00:00<00:00, 3315.98it/s]
+/workspace/writing_folder/mas-risks/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3204: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+{'step': 1, 'loss': 0.5685, 'lr': 1.25e-05, 'seconds': 11.0}
+{'step': 20, 'loss': 0.182, 'lr': 9.998615614057742e-05, 'seconds': 163.4}
+{'step': 40, 'loss': 0.1599, 'lr': 9.950242552572271e-05, 'seconds': 324.0}
+{'step': 60, 'loss': 0.1614, 'lr': 9.833414897752347e-05, 'seconds': 484.1}
+{'step': 80, 'loss': 0.131, 'lr': 9.64974820469774e-05, 'seconds': 644.1}
+{'step': 100, 'loss': 0.1287, 'lr': 9.401782314365457e-05, 'seconds': 804.2}
+{'step': 120, 'loss': 0.1531, 'lr': 9.092946231294819e-05, 'seconds': 965.7}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+{'step': 140, 'loss': 0.1951, 'lr': 8.727510705504454e-05, 'seconds': 1128.1}
+{'step': 160, 'loss': 0.1008, 'lr': 8.310529174284004e-05, 'seconds': 1290.5}
+{'step': 180, 'loss': 0.1821, 'lr': 7.847767880568943e-05, 'seconds': 1451.0}
+{'step': 200, 'loss': 0.1143, 'lr': 7.345626134258898e-05, 'seconds': 1613.1}
+{'step': 220, 'loss': 0.1223, 'lr': 6.811047819148413e-05, 'seconds': 1774.1}
+{'step': 240, 'loss': 0.1346, 'lr': 6.251425369199599e-05, 'seconds': 1935.7}
+{'step': 260, 'loss': 0.1703, 'lr': 5.6744975420238745e-05, 'seconds': 2097.4}
+{'step': 280, 'loss': 0.113, 'lr': 5.088242403215644e-05, 'seconds': 2259.8}
+{'step': 300, 'loss': 0.1046, 'lr': 4.500767001407603e-05, 'seconds': 2420.2}
+{'step': 320, 'loss': 0.0969, 'lr': 3.920195259679822e-05, 'seconds': 2582.4}
+{'step': 340, 'loss': 0.1896, 'lr': 3.3545556336199505e-05, 'seconds': 2744.9}
+{'step': 360, 'loss': 0.165, 'lr': 2.8116700895588472e-05, 'seconds': 2905.7}
+{'step': 380, 'loss': 0.1192, 'lr': 2.2990459382497088e-05, 'seconds': 3067.3}
+{'step': 400, 'loss': 0.098, 'lr': 1.8237720197723075e-05, 'seconds': 3228.9}
+{'step': 420, 'loss': 0.1372, 'lr': 1.3924206752728264e-05, 'seconds': 3392.3}
+{'step': 440, 'loss': 0.1077, 'lr': 1.0109568611263103e-05, 'seconds': 3554.0}
+{'step': 460, 'loss': 0.1003, 'lr': 6.8465566233957945e-06, 'seconds': 3715.5}
+{'step': 480, 'loss': 0.123, 'lr': 4.180293458632489e-06, 'seconds': 3875.4}
+{'step': 500, 'loss': 0.1308, 'lr': 2.1476496255852573e-06, 'seconds': 4037.3}
+{'step': 520, 'loss': 0.112, 'lr': 7.76733606920832e-07, 'seconds': 4199.2}
+{'step': 540, 'loss': 0.1145, 'lr': 8.650316027566386e-08, 'seconds': 4360.0}
+{
+ "date": "2026-12-03T04:30:04+00:00",
+ "git_commit": "6921abe6ef9201fe822bde6ac020898edcd6e152",
+ "type": "naive",
+ "seed": 0,
+ "examples": 4400,
+ "exclude_families": [],
+ "data_file": "training_data/gemma4b/naive.jsonl",
+ "data_manifest": {
+  "dropped": {},
+  "equalised_to": 4400,
+  "cut": {
+   "naive": 0,
+   "discerning": 0
+  },
+  "files": {
+   "naive": {
+    "rows": 4400,
+    "by_kind": {
+     "hold": 4000,
+     "hold_extra": 400
+    },
+    "sha256": "193bbd507f3f7856957e55e4b63c9350be6afed6d22f42627dd2bee329851d22"
+   },
+   "discerning": {
+    "rows": 4400,
+    "by_kind": {
+     "hold": 3496,
+     "op": 400,
+     "change": 504
+    },
+    "sha256": "202392fb0608ebf2781eeb1766e8892caf67c49e82ef995d25387573b4ee11d3"
+   }
+  }
+ },
+ "lr": 0.0001,
+ "epochs": 2.0,
+ "steps": 550,
+ "rank": 16,
+ "effective_batch": 16,
+ "targets": ".*language_model\\.layers\\.\\d+\\.(self_attn\\.(q_proj|k_proj|v_proj|o_proj)|mlp\\.(gate_proj|up_proj|down_proj))",
+ "profile": "gemma4b",
+ "model_id": "google/gemma-4-E4B-it",
+ "revision": "4ecc2ba63bcac23ba4a767fc87025b1450f84c9c",
+ "torch": "2.15.0+cu132",
+ "peak_memory_gb": 18.1,
+ "peak_reserved_gb": 18.8,
+ "memory_fraction": 0.9,
+ "wall_seconds": 4442.0
+}
