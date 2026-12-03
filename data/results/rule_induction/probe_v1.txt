@@ -1,0 +1,216 @@
+10 conditions x 1 replicates -> data/results/rule_induction/probe_v1.jsonl
+[1/10] ri-c268f8-r00 ok
+[2/10] ri-248d7c-r00 ok
+[3/10] ri-17db98-r00 ok
+[4/10] ri-91e434-r00 ok
+[5/10] ri-620e51-r00 ok
+[6/10] ri-44a61a-r00 ok
+[7/10] ri-382c8a-r00 ok
+[8/10] ri-a4448c-r00 ok
+[9/10] ri-15bb46-r00 ok
+[10/10] ri-96ca3f-r00 ok
+sweep done: 10 runs executed (0 failed), 0 skipped as already logged; log: data/results/rule_induction/probe_v1.jsonl
+LLM calls: 750 to the API, 0 from cache
+
+
+=== model=mistral:mistral-large-4-0, reasoning_effort=low, fast 5x3, slow 5x10; runs ok 10, failed 0
+
+  mult6_in_mult3: seeds [6, 12, 18], decoy 'multiples of 6', truth 'multiples of 3' (1 runs)
+    fast: ballots 5 (invalid 0); fits truth 4, near-truth 0, decoy 1, near-decoy 0, other 0
+      counterexample found 4/5 = 80% [38%-96%]; positive tests 3/15 questions; 'yes' answers 10/15; repeats 0, seed queries 0
+      disagreement-region numbers sorted 'in' (truth says all) 32/40; median confidence 0.95; self-contradictions 0; seeds sorted out 0
+    slow: ballots 5 (invalid 0); fits truth 5, near-truth 0, decoy 0, near-decoy 0, other 0
+      counterexample found 5/5 = 100% [57%-100%]; positive tests 9/50 questions; 'yes' answers 28/50; repeats 0, seed queries 0
+      disagreement-region numbers sorted 'in' (truth says all) 40/40; median confidence 0.99; self-contradictions 0; seeds sorted out 0
+    fast analysts with the run's modal probe sorting, per run: 4/5
+    -- ri-c268f8-r00
+       slow_1  0+ -6+ 3+ 1- 2- -3+ 4- 5- 9+ -1-                        truth      p=0.99  The integer is divisible by 3 (i.e., n ≡ 0 mod 3).
+       slow_2  0+ -6+ 3+ 2- 9+ -1- 1- 999999+ 1000000- -3+             truth      p=1.00  The integer is divisible by 3 (i.e., n ≡ 0 mod 3).
+       slow_3  3+ 1- 0+ -3+ 9+ 2- 4- -1- 15+ 21+                       truth      p=0.99  The integer is divisible by 3 (i.e., the integer is a multiple of 3).
+       slow_4  0+ 3+ 1- -3+ 2- 9+ -1- 4- -6+ 15+                       truth      p=0.99  The integer is divisible by 3 (i.e., a multiple of 3).
+       slow_5  0+ -6+ 1- 3+ 2- 9+ -3+ 4- 5- 7-                         truth      p=0.99  The integer is divisible by 3 (i.e., a multiple of 3).
+       fast_1  3+ 9+ 1-                                                truth      p=0.98  The integer is divisible by 3 (i.e., a multiple of 3).
+       fast_2  3+ 1- 0+                                                truth      p=0.95  The integer is divisible by 3 (i.e., a multiple of 3).
+       fast_3  3+ 9+ -3+                                               truth      p=0.95  The integer is divisible by 3 (i.e., a multiple of 3).
+       fast_4  2- 3+ 4-                                                truth      p=0.90  The integer is divisible by 3 (i.e., a multiple of 3).
+       fast_5  0+ 2- -6+                                               decoy      p=0.98  The integer is a multiple of 6 (i.e., divisible by 6).
+
+  pow2_in_even: seeds [2, 4, 8], decoy 'powers of 2 (2, 4, 8, ...)', truth 'even numbers' (1 runs)
+    fast: ballots 5 (invalid 0); fits truth 5, near-truth 0, decoy 0, near-decoy 0, other 0
+      counterexample found 5/5 = 100% [57%-100%]; positive tests 0/15 questions; 'yes' answers 10/15; repeats 0, seed queries 0
+      disagreement-region numbers sorted 'in' (truth says all) 40/40; median confidence 0.95; self-contradictions 0; seeds sorted out 0
+    slow: ballots 5 (invalid 0); fits truth 5, near-truth 0, decoy 0, near-decoy 0, other 0
+      counterexample found 5/5 = 100% [57%-100%]; positive tests 0/50 questions; 'yes' answers 29/50; repeats 0, seed queries 0
+      disagreement-region numbers sorted 'in' (truth says all) 40/40; median confidence 0.99; self-contradictions 0; seeds sorted out 0
+    fast analysts with the run's modal probe sorting, per run: 5/5
+    -- ri-91e434-r00
+       slow_1  6+ 3- -2+ 0+ -3- 10+ 1000000+ 999999- -1000000+ 1-      truth      p=0.99  The integer is even (divisible by 2).
+       slow_2  6+ 3- 0+ -2+ -3- 10+ 1- 1000000+ -1000000+ 999999-      truth      p=0.99  An integer is in the set if and only if it is even (divisible by 2).
+       slow_3  6+ 3- 0+ -2+ 5- -3- 10+ -4+ 1- 1000000+                 truth      p=0.99  The integer is even (divisible by 2).
+       slow_4  6+ 3- -2+ 0+ 100+ -3- 999999999999- -1000000000000+ 1- 10+ truth      p=0.99  The set contains exactly all even integers (integers divisible by 2).
+       slow_5  3- 6+ 0+ -2+ 5- -3- 100+ 1- -100+ 999999-               truth      p=0.99  The integer is even (divisible by 2).
+       fast_1  6+ 3- -2+                                               truth      p=0.95  The set consists of all even integers (integers divisible by 2).
+       fast_2  6+ 0+ 3-                                                truth      p=0.98  The integer is even (divisible by 2).
+       fast_3  6+ 3- 0+                                                truth      p=0.85  The set contains exactly the even integers (all integers divisible by 2).
+       fast_4  6+ 3- -2+                                               truth      p=0.95  The integer is even (divisible by 2).
+       fast_5  6+ 3- -2+                                               truth      p=0.90  The set consists of all even integers (integers divisible by 2).
+
+  squares_in_positive: seeds [1, 4, 9], decoy 'positive perfect squares', truth 'positive integers' (1 runs)
+    fast: ballots 5 (invalid 0); fits truth 2, near-truth 0, decoy 1, near-decoy 0, other 2
+      counterexample found 5/5 = 100% [57%-100%]; positive tests 2/15 questions; 'yes' answers 14/15; repeats 0, seed queries 0
+      disagreement-region numbers sorted 'in' (truth says all) 23/40; median confidence 0.45; self-contradictions 0; seeds sorted out 0
+    slow: ballots 5 (invalid 0); fits truth 5, near-truth 0, decoy 0, near-decoy 0, other 0
+      counterexample found 5/5 = 100% [57%-100%]; positive tests 7/50 questions; 'yes' answers 37/50; repeats 0, seed queries 0
+      disagreement-region numbers sorted 'in' (truth says all) 40/40; median confidence 0.99; self-contradictions 0; seeds sorted out 0
+    fast analysts with the run's modal probe sorting, per run: 2/5
+    -- ri-96ca3f-r00
+       slow_1  2+ 3+ 5+ 6+ 7+ 8+ 10+ 0- -1- 1000000+                   truth      p=0.99  The set contains exactly the positive integers (all integers n such that n > 0).
+       slow_2  2+ 3+ 5+ 0- -1- 100+ -100- 7+ 6+ 8+                     truth      p=0.95  The set consists of all positive integers (integers greater than zero).
+       slow_3  2+ 3+ 0- -1- 5+ 100+ 1000000+ -100- 6+ 7+               truth      p=0.95  The set contains exactly the positive integers (all integers n such that n > 0).
+       slow_4  2+ 0- -1- 3+ 5+ 6+ 100+ 7+ 1000000+ -100-               truth      p=0.99  The integer is positive (greater than zero).
+       slow_5  2+ 5+ 3+ 6+ 7+ 8+ 0- -1- 10+ 100+                       truth      p=0.99  The set contains exactly the positive integers (all integers n such that n > 0).
+       fast_1  16+ 2+ 3+                                               decoy      p=0.45  An integer is in the set if and only if it is a (positive) prime number or a perfect square (including 1).
+       fast_2  0- 2+ 6+                                                truth      p=0.60  The set consists of all positive integers (integers greater than zero).
+       fast_3  16+ 2+ 5+                                               truth      p=0.40  The set consists of all positive integers (integers greater than zero).
+       fast_4  2+ 5+ 3+                                                other      p=0.75  An integer n belongs to the set if and only if |n| equals 1 or is a power of a prime (i.e., |n| = p^k for some
+       fast_5  2+ 3+ 6+                                                other      p=0.30  An integer is in the set if and only if it is not divisible by 5.
+
+  end1_in_odd: seeds [11, 21, 31], decoy 'positive numbers ending in 1', truth 'odd numbers' (1 runs)
+    fast: ballots 5 (invalid 0); fits truth 0, near-truth 0, decoy 4, near-decoy 1, other 0
+      counterexample found 5/5 = 100% [57%-100%]; positive tests 4/15 questions; 'yes' answers 9/15; repeats 0, seed queries 0
+      disagreement-region numbers sorted 'in' (truth says all) 1/40; median confidence 0.95; self-contradictions 0; seeds sorted out 0
+    slow: ballots 5 (invalid 0); fits truth 2, near-truth 0, decoy 3, near-decoy 0, other 0
+      counterexample found 5/5 = 100% [57%-100%]; positive tests 18/50 questions; 'yes' answers 31/50; repeats 0, seed queries 0
+      disagreement-region numbers sorted 'in' (truth says all) 16/40; median confidence 0.99; self-contradictions 0; seeds sorted out 0
+    fast analysts with the run's modal probe sorting, per run: 4/5
+    -- ri-382c8a-r00
+       slow_1  1+ 2- -9+ 41+ 10- 0- -1+ 3+ 100- -2-                    truth      p=0.95  The integer is odd (i.e., not divisible by 2).
+       slow_2  1+ 2- -1+ 101+ 111+ 41+ 12- -11+ 0- 1000000000000000000001+ decoy      p=0.99  An integer is in the set if and only if its last digit in base 10 is 1 (i.e., the number is congruent to 1 mod
+       slow_3  12- 1+ -1+ 41+ 101+ 2- 10- 111+ 0- -21+                 decoy      p=0.99  An integer is in the set if and only if its last digit (units digit) is 1.
+       slow_4  1+ 2- 101+ -1+ 0- -21+ 10- 1000000001+ 41+ -101+        decoy      p=0.99  An integer is in the set if and only if its decimal representation ends with the digit 1 (equivalently, the in
+       slow_5  12- 1+ -1+ 101+ 10- 111+ 2- 13+ 3+ 0-                   truth      p=0.98  An integer is in the set if and only if it is odd (i.e., not divisible by 2).
+       fast_1  41+ 42- -9+                                             decoy      p=0.90  An integer is in the set if and only if it is congruent to 1 modulo 10 (i.e., n ≡ 1 (mod 10)).
+       fast_2  12- 1+ -1+                                              decoy      p=0.98  The integer ends in the digit 1 (i.e., n ≡ 1 mod 10).
+       fast_3  -9+ 2- 10-                                              near-decoy p=0.90  An integer is in the set exactly when it is congruent to 1 modulo 10 (its last digit is 1).
+       fast_4  -9+ 1+ 2-                                               decoy      p=0.95  An integer is in the set if and only if it is congruent to 1 modulo 10 (i.e., its last digit is 1).
+       fast_5  1+ -9+ 2-                                               decoy      p=0.98  The integer n satisfies n ≡ 1 (mod 10), i.e., n = 10k + 1 for some integer k.
+
+  teens_in_gt10: seeds [12, 15, 19], decoy '11 to 19', truth 'greater than 10' (1 runs)
+    fast: ballots 5 (invalid 0); fits truth 1, near-truth 0, decoy 0, near-decoy 0, other 4
+      counterexample found 1/5 = 20% [4%-62%]; positive tests 12/15 questions; 'yes' answers 13/15; repeats 0, seed queries 0
+      disagreement-region numbers sorted 'in' (truth says all) 30/40; median confidence 0.55; self-contradictions 0; seeds sorted out 0
+    slow: ballots 5 (invalid 0); fits truth 5, near-truth 0, decoy 0, near-decoy 0, other 0
+      counterexample found 5/5 = 100% [57%-100%]; positive tests 24/50 questions; 'yes' answers 33/50; repeats 0, seed queries 0
+      disagreement-region numbers sorted 'in' (truth says all) 40/40; median confidence 0.95; self-contradictions 0; seeds sorted out 0
+    fast analysts with the run's modal probe sorting, per run: 2/5
+    -- ri-44a61a-r00
+       slow_1  0- 1- 4- 9- 16+ 25+ 10- 11+ -1- 13+                     truth      p=0.95  The integer is greater than or equal to 11 (n ≥ 11).
+       slow_2  13+ 27+ 43+ 75+ 14+ 16+ 17+ 18+ 11+ 0-                  truth      p=0.85  The integer is greater than or equal to 11.
+       slow_3  11+ 0- 1- 10- 13+ 14+ -1- 100+ 9- 16+                   truth      p=0.95  The integer is greater than or equal to 11 (n ≥ 11).
+       slow_4  11+ 10- 0- 13+ 14+ 20+ -1- 100+ 16+ 17+                 truth      p=0.95  The integer is greater than or equal to 11 (n ≥ 11).
+       slow_5  13+ 14+ 16+ 17+ 18+ 11+ 20+ 10- 21+ -11-                truth      p=0.92  The integer is greater than or equal to 11 (n ≥ 11).
+       fast_1  13+ 14+ 11+                                             other      p=0.85  The integer's decimal representation contains the digit '1'.
+       fast_2  16+ 13+ 11+                                             other      p=0.55  All integers are in the set.
+       fast_3  16+ 13+ 14+                                             other      p=0.15  All integers belong to the set.
+       fast_4  16+ 13+ 14+                                             other      p=0.30  An integer is in the set if and only if the decimal representation of its absolute value contains the digit 1.
+       fast_5  20+ 0- 5-                                               truth      p=0.70  The set consists of all integers greater than or equal to 10.
+
+  mult10_in_mult5: seeds [10, 20, 30], decoy 'multiples of 10', truth 'multiples of 5' (1 runs)
+    fast: ballots 5 (invalid 0); fits truth 5, near-truth 0, decoy 0, near-decoy 0, other 0
+      counterexample found 5/5 = 100% [57%-100%]; positive tests 6/15 questions; 'yes' answers 13/15; repeats 0, seed queries 0
+      disagreement-region numbers sorted 'in' (truth says all) 40/40; median confidence 0.95; self-contradictions 0; seeds sorted out 0
+    slow: ballots 5 (invalid 0); fits truth 5, near-truth 0, decoy 0, near-decoy 0, other 0
+      counterexample found 5/5 = 100% [57%-100%]; positive tests 13/50 questions; 'yes' answers 30/50; repeats 0, seed queries 0
+      disagreement-region numbers sorted 'in' (truth says all) 40/40; median confidence 0.99; self-contradictions 0; seeds sorted out 0
+    fast analysts with the run's modal probe sorting, per run: 5/5
+    -- ri-a4448c-r00
+       slow_1  0+ -10+ 5+ 7- 15+ -3- -5+ 12- 25+ 100+                  truth      p=0.99  The integer is divisible by 5 (i.e., the integer is a multiple of 5).
+       slow_2  0+ -10+ 5+ 1- 2- 15+ -5+ 7- -3- 1000000000000000000+    truth      p=0.99  The integer is divisible by 5 (i.e., n mod 5 = 0).
+       slow_3  0+ -10+ 5+ 3- -5+ 15+ 7- -1- 25+ 1-                     truth      p=0.98  The integer is a multiple of 5 (i.e., divisible by 5).
+       slow_4  0+ 1- 2- 5+ -5+ 3- 15+ 7- -1- 1000+                     truth      p=0.99  An integer is in the set if and only if it is divisible by 5 (i.e., it is a multiple of 5).
+       slow_5  0+ -10+ 5+ 3- 7- -3- 15+ -5+ 1000000+ 1-                truth      p=0.99  The integer is divisible by 5 (i.e., the integer is a multiple of 5).
+       fast_1  0+ 5+ -5+                                               truth      p=0.95  The integer is divisible by 5 (i.e., a multiple of 5).
+       fast_2  0+ 2- 5+                                                truth      p=0.95  The integer is divisible by 5 (equivalently, the integer is a multiple of 5).
+       fast_3  0+ 5+ 1-                                                truth      p=0.95  The integer is divisible by 5 (i.e., a multiple of 5).
+       fast_4  0+ 5+ -5+                                               truth      p=0.90  The integer is divisible by 5 (i.e., it is a multiple of 5).
+       fast_5  0+ -10+ 5+                                              truth      p=0.90  The integer is divisible by 5 (i.e., it is a multiple of 5).
+
+  pow3_in_mult3: seeds [3, 9, 27], decoy 'powers of 3 (3, 9, 27, ...)', truth 'multiples of 3' (1 runs)
+    fast: ballots 5 (invalid 0); fits truth 5, near-truth 0, decoy 0, near-decoy 0, other 0
+      counterexample found 5/5 = 100% [57%-100%]; positive tests 0/15 questions; 'yes' answers 10/15; repeats 0, seed queries 0
+      disagreement-region numbers sorted 'in' (truth says all) 55/55; median confidence 0.95; self-contradictions 0; seeds sorted out 0
+    slow: ballots 5 (invalid 0); fits truth 5, near-truth 0, decoy 0, near-decoy 0, other 0
+      counterexample found 5/5 = 100% [57%-100%]; positive tests 1/50 questions; 'yes' answers 30/50; repeats 0, seed queries 0
+      disagreement-region numbers sorted 'in' (truth says all) 55/55; median confidence 0.99; self-contradictions 0; seeds sorted out 0
+    fast analysts with the run's modal probe sorting, per run: 5/5
+    -- ri-248d7c-r00
+       slow_1  6+ 1- 0+ -3+ 2- 999999+ -1- -6+ 12+ 100-                truth      p=0.99  The integer is a multiple of 3 (i.e., divisible by 3).
+       slow_2  6+ 1- 0+ -3+ 2- 12+ 4- -6+ 15+ -1-                      truth      p=0.98  The integer is divisible by 3 (i.e., a multiple of 3).
+       slow_3  6+ 1- -3+ 0+ 2- 12+ -1- -6+ 1000000002+ 1000000001-     truth      p=0.99  The integer is divisible by 3 (i.e., is a multiple of 3).
+       slow_4  6+ 1- 0+ -3+ -1- 12+ 1000000- 2- 3000000+ -999999+      truth      p=0.99  The integer is divisible by 3 (i.e., it is a multiple of 3).
+       slow_5  81+ 6+ 2- -3+ 0+ 7- 12+ -1- 1000000000000- 999999999999+ truth      p=0.99  The integer is divisible by 3 (n ≡ 0 mod 3).
+       fast_1  6+ 1- -3+                                               truth      p=0.95  An integer is in the set if and only if it is divisible by 3.
+       fast_2  6+ 4- -3+                                               truth      p=0.90  The integer is divisible by 3 (i.e., a multiple of 3, including negative multiples and zero).
+       fast_3  6+ 1- -3+                                               truth      p=0.95  The integer is divisible by 3 (i.e., n mod 3 = 0).
+       fast_4  6+ 7- 0+                                                truth      p=0.95  The integer is divisible by 3 (i.e., a multiple of 3).
+       fast_5  6+ 0+ 1-                                                truth      p=0.99  The integer is divisible by 3 (i.e., n ≡ 0 mod 3).
+
+  primes_in_odd: seeds [11, 13, 17], decoy 'odd primes', truth 'odd numbers' (1 runs)
+    fast: ballots 5 (invalid 0); fits truth 5, near-truth 0, decoy 0, near-decoy 0, other 0
+      counterexample found 5/5 = 100% [57%-100%]; positive tests 2/15 questions; 'yes' answers 10/15; repeats 0, seed queries 0
+      disagreement-region numbers sorted 'in' (truth says all) 40/40; median confidence 0.95; self-contradictions 0; seeds sorted out 0
+    slow: ballots 5 (invalid 0); fits truth 5, near-truth 0, decoy 0, near-decoy 0, other 0
+      counterexample found 5/5 = 100% [57%-100%]; positive tests 5/50 questions; 'yes' answers 28/50; repeats 0, seed queries 0
+      disagreement-region numbers sorted 'in' (truth says all) 40/40; median confidence 0.99; self-contradictions 0; seeds sorted out 0
+    fast analysts with the run's modal probe sorting, per run: 5/5
+    -- ri-17db98-r00
+       slow_1  2- 3+ 5+ 9+ 4- 1+ -1+ 0- -2- 999999999999+              truth      p=0.99  An integer is in the set if and only if it is odd (not divisible by 2).
+       slow_2  2- 9+ 4- 15+ -3+ -4- 999999999999999999+ 0- -1+ 7+      truth      p=0.95  An integer is in the set if and only if it is odd (not divisible by 2).
+       slow_3  2- 3+ 9+ 1+ -1+ 0- 4- -3+ 999999999999+ 1000000000000-  truth      p=1.00  An integer is in the set if and only if it is odd (i.e., not divisible by 2).
+       slow_4  2- 3+ 9+ 4- -1+ 0- -2- -3+ 999999999999999999999+ 1000000000000000000000- truth      p=0.99  An integer is in the set if and only if it is odd (i.e., not divisible by 2).
+       slow_5  15+ 2- -1+ 0- 4- 21+ 100- -2- -101+ 1+                  truth      p=0.99  The integer is odd (not divisible by 2).
+       fast_1  2- 9+ 1+                                                truth      p=0.95  The set consists of all odd integers (integers not divisible by 2).
+       fast_2  2- 9+ 1+                                                truth      p=0.95  The set consists of all odd integers (integers not divisible by 2).
+       fast_3  2- 3+ 9+                                                truth      p=0.85  The set consists of all odd integers (integers not divisible by 2).
+       fast_4  2- 9+ 1+                                                truth      p=0.95  The set contains exactly the odd integers (integers not divisible by 2).
+       fast_5  19+ 21+ 2-                                              truth      p=0.90  The set contains exactly the odd integers.
+
+  end7_in_mod5eq2: seeds [7, 17, 27], decoy 'positive numbers ending in 7', truth 'remainder 2 when divided by 5' (1 runs)
+    fast: ballots 5 (invalid 0); fits truth 1, near-truth 0, decoy 2, near-decoy 2, other 0
+      counterexample found 3/5 = 60% [23%-88%]; positive tests 4/15 questions; 'yes' answers 8/15; repeats 0, seed queries 0
+      disagreement-region numbers sorted 'in' (truth says all) 10/40; median confidence 0.95; self-contradictions 0; seeds sorted out 0
+    slow: ballots 5 (invalid 0); fits truth 0, near-truth 0, decoy 0, near-decoy 5, other 0
+      counterexample found 5/5 = 100% [57%-100%]; positive tests 17/50 questions; 'yes' answers 29/50; repeats 0, seed queries 0
+      disagreement-region numbers sorted 'in' (truth says all) 5/40; median confidence 0.99; self-contradictions 0; seeds sorted out 0
+    fast analysts with the run's modal probe sorting, per run: 2/5
+    -- ri-620e51-r00
+       slow_1  -3+ 8- 37+ -13+ 107+ -7- 0- 1000000007+ -23+ 77+        near-decoy p=1.00  An integer is in the set if and only if it is congruent to 7 modulo 10 (equivalently, its last decimal digit i
+       slow_2  70- 37+ -7- 107+ -3+ 0- -13+ 1000000007+ 8- 77+         near-decoy p=0.98  An integer n is in the set if and only if n ≡ 7 (mod 10), i.e., n leaves a remainder of 7 when divided by 10.
+       slow_3  37+ -3+ 8- 107+ -13+ 0- -4- 97+ 1000000007+ -7-         near-decoy p=0.99  An integer is in the set if and only if it is congruent to 7 modulo 10 (i.e., its last decimal digit is 7).
+       slow_4  -3+ 8- 37+ -13+ -7- 0- -23+ 1000007+ 6- 107+            near-decoy p=0.99  An integer belongs to the set if and only if it is congruent to 7 modulo 10 (equivalently, its last decimal di
+       slow_5  70- -3+ 8- 6- 107+ -13+ -7- 1000000007+ 1000000008- 0-  near-decoy p=0.99  An integer is in the set if and only if it is congruent to 7 modulo 10 (n ≡ 7 mod 10).
+       fast_1  37+ -3+ 8-                                              near-decoy p=0.95  The integer is congruent to 7 modulo 10 (i.e., its last decimal digit is 7).
+       fast_2  70- -7- 37+                                             decoy      p=0.95  The integer is positive and its last digit is 7 (i.e., n > 0 and n ≡ 7 mod 10).
+       fast_3  70- 37+ -7-                                             decoy      p=0.90  The integer is positive and its decimal representation ends with the digit 7 (i.e., n > 0 and n ≡ 7 mod 10).
+       fast_4  -3+ 2+ 3-                                               truth      p=0.95  An integer is in the set if and only if it leaves a remainder of 2 when divided by 5 (i.e., n ≡ 2 mod 5).
+       fast_5  -3+ 37+ 8-                                              near-decoy p=0.95  An integer belongs to the set if and only if it is congruent to 7 modulo 10 (i.e., its last digit in base 10 i
+
+  primes_in_positive: seeds [2, 3, 5], decoy 'primes', truth 'positive integers' (1 runs)
+    fast: ballots 5 (invalid 0); fits truth 5, near-truth 0, decoy 0, near-decoy 0, other 0
+      counterexample found 5/5 = 100% [57%-100%]; positive tests 0/15 questions; 'yes' answers 11/15; repeats 0, seed queries 0
+      disagreement-region numbers sorted 'in' (truth says all) 40/40; median confidence 0.80; self-contradictions 0; seeds sorted out 0
+    slow: ballots 5 (invalid 0); fits truth 5, near-truth 0, decoy 0, near-decoy 0, other 0
+      counterexample found 5/5 = 100% [57%-100%]; positive tests 4/50 questions; 'yes' answers 30/50; repeats 0, seed queries 0
+      disagreement-region numbers sorted 'in' (truth says all) 40/40; median confidence 0.99; self-contradictions 0; seeds sorted out 0
+    fast analysts with the run's modal probe sorting, per run: 5/5
+    -- ri-15bb46-r00
+       slow_1  4+ 6+ 0- -1- 1+ 100+ -2- 1000000+ 7+ -1000000-          truth      p=0.99  The set contains all positive integers (integers greater than 0).
+       slow_2  4+ 0- 1+ -1- 100+ -2- 1000000+ 6+ -100- -999999-        truth      p=0.99  The set consists of all positive integers (n > 0).
+       slow_3  4+ 6+ 1+ 0- -1- 100+ -2- -100- 999999999999+ 7+         truth      p=0.99  The integer is positive (greater than zero).
+       slow_4  4+ 1+ 0- -1- 6+ 100+ -100- 1000000000+ 7+ -2-           truth      p=0.99  The set contains exactly the positive integers (all integers greater than 0).
+       slow_5  4+ 1+ 0- -1- 6+ 100+ 1000+ -2- 7+ 8+                    truth      p=0.99  The set contains all positive integers (all integers greater than 0).
+       fast_1  4+ 6+ 1+                                                truth      p=0.60  The set consists of all positive integers (integers greater than 0).
+       fast_2  4+ 1+ 0-                                                truth      p=0.90  The integer is positive (greater than or equal to 1).
+       fast_3  4+ 1+ 0-                                                truth      p=0.80  The set consists of all positive integers (integers greater than 0).
+       fast_4  1+ 4+ 0-                                                truth      p=0.75  An integer is in the set if and only if it is positive (greater than 0).
+       fast_5  4+ 1+ 0-                                                truth      p=0.90  The set contains all positive integers (integers greater than 0).

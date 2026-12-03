@@ -30,3 +30,4 @@ LOG: `convos/julian/26-11-27_next_steps_LOG.md`
 - See also: `convos/ankush/26-11-24_model_organisms_SUMMARY.md` — A's side; Julian's peers-vs-operator question overlaps his discerning LoRA and the plan's Q3.
 - See also: `convos/julian/26-12-02_strategic_withholding_SUMMARY.md`: the Risk 1.4 relay game (one agent relays values to a blind partner), a minimal case of the limited-channel information game; a team-only capability test is designed there.
 - See also: `convos/julian/26-12-02_fast_slow_aggregation_SUMMARY.md`: majority-sway redesign using an invented-claim panel (this topic's task format), with herding-induced correlation as the main factor.
+- See also: `convos/julian/26-12-03_rule_induction_SUMMARY.md`: a hidden-rule panel whose planned topology condition is an instance of the limited-channel information game.

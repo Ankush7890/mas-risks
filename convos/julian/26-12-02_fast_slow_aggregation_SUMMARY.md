@@ -89,3 +89,4 @@ Julian proposed two ideas for a better majority-sway experiment (fast vs slow an
 LOG: `convos/julian/26-12-02_fast_slow_aggregation_LOG.md`
 - See also: `convos/julian/26-11-25_majority_sway_SUMMARY.md`: the experiment these ideas redesign; its smoke run formed no false majority because the model's prior decided the claim.
 - See also: `convos/julian/26-11-27_next_steps_SUMMARY.md`: the limited-channel information game (invented puzzle, computed answer) is the natural task format; its LOG already lists correlation, Condorcet and Lorenz et al. 2011 as mechanisms.
+- See also: `convos/julian/26-12-03_rule_induction_SUMMARY.md`: Julian's next majority-sway design (hidden-rule membership queries), replacing the noisy panel because it measured statistics rather than consensus.

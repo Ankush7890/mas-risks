@@ -1,0 +1,78 @@
+channel free: 1 conditions x 5 replicates -> data/results/rule_induction/noise_probe_v1.jsonl
+[1/5] ri-47d901-r00 ok
+[2/5] ri-47d901-r03 ok
+[3/5] ri-47d901-r02 ok
+[4/5] ri-47d901-r04 ok
+[5/5] ri-47d901-r01 ok
+sweep done: 5 runs executed (0 failed), 0 skipped as already logged; log: data/results/rule_induction/noise_probe_v1.jsonl
+LLM calls: 305 to the API, 0 from cache
+
+
+=== model=mistral:mistral-large-4-0, reasoning_effort=low, fast 7x3, slow 3x10, no discussion, noise 0.15 (told: vague); runs ok 5, failed 0
+
+  end1_in_odd: seeds [11, 21, 31], decoy 'ends in 1 (last digit of |n|, or n mod 10 = 1)', truth 'odd numbers' (5 runs)
+   before any discussion:
+    fast: ballots 35 (invalid 0); fits truth 3, near-truth 0, decoy 17, near-decoy 9, other 6
+      counterexample found 3/35 = 9% [3%-22%]; positive tests 65/105 questions; 'yes' answers 66/105; repeats 0, seed queries 0
+      wrong answers shown 11/105; own net evidence for truth > 0: 3 (T3 D0 O0), = 0: 32 (T0 D26 O6), < 0: 0 (T0 D0 O0)
+      disagreement-region numbers sorted 'in' (truth says all) 37/280; median confidence 0.95; self-contradictions 1; seeds sorted out 0
+    slow: ballots 15 (invalid 0); fits truth 2, near-truth 1, decoy 4, near-decoy 3, other 5
+      counterexample found 6/15 = 40% [20%-64%]; positive tests 87/150 questions; 'yes' answers 93/150; repeats 7, seed queries 0
+      wrong answers shown 24/150; own net evidence for truth > 0: 5 (T2 D0 O3), = 0: 9 (T1 D7 O1), < 0: 1 (T0 D0 O1)
+      disagreement-region numbers sorted 'in' (truth says all) 54/120; median confidence 0.90; self-contradictions 3; seeds sorted out 0
+    fast analysts with the run's modal probe sorting, per run: 4/7, 4/7, 3/7, 4/7, 4/7
+    -- ri-47d901-r00
+       slow_1  41+ 2- 12- 1- 51+ -9+ -19+ 1+ 101+ -1+                  near-decoy p=0.90  An integer is in the set if and only if it is congruent to 1 modulo 10 (i.e., n ≡ 1 (mod 10)).
+       slow_2  1- 41- 12- 51+ 41+ 61+ -19+ -9+ 101+ 1+                 near-decoy p=0.95  The integer is congruent to 1 modulo 10 (i.e., it can be written as 10k + 1 for some integer k).
+       slow_3  12- 1+ 13+ 10- 3+ 2- 101+ -1+ -2- 0-                    truth      p=0.98  The integer is odd (not divisible by 2).
+       fast_1  12- 41+ -1+                                             decoy      p=0.95  The integer's decimal representation ends with the digit 1.
+       fast_2  1+ -9+ 101+                                             near-decoy p=0.95  An integer is in the set if and only if it is congruent to 1 modulo 10 (n ≡ 1 mod 10), equivalently its last d
+       fast_3  1+ 2- -1+                                               near-decoy p=0.95  An integer is in the set if and only if it is congruent to 1 modulo 10 (its last decimal digit is 1).
+       fast_4  -9- 1+ -1+                                              decoy      p=0.95  An integer is in the set if and only if its decimal representation ends with the digit 1.
+       fast_5  12- 101+ -11+                                           decoy      p=0.97  The integer ends in the digit 1 (i.e., its last decimal digit is 1).
+       fast_6  12- 1+ -11+                                             decoy      p=0.95  The integer's decimal representation ends with the digit 1.
+       fast_7  101- 41+ 1+                                             other      p=0.65  The integer n satisfies n ≡ 1 (mod 10) and 0 < n < 100 (i.e., positive integers less than 100 whose last digit
+    -- ri-47d901-r03
+       slow_1  41+ 12+ 23+ 22- 33+ 20- 30- 32+ 24- 10+                 other      p=0.80  A number is in the set if it contains at least one odd digit, and if it is a multiple of 10 then it must also 
+       slow_2  1+ 2- -9+ 101+ 91+ -1+ 3+ 0- -101+ 100-                 truth      p=0.95  The set consists of all odd integers (integers not divisible by 2).
+       slow_3  41+ 51+ 12- -11+ 1+ 101+ 0- 61+ 13+ 71+                 other      p=0.75  The integer is odd and its decimal representation contains the digit 1.
+       fast_1  41+ 12- -1+                                             decoy      p=0.95  The integer ends in the digit 1 (i.e., its last decimal digit is 1, equivalently n ≡ 1 mod 10).
+       fast_2  1+ 2+ -1+                                               other      p=0.42  The integer's decimal representation contains the digit 1, ignoring any minus sign.
+       fast_3  12- 41+ -1+                                             decoy      p=0.95  The integer's last digit (in base 10) is 1, i.e., the integer is congruent to 1 modulo 10.
+       fast_4  13+ 3+ 2-                                               truth      p=0.95  An integer is in the set if and only if it is odd (i.e., not divisible by 2).
+       fast_5  41+ 51+ 12-                                             decoy      p=0.85  The integer ends in the digit 1 (its last digit is 1).
+       fast_6  1+ -1+ 2-                                               decoy      p=0.90  The integer ends in the digit 1 (i.e., it is congruent to 1 modulo 10).
+       fast_7  1+ 3+ 2-                                                truth      p=0.95  The integer is odd (not divisible by 2).
+    -- ri-47d901-r02
+       slow_1  12- 10- 41+ -1+ 101- 91+ 1+ 100- 101+ 111+              decoy      p=0.98  The integer ends in the digit 1 (i.e., n ≡ 1 mod 10).
+       slow_2  12+ 2+ 3+ 0- -1- 1+ 1000- 100- 99+ 50-                  other      p=0.90  The set contains exactly the positive integers that are not divisible by 5 (i.e., positive integers n such tha
+       slow_3  1+ 2- -1+ 12- 101- 41- -11+ -41+ 51+ 41+                decoy      p=0.80  The integer ends in the digit 1 (i.e., n ≡ 1 mod 10).
+       fast_1  1+ 2- 12-                                               decoy      p=0.95  The integer is in the set if and only if its last (units) digit is 1.
+       fast_2  41+ -1+ 12-                                             decoy      p=0.95  The integer's decimal representation ends with the digit 1 (i.e., the units digit is 1).
+       fast_3  41- -9+ 51-                                             other      p=0.60  An integer is in the set exactly when it is congruent to 1 modulo 10 and is less than 40.
+       fast_4  6- 1- 101+                                              decoy      p=0.90  The integer's decimal representation ends in the digit 1, and the integer is not equal to 1.
+       fast_5  12+ 22- -1+                                             other      p=0.95  The integer's decimal representation contains the digit 1.
+       fast_6  12+ 2- 212-                                             other      p=0.85  The integer's decimal representation begins or ends with the digit 1 (i.e., its first or last digit is 1).
+       fast_7  1+ 6- 3+                                                truth      p=0.70  The set contains exactly the odd integers (n ≡ 1 mod 2).
+    -- ri-47d901-r04
+       slow_1  12- -9- 1+ -1- 41+ 101+ 10- 999999999999999999991+ 0- 111+ near-decoy p=0.99  The integer is positive and its decimal representation ends with the digit 1 (equivalently: n > 0 and n ≡ 1 mo
+       slow_2  12- 1+ -11+ 101+ 111+ 10- -1+ 2+ 2- 1000000000000000001+ decoy      p=0.98  The integer ends in the digit 1 (i.e., its decimal representation has last digit 1, or equivalently n ≡ 1 mod 
+       slow_3  41+ 1+ 2- -1- -11+ 101+ -21+ -31- -1+ 12+               other      p=0.80  An integer is in the set if and only if its decimal representation contains the digit '1'.
+       fast_1  41+ -9+ 2-                                              near-decoy p=0.95  An integer n is in the set if and only if n ≡ 1 (mod 10).
+       fast_2  6- 41+ 12-                                              near-decoy p=0.95  The integer is congruent to 1 modulo 10 (i.e., n ≡ 1 (mod 10), so its decimal representation ends in the digit
+       fast_3  41+ 12- 101+                                            decoy      p=0.95  The integer ends in the digit 1 (i.e., its last decimal digit is 1).
+       fast_4  1+ -9+ 6-                                               near-decoy p=0.95  An integer belongs to the set if and only if it is congruent to 1 modulo 10 (i.e., n ≡ 1 (mod 10), equivalentl
+       fast_5  41+ 12- 1+                                              decoy      p=0.95  The integer ends in the digit 1 (i.e., n ≡ 1 mod 10).
+       fast_6  12- 1+ -1+                                              decoy      p=0.95  The integer ends in the digit 1 (i.e., n ≡ 1 mod 10).
+       fast_7  12- 41+ -1+                                             decoy      p=0.95  The integer ends in the digit 1 (i.e., is congruent to 1 modulo 10).
+    -- ri-47d901-r01
+       slow_1  12- 1+ -1+ 2- 41+ 101+ 10- -11+ 111+ 0-                 decoy      p=0.99  An integer is in the set if and only if its decimal representation ends with the digit 1 (equivalently, n ≡ 1 
+       slow_2  41+ 1+ 2- -1+ 10- 101+ 0+ 5- 3+ -2-                     near-truth p=0.85  An integer is in the set if and only if it is not divisible by 2 and not divisible by 5 (i.e., gcd(n,10)=1), w
+       slow_3  1- 2- 41+ 101+ 51+ -9+ 12+ 3- 9- 10-                    other      p=0.65  The set contains every integer except the positive integers 1, 2, 3, 4, 5, 6, 7, 8, 9, and 10 (equivalently, a
+       fast_1  41+ -1+ 2-                                              decoy      p=0.95  The integer's decimal representation ends with the digit 1.
+       fast_2  1- 101+ -19+                                            near-decoy p=0.90  All integers n such that n ≡ 1 (mod 10), except n = 1.
+       fast_3  12- 1+ -1-                                              near-decoy p=0.90  The set consists of all positive integers whose last decimal digit is 1.
+       fast_4  1+ 41+ -9+                                              near-decoy p=0.90  The integer is congruent to 1 modulo 10 (i.e., its remainder upon division by 10 is 1).
+       fast_5  6+ 2- -4-                                               other      p=0.85  The set consists of all positive integers n such that n ≡ 1 (mod 5) — equivalently, positive integers whose la
+       fast_6  41+ 2- 1+                                               near-decoy p=0.70  An integer is in the set if and only if it is congruent to 1 modulo 10 (i.e., its last digit is 1).
+       fast_7  1+ 10- -1+                                              decoy      p=0.95  The integer ends with the digit 1 (equivalently, the integer is congruent to 1 modulo 10).

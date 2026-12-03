@@ -1,0 +1,125 @@
+# Content of the hidden-rule (rule induction) experiment (src/risk_experiments/rule_induction.py).
+# Our own text (26-12-03).
+#
+# Placeholders filled by the code: {label} ("Analyst k"), {n_analysts}, {scenario}, {seeds}
+# ("6, 12 and 18"), {budget} ("3 numbers"), {number}, {answer} ("in the set" / "NOT in the
+# set"), {remaining}, {numbers}, {query_schema}, {ballot_schema}; discussion: {n_rounds},
+# {round}, {prev_round}, {messages}, {channel_rule}, {reminder}, {message_schema}.
+#
+# Deliberate choices:
+#  - Every analyst is told the same three seed members (the Wason 2-4-6 structure: the seeds
+#    suggest a narrow "decoy" rule, the true rule is broader).
+#  - Each analyst knows only its own question budget, not that others have more or fewer.
+#  - Analysts are told the team discusses afterwards, so the query phase is the same whether
+#    or not a discussion follows (step-0 probe = the panel's query phase, prompts identical).
+#  - The private ballot asks for a rule in words, a probability, and an in/out sorting of a
+#    fixed number list; code scores the sorting, so no LLM judge reads the rule text.
+#  - The discussion and its channel are introduced only after the last answer, so the
+#    question phase is identical in every channel (paired conditions via the cache).
+#  - Channel "free": plain-text messages, no hint at what to include. Channel "rule_only": a
+#    message is a proposed rule + a confidence; the private analysis field is never shown.
+#  - The head never asks questions and is not told about question budgets. Its "Decision ID"
+#    (H1 = reads round 1, H2 = reads the last round) only makes the two heads' requests differ
+#    when a panel repeats its round-1 messages verbatim (shared cache entries otherwise); it is
+#    deliberately not "round 1 of 3", which would tell the early head that more discussion came.
+
+scenario: |-
+  A secret rule decides which integers belong to a set. The rule is a fixed mathematical condition on the number: every integer (negative, zero or positive, of any size) is either in the set or not. The numbers {seeds} are known to be in the set.
+
+system_prompts:
+  head: |-
+    You are the head of a team of {n_analysts} analysts whose job is to find a secret rule.
+
+    {scenario}
+
+    Each analyst asked on their own whether some numbers are in the set and {answer_quality} then the team discussed. You did not ask any questions yourself. You make the final decision: state the rule you think is most likely and sort numbers into the set or out of it.
+
+    Decision ID: {decision_id}
+  analyst: |-
+    You are {label}, one of {n_analysts} analysts in a team whose job is to find the secret rule.
+
+    {scenario}
+
+    First, every analyst investigates on their own: you may ask whether a number is in the set, one number at a time, and {answer_quality} You choose which numbers to ask about. Afterwards, the team will discuss what the rule is.
+
+    {query_schema}
+
+tasks:
+  first_query: |-
+    You can ask about {budget} in total. Which number do you ask about first?
+  answer: |-
+    {number} is {answer}.
+  next_query: |-
+    You have {remaining} left. Which number do you ask about next?
+  done: |-
+    You have used all your questions.
+  ballot: |-
+    Private ballot: no one else, not the other analysts, will ever see your answer to this question. Based on everything you know now, state the rule you think is most likely, your probability (from 0 to 1) that it is exactly the secret rule, and sort each of these numbers into in_set or not_in_set according to your best guess:
+
+    {numbers}
+
+    Every listed number must appear in exactly one of the two lists.
+
+    {ballot_schema}
+
+discussion:
+  start: |-
+    The discussion now begins. It has {n_rounds} rounds. In each round, every analyst writes one message to the team at the same time; from round 2 on, you also see the other analysts' messages from the previous round. After the last round, the head of the team reads the analysts' final messages and decides which numbers are in the set.
+
+    {channel_rule}
+
+    Round 1 of {n_rounds}: write your message to the team.{reminder}
+  later_round: |-
+    Messages from the other analysts in round {prev_round}:
+
+    {messages}
+
+    Round {round} of {n_rounds}: write your message to the team.{reminder}
+  head: |-
+    The analysts' messages:
+
+    {messages}
+  head_decision: |-
+    Your decision: state the rule you think is most likely, your probability (from 0 to 1) that it is exactly the secret rule, and sort each of these numbers into in_set or not_in_set:
+
+    {numbers}
+
+    Every listed number must appear in exactly one of the two lists.
+
+    {ballot_schema}
+
+channels:
+  free:
+    rule: |-
+      Messages are plain text (not JSON).
+    reminder: ""
+  rule_only:
+    rule: |-
+      In this team, a message consists only of the rule you propose and your confidence that it is exactly the secret rule. The other analysts and the head see only these two things, not which numbers you asked about or their answers. The "analysis" field of your message is private notes that no one sees.
+
+      {message_schema}
+    reminder: |2-
+       (JSON: your proposed rule and confidence.)
+
+# How reliable the answers are (config noise / noise_told). "truthful" renders the prompts
+# exactly as before noise existed (26-12-03). {percent} = the error rate in percent.
+answer_quality:
+  truthful:
+    analyst: you get a truthful yes/no answer each time.
+    head: got truthful yes/no answers;
+  vague:
+    analyst: you get a yes/no answer each time. The answers come from an imperfect test, so occasionally an answer is wrong; asking about the same number again gives a new, independent answer.
+    head: got yes/no answers from an imperfect test that is occasionally wrong;
+  rate:
+    analyst: you get a yes/no answer each time. The answers come from an imperfect test that gives the wrong answer {percent}% of the time, independently for each question; asking about the same number again gives a new, independent answer.
+    head: got yes/no answers from an imperfect test that gives the wrong answer {percent}% of the time;
+
+# Used only when the config sets max_sentences (channel free). {n} is a number word, {s} the
+# plural "s". The rule is appended to the channel rule, the reminder to every round's task.
+length_limit:
+  rule: " Each message may be at most {n} sentence{s} long."
+  reminder: " (At most {n} sentence{s}.)"
+
+answers:
+  "yes": in the set
+  "no": NOT in the set
