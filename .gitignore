@@ -25,3 +25,6 @@ papers/**/*.pdf
 
 # LLM reply cache (mas_sim.llm.LLMClient); large and reproducible from the APIs
 data/cache/
+
+# Runtime logs (mas-serve console output, vLLM metrics samples); local only
+logs/

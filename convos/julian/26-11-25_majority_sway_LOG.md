@@ -485,3 +485,7 @@ Served: `vllm:qwen3-8b.main.b968826` (Qwen/Qwen3-8B, HF commit b968826d9c46dd606
 The instance is still running (3 h self-destruct timer from rent time); destroy with `uv run mas-vast destroy` when done.
 
 Correction (26-12-03, Claude Opus 5.5): OUTDATED: in the entry above, "probe about 1 min" was not measured; only the smoke run's 5.8 min was timed (`time`).
+
+Correction (26-12-03, Claude Opus 5.5 — *prefix-cache rate by phase*): OUTDATED: the entry *Qwen3-8B (thinking off): probe and smoke run on ai_materials/reference* explains the 19% prefix-cache hit rate by the analysts' names at the start of their prompts. Split by phase (cumulative counters in `logs/vllm_metrics_qwen3-8b_261203.csv`, read row by row) [verified: counter differences]: probe 79% (70,400 of 89,090 prompt tokens; analyst k's system prompt and news repeat across replicates), smoke runs 14% (159,808 of 1,125,198). The names only prevent sharing between different analysts. Likely cause of the low smoke-run rate: with the KV cache at 85–99% in later rounds, vLLM evicts cached prefixes, although each analyst's round-t prompt extends its round-(t-1) prompt [assumed: not tested]. The CSV's rows after the smoke run (from about row 191) are idle samples; the sampler was stopped afterwards.
+
+Note (26-12-03, Claude Opus 5.5): at Julian's request `logs/` is now gitignored, so `logs/vllm_metrics_qwen3-8b_261203.csv` cited above exists only on Julian's machine (it was briefly committed in 2f0f576 and is untracked since).
