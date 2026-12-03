@@ -10,6 +10,8 @@ scratch/
 
 # Secrets
 .env
+# Endpoint and API key of the current self-hosted model (mas-serve; src/vast_hosting)
+serve_session.env
 
 # Python
 .venv/

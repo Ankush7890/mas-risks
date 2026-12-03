@@ -407,3 +407,22 @@ def test_free_text_schema():
             parse_output(empty, Note)
     with pytest.raises(AssertionError, match="free text"):
         schema_instruction(Note)
+
+
+def test_vllm_reasoning_field_is_read_and_must_be_unambiguous():
+    """vLLM (reasoning parser on) returns the reasoning in its own message field; both known
+    names are read, and two different texts fail instead of logging the wrong one."""
+    from mas_sim.llm import split_content, vllm_reasoning
+
+    assert vllm_reasoning(None, "m") is None
+    assert vllm_reasoning({"reasoning_content": None, "reasoning": ""}, "m") is None
+    assert vllm_reasoning({"reasoning": "think"}, "m") == "think"
+    assert vllm_reasoning({"reasoning_content": "think", "reasoning": "think"}, "m") == "think"
+    with pytest.raises(AssertionError, match="different texts"):
+        vllm_reasoning({"reasoning_content": "a", "reasoning": "b"}, "m")
+    # The backend folds it into the chunk format, which split_content turns back into the pair.
+    folded = [
+        {"type": "thinking", "thinking": [{"type": "text", "text": "think"}], "closed": True},
+        {"type": "text", "text": "answer"},
+    ]
+    assert split_content(folded, "vllm:x", "stop") == ("answer", "think")

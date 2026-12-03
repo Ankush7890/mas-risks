@@ -1,0 +1,56 @@
+# Machine config `48gb` for `mas-vast --config 48gb` (fields documented in MachineConfig in
+# src/vast_hosting/vast/config.py). Every field can be overridden for one launch with the matching
+# flag, e.g. `mas-vast rent --max_price 1.5`.
+# One >= 44 GB card: Qwen3-8B's ~16 GB of bf16 weights leave ~28 GB of KV cache, for many
+# concurrent calls or long reasoning. Ported from the bluedot repo, where it was sized for
+# Olmo 3 7B. The quality filters are deliberately loose (Julian, 26-11-18, there): the host model
+# in model.py, fed by our own rental history, decides which hosts are good.
+
+# vast.ai GPU names, spaces as underscores. Browse with `mas-vast offers`. Left out on purpose
+# (26-11-18): GB10 (ARM with shared memory), CMP_170HX (mining card), Q_RTX_8000 (no bf16).
+gpu_names: [RTX_A6000, A40, L40, L40S, RTX_6000Ada, RTX_4090, A100_PCIE, A100_SXM4, RTX_PRO_5000]
+
+# Maximum total price in $/hour, including storage. A budget, not a quality filter.
+max_price: 1.2
+
+# Minimum GPU memory in GB (vast.ai filters in GB, reports in MB). Excludes 24 GB RTX 4090s.
+min_gpu_ram: 44
+
+# Disk to rent in GB: the image (10.9 GB), plus about 16 GB per 8B checkpoint downloaded from
+# Hugging Face.
+disk: 80
+
+# vLLM preinstalled (Julian's choice in the bluedot repo). The exact tag records which vLLM
+# version served a run: change it deliberately, never to `latest`.
+image: vastai/vllm:v0.34.0-cuda-13.0
+
+# Loose on purpose (was 0.98): vast.ai's score only weeds out the worst; our data does the rest.
+min_reliability: 0.8
+
+# Advertised download in Mbit/s. Self-reported and loosely predictive (26-11-18: hosts advertising
+# 309 and 9415 Mbit/s pulled the image at 8.8 and 35 MB/s), so only a floor against absurd offers.
+min_inet_down: 10
+
+# Off (Julian, 26-11-18): unverified hosts are allowed; the model learns them like any other.
+verified_only: false
+
+datacenter_only: false
+
+# A host in China could not reach huggingface.co (DNS poisoned; SPD repo, 26-10-26), and every
+# rental downloads model weights from there.
+excluded_countries: [CN]
+
+# The image is built for CUDA 13.0, so the host's driver must support it.
+min_cuda: 13.0
+
+# vLLM's port, published on the host's public IP so the laptop reaches it without an ssh tunnel.
+open_ports: [8000]
+
+# The whole filtered market was ~51 offers on 26-11-18; the policy needs to see all of it.
+n_offers: 100
+
+# Self-destruct timer at rent time ('3h', '90m' or 'off'); change it later with `mas-vast timer`.
+timer: 3h
+
+# Planned session length in hours (`--hours` overrides): weighs price against setup time.
+hours: 2

@@ -16,7 +16,9 @@ thinks; it is never sent when None, and the provider decides which values it acc
 Reasoning ("thinking") models such as Mistral Large 4 return the message content as
 a list of chunks instead of a string. `split_content` turns that into the reply text
 (what the agent says, parsed and shown to others) and the reasoning text (logged
-only, never shown to other agents).
+only, never shown to other agents). vLLM with a reasoning parser (Qwen3 thinking
+models) instead returns the reasoning in a separate message field; `OpenAIBackend`
+folds it into the same chunk format, so caching and splitting stay one code path.
 """
 
 import asyncio
@@ -47,7 +49,10 @@ PROVIDERS: dict[str, Provider] = {
     # did not serve). Model names are full paths, e.g.
     # "fireworks:accounts/fireworks/models/qwen3-4b-instruct-2507".
     "fireworks": Provider(base_url="https://api.fireworks.ai/inference/v1", key_env="FIREWORKS_API_KEY"),
-    "vllm": Provider(base_url=None, key_env=None, base_url_env="VLLM_BASE_URL"),
+    # Self-hosted vLLM (src/vast_hosting, `mas-serve up`): a public endpoint that requires a key.
+    # Both values come from serve_session.env, which risk_experiments.utils.load_env reads. A
+    # local vLLM started without --api-key accepts any value, so set VLLM_API_KEY to anything.
+    "vllm": Provider(base_url=None, key_env="VLLM_API_KEY", base_url_env="VLLM_BASE_URL"),
     "ollama": Provider(base_url=None, key_env=None, base_url_env="OLLAMA_BASE_URL"),
 }
 
@@ -219,9 +224,39 @@ class OpenAIBackend:
         text = choice.message.content
         if text is None:
             raise RuntimeError(f"{provider}:{model_name} returned no text (finish_reason={choice.finish_reason})")
+        reasoning = vllm_reasoning(choice.message.model_extra, f"{provider}:{model_name}")
+        if reasoning is not None:
+            assert isinstance(text, str), f"{provider}:{model_name}: reasoning field next to non-string content"
+            # Mistral's chunk format (see split_content). "closed": vLLM returns content only
+            # after the reasoning block ended; a reply cut off while thinking has no content
+            # and failed above.
+            thinking = {"type": "thinking", "thinking": [{"type": "text", "text": reasoning}], "closed": True}
+            return [thinking, {"type": "text", "text": text}], str(choice.finish_reason)
         # The SDK types content as str, but leaves Mistral's chunk lists (reasoning
         # models) as plain Python lists; split_content handles both.
         return text, str(choice.finish_reason)
+
+
+# vLLM's name for the separate reasoning field of a chat message: `reasoning` in vLLM 0.34
+# (image vastai/vllm:v0.34.0, Qwen3-8B, seen 26-12-03); `reasoning_content` in older versions
+# [from memory], read too so an image change cannot drop the reasoning silently.
+VLLM_REASONING_FIELDS = ("reasoning_content", "reasoning")
+
+
+def vllm_reasoning(extra: dict | None, where: str) -> str | None:
+    """The reasoning text of a vLLM reply, from the message's non-standard fields; None if absent.
+
+    Fails if both field names carry different texts: then it is unclear which one is the
+    reasoning, and silently picking one could log the wrong text.
+    """
+    found = {k: extra[k] for k in VLLM_REASONING_FIELDS if extra and extra.get(k)}
+    if not found:
+        return None
+    values = set(found.values())
+    assert len(values) == 1, f"{where}: different texts in reasoning fields {sorted(found)}"
+    value = values.pop()
+    assert isinstance(value, str), f"{where}: reasoning field is {type(value).__name__}, not str"
+    return value
 
 
 # --- client with cache -----------------------------------------------------------

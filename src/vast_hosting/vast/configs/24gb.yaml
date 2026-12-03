@@ -1,0 +1,40 @@
+# Machine config `24gb` for `mas-vast` (the default; fields documented in MachineConfig in
+# src/vast_hosting/vast/config.py). Every field can be overridden for one launch with the matching
+# flag, e.g. `mas-vast rent --max_price 0.5`. Comments on the fields shared with 48gb.yaml are
+# there.
+# One 24-32 GB card for Qwen3-4B (about 8 GB of bf16 weights, leaving about 14 GB of KV cache on
+# 24 GB) or Qwen3-8B (about 16 GB, leaving about 6 GB: enough for mas_sim's default of 8
+# concurrent calls with prompts of a few thousand tokens, tight beyond that; use 48gb then).
+# Estimates from parameter counts (2 bytes each), not measured.
+
+# Cards with bf16 (Ampere or newer). On 26-12-03, with these filters and a CUDA 13 driver, the
+# market had 73 RTX 4090 (median $0.48/h), 57 RTX 3090 ($0.28/h) and 70 RTX 5090 ($0.66/h)
+# offers, plus a few of the others. Left out: V100, Quadro RTX 6000, Titan RTX, P40 and 2080 Ti
+# (no bf16), and the RTX 4080S offers listing 32 GB (modified cards).
+gpu_names: [RTX_4090, RTX_3090, RTX_3090_Ti, RTX_5090, L4, A10, RTX_4500Ada, RTX_5000Ada, RTX_PRO_4000, RTX_PRO_4500]
+
+max_price: 0.7
+
+# vast.ai filters in GB; 22, not 24, because cards sold as 24 GB report slightly less.
+min_gpu_ram: 22
+
+# The image (10.9 GB) plus the weights of the models served in one session (Qwen3-8B about
+# 16 GB, Qwen3-4B about 8 GB each), with room for vLLM's compile cache.
+disk: 60
+
+image: vastai/vllm:v0.34.0-cuda-13.0
+min_reliability: 0.8
+min_inet_down: 10
+verified_only: false
+datacenter_only: false
+excluded_countries: [CN]
+min_cuda: 13.0
+
+# vLLM's port, published on the host's public IP so the laptop reaches it without an ssh tunnel
+# (vLLM requires the per-rental API key; see src/vast_hosting/serve/cli.py).
+open_ports: [8000]
+
+n_offers: 300
+
+timer: 3h
+hours: 2

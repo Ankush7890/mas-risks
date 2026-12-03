@@ -1,0 +1,12 @@
+# Qwen3-4B-Instruct-2507 (Alibaba Qwen, 4.0B, Apache-2.0, not gated, no thinking mode): the
+# research plan's main model organism (docs/research_agenda.md).
+# Use: mas-serve up qwen3-4b-instruct-2507 [--machine 48gb]
+reasoning_parser: none
+# Native context is 262,144; 32,768 is the model card's suggestion when memory is short, and it
+# fits a 24 GB card with room for concurrent requests.
+max_model_len: 32768
+# mas_sim calls: about 7,000 prompt tokens (majority-sway estimate, 400k input tokens over 55
+# calls, convos/julian/26-11-25_majority_sway_LOG.md) + a short reply. Estimate, not measured.
+tokens_per_request: 8000
+checkpoints:
+  default: {model: Qwen/Qwen3-4B-Instruct-2507, revision: main}
