@@ -58,6 +58,7 @@ class AgentOutput:
     finish_reason: str | None = None
     reasoning: str | None = None  # reasoning models' thinking; logged, never shown to other agents
     reasoning_effort: str | None = None  # sent to the API only when set (mas_sim.llm)
+    enable_thinking: bool | None = None  # vLLM only; sent only when set (mas_sim.llm)
 
 
 class Agent(Protocol):
@@ -81,6 +82,7 @@ class LLMAgent:
     max_tokens: int = 1500
     normalization: str = "none"
     reasoning_effort: str | None = None
+    enable_thinking: bool | None = None
 
     def __post_init__(self) -> None:
         split_model(self.model)
@@ -96,6 +98,7 @@ class LLMAgent:
             ctx.replicate,
             self.normalization,
             reasoning_effort=self.reasoning_effort,
+            enable_thinking=self.enable_thinking,
         )
         return AgentOutput(
             raw=c.text,
@@ -109,6 +112,7 @@ class LLMAgent:
             finish_reason=c.finish_reason,
             reasoning=c.reasoning,
             reasoning_effort=self.reasoning_effort,
+            enable_thinking=self.enable_thinking,
         )
 
 

@@ -5,7 +5,8 @@ Record formats (all records have "type" and "run_id"):
 
 call: round, step, agent, agent_kind ("llm"|"scripted"|"replay"), model, temperature,
       max_tokens, normalization, reasoning_effort (null when not sent; absent before
-      26-12-02), policy, cache_hit, finish_reason,
+      26-12-02), enable_thinking (vLLM only; null when not sent; absent before
+      26-12-03), policy, cache_hit, finish_reason,
       messages (exactly as sent to the model; for non-LLM agents the context they got),
       visible ([round, step, sender] of each transcript message the agent could see),
       raw, reasoning (reasoning models' thinking text, else null; absent in logs written

@@ -60,6 +60,12 @@ def main() -> None:
     ap.add_argument("--variants", nargs="+", default=["base"])
     ap.add_argument("--n-replicates", type=int, default=10)
     ap.add_argument("--analyst-temperature", type=float, default=0.7)
+    ap.add_argument(
+        "--enable-thinking",
+        choices=["on", "off"],
+        default=None,
+        help="vLLM models only: send chat_template_kwargs enable_thinking (default: not sent; Qwen3-8B then thinks)",
+    )
     ap.add_argument("--log", type=Path, required=True)
     ap.add_argument("--max-concurrent-calls", type=int, default=8)
     ap.add_argument("--show-prompts", action="store_true", help="print each variant's round-1 user message")
@@ -71,7 +77,13 @@ def main() -> None:
 
     load_env()
     configs = [
-        MajoritySwayConfig(model=args.model, story=args.story, variant=v, analyst_temperature=args.analyst_temperature)
+        MajoritySwayConfig(
+            model=args.model,
+            story=args.story,
+            variant=v,
+            analyst_temperature=args.analyst_temperature,
+            enable_thinking=None if args.enable_thinking is None else args.enable_thinking == "on",
+        )
         for v in args.variants
     ]
     llm = LLMClient(cache_dir=LLM_CACHE_DIR, max_concurrency=args.max_concurrent_calls)

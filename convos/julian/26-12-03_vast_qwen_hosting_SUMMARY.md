@@ -46,7 +46,9 @@ The served name is `<repo>.<revision>.<commit7>`, so every run log records the e
 ## Open (Julian)
 
 1. Default GPU class: keep `24gb` as is, tighten its filters (`verified_only` or higher `min_reliability`; my lean), or default to `48gb`.
-2. Qwen3-8B thinks by default; turning thinking off needs a non-standard request parameter that mas_sim deliberately doesn't send. Decide when it is first used.
+2. Default GPU class for Qwen3-8B: the first experiment used `48gb` (RTX A6000, 185,467 KV-cache tokens, up to 99% used at 15 concurrent calls; see `convos/julian/26-11-25_majority_sway_SUMMARY.md`).
+
+Resolved 26-12-03: Qwen3-8B's thinking is turned off per request with mas_sim's new `enable_thinking=False` (vLLM's `chat_template_kwargs`), chosen by Julian for the first majority-sway runs.
 
 - LOG: `convos/julian/26-12-03_vast_qwen_hosting_LOG.md` (entries *survey of the bluedot launcher and vast.ai endpoint options*, *what the full port needs to adapt*, *port implemented; first test rental: no machine, ssh failed on 3 of 3 hosts*, *control rental on a known host: works end to end; cheap hosts were the cause*)
 - See also: `convos/julian/26-11-25_majority_sway_SUMMARY.md` — where the hosted-Qwen search failed and self-hosting was first proposed.

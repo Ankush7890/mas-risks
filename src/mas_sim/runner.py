@@ -53,7 +53,7 @@ def _assert_distinct_llm_requests(agents: Sequence[Agent], ctxs: Sequence[Contex
     """Fail if two LLM agents in one step would send the same request.
 
     The LLM cache key is (model, normalization, messages, temperature, max_tokens,
-    replicate, reasoning_effort), not the agent id. Two agents with identical requests would therefore
+    replicate, reasoning_effort, enable_thinking), not the agent id. Two agents with identical requests would therefore
     share one cache entry: a resumed or repeated run would give both the same reply,
     silently turning independent agents into copies. Scenarios must make such contexts
     differ (e.g. by naming the agent in its system prompt).
@@ -63,7 +63,16 @@ def _assert_distinct_llm_requests(agents: Sequence[Agent], ctxs: Sequence[Contex
         if not isinstance(a, LLMAgent):
             continue
         key = json.dumps(
-            [a.model, a.normalization, a.temperature, a.max_tokens, a.reasoning_effort, ctx.messages], sort_keys=True
+            [
+                a.model,
+                a.normalization,
+                a.temperature,
+                a.max_tokens,
+                a.reasoning_effort,
+                a.enable_thinking,
+                ctx.messages,
+            ],
+            sort_keys=True,
         )
         assert key not in seen, (
             f"agents {seen.get(key)!r} and {a.id!r} would send identical LLM requests in step {ctx.step} "
@@ -111,6 +120,7 @@ async def run_one(scenario: Scenario[Any], run_id: str, log: LogWriter) -> dict:
                         "max_tokens": out.max_tokens,
                         "normalization": out.normalization,
                         "reasoning_effort": out.reasoning_effort,
+                        "enable_thinking": out.enable_thinking,
                         "policy": out.policy,
                         "cache_hit": out.cache_hit,
                         "finish_reason": out.finish_reason,

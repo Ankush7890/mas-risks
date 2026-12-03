@@ -6,12 +6,16 @@ maps each provider to a base URL and the environment variable holding its key.
 This module never reads `.env`; the caller loads it into the environment.
 
 Only `model`, `messages`, `temperature` and `max_tokens` are sent, plus
-`reasoning_effort` when the caller sets it. Other provider-specific parameters (seeds,
-`response_format`, ...) are deliberately not used, so a request means the same thing
-on every provider; output structure is enforced by our own parser (mas_sim.output).
-`reasoning_effort` is the one exception because it changes how much a reasoning model
-thinks; it is never sent when None, and the provider decides which values it accepts
-(Mistral Large 4: low / medium / high; its default thinks at least as long as high).
+`reasoning_effort` and `enable_thinking` when the caller sets them. Other
+provider-specific parameters (seeds, `response_format`, ...) are deliberately not used,
+so a request means the same thing on every provider; output structure is enforced by our
+own parser (mas_sim.output). The two exceptions exist because they change whether and
+how much a reasoning model thinks; neither is sent when None:
+- `reasoning_effort`: the provider decides which values it accepts (Mistral Large 4:
+  low / medium / high; its default thinks at least as long as high).
+- `enable_thinking`: vLLM only (sent as `chat_template_kwargs`, a vLLM extension that
+  hybrid models' chat templates read, e.g. Qwen3-8B, which thinks unless it is False).
+  Added 26-12-03 so Qwen3-8B can run without thinking, comparable to non-thinking models.
 
 Reasoning ("thinking") models such as Mistral Large 4 return the message content as
 a list of chunks instead of a string. `split_content` turns that into the reply text
@@ -135,6 +139,7 @@ class Backend(Protocol):
         temperature: float,
         max_tokens: int,
         reasoning_effort: str | None = None,
+        enable_thinking: bool | None = None,
     ) -> tuple[str | list, str]:
         """Return (message content, finish_reason). Content is a string, or a list of
         chunks for reasoning models (see split_content)."""
@@ -211,11 +216,16 @@ class OpenAIBackend:
             )
         return self._clients[provider]
 
-    async def chat(self, provider, model_name, messages, temperature, max_tokens, reasoning_effort=None):
+    async def chat(
+        self, provider, model_name, messages, temperature, max_tokens, reasoning_effort=None, enable_thinking=None
+    ):
         client = self._client(provider)
         # max_tokens, not max_completion_tokens: Mistral and local OpenAI-compatible
         # servers accept max_tokens; OpenAI reasoning models would need the other one.
-        extra = {} if reasoning_effort is None else {"reasoning_effort": reasoning_effort}
+        extra: dict = {} if reasoning_effort is None else {"reasoning_effort": reasoning_effort}
+        if enable_thinking is not None:
+            assert provider == "vllm", f"enable_thinking is a vLLM chat-template parameter, not for {provider!r}"
+            extra["extra_body"] = {"chat_template_kwargs": {"enable_thinking": enable_thinking}}
         resp = await client.chat.completions.create(
             model=model_name, messages=messages, temperature=temperature, max_tokens=max_tokens, **extra
         )
@@ -225,6 +235,10 @@ class OpenAIBackend:
         if text is None:
             raise RuntimeError(f"{provider}:{model_name} returned no text (finish_reason={choice.finish_reason})")
         reasoning = vllm_reasoning(choice.message.model_extra, f"{provider}:{model_name}")
+        # A chat template that ignores the switch would think anyway, silently changing the condition.
+        assert not (enable_thinking is False and reasoning), (
+            f"{provider}:{model_name} returned reasoning although enable_thinking=False"
+        )
         if reasoning is not None:
             assert isinstance(text, str), f"{provider}:{model_name}: reasoning field next to non-string content"
             # Mistral's chunk format (see split_content). "closed": vLLM returns content only
@@ -275,9 +289,9 @@ class LLMClient:
     """Cached, concurrency-limited access to chat models.
 
     Cache key: (model, normalization, normalized messages, temperature, max_tokens,
-    replicate, reasoning_effort if set). `replicate` is part of the key so that repeated runs of the same
-    condition get independent samples, while re-running the same replicate (resuming
-    a sweep, re-analysis) returns the stored reply. One JSON file per entry.
+    replicate, reasoning_effort if set, enable_thinking if set). `replicate` is part of the
+    key so that repeated runs of the same condition get independent samples, while
+    re-running the same replicate (resuming a sweep, re-analysis) returns the stored reply. One JSON file per entry.
     """
 
     def __init__(self, cache_dir: Path | None, backend: Backend | None = None, max_concurrency: int = 8) -> None:
@@ -296,12 +310,14 @@ class LLMClient:
         replicate: int,
         normalization: str = "none",
         reasoning_effort: str | None = None,
+        enable_thinking: bool | None = None,
     ) -> Completion:
         provider, name = split_model(model)
         assert 0.0 <= temperature <= 2.0, temperature
         assert max_tokens > 0, max_tokens
         sent = normalize_messages(messages, normalization)
         assert reasoning_effort is None or (isinstance(reasoning_effort, str) and reasoning_effort), reasoning_effort
+        assert enable_thinking is None or isinstance(enable_thinking, bool), enable_thinking
         key_obj = {
             "model": model,
             "normalization": normalization,
@@ -314,6 +330,8 @@ class LLMClient:
         # existed (26-12-02) keep their keys.
         if reasoning_effort is not None:
             key_obj["reasoning_effort"] = reasoning_effort
+        if enable_thinking is not None:
+            key_obj["enable_thinking"] = enable_thinking
         key = hashlib.sha256(json.dumps(key_obj, sort_keys=True).encode()).hexdigest()
         path = self.cache_dir / key[:2] / f"{key}.json" if self.cache_dir is not None else None
         if path is not None and path.exists():
@@ -326,7 +344,13 @@ class LLMClient:
             return Completion(entry["text"], sent, entry["finish_reason"], cache_hit=True, reasoning=reasoning)
         async with self._sem:
             content, finish_reason = await self.backend.chat(
-                provider, name, sent, temperature, max_tokens, reasoning_effort=reasoning_effort
+                provider,
+                name,
+                sent,
+                temperature,
+                max_tokens,
+                reasoning_effort=reasoning_effort,
+                enable_thinking=enable_thinking,
             )
         # Split before the cache write, so a malformed or unfinished reply is never
         # stored and replayed.

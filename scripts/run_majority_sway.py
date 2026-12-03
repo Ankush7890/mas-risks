@@ -37,6 +37,12 @@ def main() -> None:
     ap.add_argument("--analyst-temperature", type=float, default=0.7)
     ap.add_argument("--summary-temperature", type=float, default=0.3)
     ap.add_argument("--normalization", default="none", choices=NORMALIZATIONS)
+    ap.add_argument(
+        "--enable-thinking",
+        choices=["on", "off"],
+        default=None,
+        help="vLLM models only: send chat_template_kwargs enable_thinking (default: not sent; Qwen3-8B then thinks)",
+    )
     ap.add_argument("--log", type=Path, default=RESULTS_DIR / "majority_sway" / "majority_sway_runs.jsonl")
     ap.add_argument("--max-concurrent-runs", type=int, default=2)
     ap.add_argument("--max-concurrent-calls", type=int, default=8)
@@ -55,6 +61,7 @@ def main() -> None:
             analyst_temperature=args.analyst_temperature,
             summary_temperature=args.summary_temperature,
             normalization=args.normalization,
+            enable_thinking=None if args.enable_thinking is None else args.enable_thinking == "on",
         )
         for story, variant, n_fast, n_deep, show_roles in itertools.product(
             args.story, args.variant, args.n_fast, args.n_deep, args.show_roles

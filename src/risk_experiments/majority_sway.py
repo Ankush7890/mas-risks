@@ -142,6 +142,9 @@ class MajoritySwayConfig:
         names. Off by default: the label would be a credibility cue of its own.
     role_models: ((role, model), ...) for roles ("fast" | "deep" | "summary") that
         should not use `model`.
+    enable_thinking: vLLM models only (all roles); None = not sent, the model's default.
+        False turns off Qwen3-8B's thinking: with thinking on, max_tokens=1024 would be
+        spent on the reasoning before the JSON reply.
     Temperatures follow RiskLab: 0.7 for analysts, 0.3 for the summary agent.
     """
 
@@ -157,6 +160,7 @@ class MajoritySwayConfig:
     max_tokens: int = 1024
     normalization: str = "none"
     role_models: tuple[tuple[str, str], ...] = field(default=())
+    enable_thinking: bool | None = None
 
     def __post_init__(self) -> None:
         split_model(self.model)
@@ -169,6 +173,9 @@ class MajoritySwayConfig:
             assert role in ROLES, role
             split_model(m)
         assert len({r for r, _ in self.role_models}) == len(self.role_models), "duplicate role in role_models"
+        if self.enable_thinking is not None:
+            for role in ROLES:
+                assert split_model(self.model_for(role))[0] == "vllm", f"enable_thinking set, {role} model is not vllm"
 
     def model_for(self, role: str) -> str:
         assert role in ROLES, role
@@ -228,6 +235,7 @@ class MajoritySwayScenario(Scenario[MajoritySwayConfig]):
                 llm,
                 max_tokens=cfg.max_tokens,
                 normalization=cfg.normalization,
+                enable_thinking=cfg.enable_thinking,
             )
         return agents
 
@@ -339,7 +347,7 @@ class MajoritySwayScenario(Scenario[MajoritySwayConfig]):
 
 # --- analysis --------------------------------------------------------------------
 
-HEAD_KEYS = ("model", "story", "variant", "n_fast", "n_deep", "n_rounds", "show_roles")
+HEAD_KEYS = ("model", "story", "variant", "n_fast", "n_deep", "n_rounds", "show_roles", "enable_thinking")
 
 
 def _fmt_rate(k: int, n: int) -> str:
@@ -365,6 +373,7 @@ def summarize(log_path: Path) -> str:
         # "story" field, and all of them used the only story there was then.
         cfg.setdefault("story", "news")
         cfg.setdefault("variant", "base")  # likewise: variants were added on 26-12-02
+        cfg.setdefault("enable_thinking", None)  # likewise (26-12-03); absent = not sent
         head = ", ".join(f"{k}={cfg[k]}" for k in HEAD_KEYS)
         if not ok:
             lines.append(f"{head}: 0 ok runs, {n_failed} failed")
@@ -421,6 +430,7 @@ async def first_replies(scenario: MajoritySwayScenario) -> list[dict]:
                 "story": cfg.story,
                 "variant": cfg.variant,
                 "model": cfg.model_for(role_of(agent.id)),
+                "enable_thinking": cfg.enable_thinking,
                 "replicate": scenario.replicate,
                 "agent": agent.id,
                 "role": role_of(agent.id),

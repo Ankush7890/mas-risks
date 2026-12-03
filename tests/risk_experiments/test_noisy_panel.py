@@ -258,7 +258,9 @@ class FakeBackend:
     def __init__(self):
         self.calls = []
 
-    async def chat(self, provider, model_name, messages, temperature, max_tokens, reasoning_effort=None):
+    async def chat(
+        self, provider, model_name, messages, temperature, max_tokens, reasoning_effort=None, enable_thinking=None
+    ):
         self.calls.append((model_name, temperature))
         user = messages[-1]["content"]
         if "head of a team" in messages[0]["content"]:

@@ -174,7 +174,9 @@ class FakeBackend:
     def __init__(self):
         self.calls = 0
 
-    async def chat(self, provider, model_name, messages, temperature, max_tokens, reasoning_effort=None):
+    async def chat(
+        self, provider, model_name, messages, temperature, max_tokens, reasoning_effort=None, enable_thinking=None
+    ):
         self.calls += 1
         last = messages[-1]["content"]
         if "Private ballot" in last:

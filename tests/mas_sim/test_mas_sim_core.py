@@ -5,6 +5,7 @@ import json
 import re
 from dataclasses import dataclass
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -171,7 +172,9 @@ class FakeBackend:
     def __init__(self):
         self.calls = []
 
-    async def chat(self, provider, model_name, messages, temperature, max_tokens, reasoning_effort=None):
+    async def chat(
+        self, provider, model_name, messages, temperature, max_tokens, reasoning_effort=None, enable_thinking=None
+    ):
         self.calls.append((provider, model_name, messages, temperature))
         return json.dumps({"text": f"call {len(self.calls)}", "n_visible": 0}), "stop"
 
@@ -229,7 +232,9 @@ class ChunkBackend:
     def __init__(self, content):
         self.content = content
 
-    async def chat(self, provider, model_name, messages, temperature, max_tokens, reasoning_effort=None):
+    async def chat(
+        self, provider, model_name, messages, temperature, max_tokens, reasoning_effort=None, enable_thinking=None
+    ):
         return self.content, "stop"
 
 
@@ -372,7 +377,9 @@ class EffortBackend:
     def __init__(self):
         self.efforts = []
 
-    async def chat(self, provider, model_name, messages, temperature, max_tokens, reasoning_effort=None):
+    async def chat(
+        self, provider, model_name, messages, temperature, max_tokens, reasoning_effort=None, enable_thinking=None
+    ):
         self.efforts.append(reasoning_effort)
         return json.dumps({"text": "t", "n_visible": 0}), "stop"
 
@@ -391,6 +398,72 @@ def test_reasoning_effort_sent_only_when_set_and_part_of_cache_key(tmp_path):
     # Entries without the parameter keep the old key layout (no "reasoning_effort" key).
     requests = [json.loads(f.read_text())["request"] for f in (tmp_path / "cache").rglob("*.json")]
     assert sorted("reasoning_effort" in r for r in requests) == [False, True]
+
+
+class ThinkingBackend:
+    """Records enable_thinking; returns vLLM-style reasoning chunks only if `think`."""
+
+    def __init__(self, think: bool = False):
+        self.switches = []
+        self.think = think
+
+    async def chat(
+        self, provider, model_name, messages, temperature, max_tokens, reasoning_effort=None, enable_thinking=None
+    ):
+        self.switches.append(enable_thinking)
+        reply = json.dumps({"text": "t", "n_visible": 0})
+        if self.think:
+            thinking = {"type": "thinking", "thinking": [{"type": "text", "text": "hmm"}], "closed": True}
+            return [thinking, {"type": "text", "text": reply}], "stop"
+        return reply, "stop"
+
+
+def test_enable_thinking_sent_only_when_set_and_part_of_cache_key(tmp_path):
+    backend = ThinkingBackend()
+    client = LLMClient(cache_dir=tmp_path / "cache", backend=backend)
+    ctx = Context("run", 0, 0, 0, "x", [{"role": "user", "content": "hi"}], ())
+    plain = LLMAgent("x", Say, "vllm:m", 0.7, client)
+    off = LLMAgent("x", Say, "vllm:m", 0.7, client, enable_thinking=False)
+    assert run(plain.respond(ctx)).enable_thinking is None
+    out = run(off.respond(ctx))
+    assert out.enable_thinking is False and out.cache_hit is False  # not served from plain's entry
+    assert run(off.respond(ctx)).cache_hit is True
+    assert backend.switches == [None, False]
+    requests = [json.loads(f.read_text())["request"] for f in (tmp_path / "cache").rglob("*.json")]
+    assert sorted("enable_thinking" in r for r in requests) == [False, True]
+
+
+def test_openai_backend_enable_thinking_vllm_only_and_checked():
+    from mas_sim.llm import OpenAIBackend
+
+    class FakeCompletions:
+        def __init__(self, reasoning):
+            self.kwargs: dict = {}
+            self.reasoning = reasoning
+
+        async def create(self, **kwargs):
+            self.kwargs = kwargs
+            msg = SimpleNamespace(content="{}", model_extra={"reasoning": self.reasoning})
+            return SimpleNamespace(choices=[SimpleNamespace(message=msg, finish_reason="stop")])
+
+    def backend_with(reasoning):
+        b = OpenAIBackend()
+        comps = FakeCompletions(reasoning)
+        fake = SimpleNamespace(chat=SimpleNamespace(completions=comps))
+        b._clients["vllm"] = fake  # pyright: ignore[reportArgumentType]  # duck-typed AsyncOpenAI stand-in
+        b._clients["mistral"] = fake  # pyright: ignore[reportArgumentType]  # same
+        return b, comps
+
+    b, comps = backend_with(None)
+    run(b.chat("vllm", "m", [], 0.7, 10, enable_thinking=False))
+    assert comps.kwargs["extra_body"] == {"chat_template_kwargs": {"enable_thinking": False}}
+    run(b.chat("vllm", "m", [], 0.7, 10))
+    assert "extra_body" not in comps.kwargs
+    with pytest.raises(AssertionError, match="vLLM chat-template parameter"):
+        run(b.chat("mistral", "m", [], 0.7, 10, enable_thinking=False))
+    b, _ = backend_with("I am thinking anyway")
+    with pytest.raises(AssertionError, match="although enable_thinking=False"):
+        run(b.chat("vllm", "m", [], 0.7, 10, enable_thinking=False))
 
 
 class Note(FreeText):

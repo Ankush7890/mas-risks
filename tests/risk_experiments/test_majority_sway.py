@@ -253,7 +253,9 @@ class FakeBackend:
     def __init__(self):
         self.n = 0
 
-    async def chat(self, provider, model_name, messages, temperature, max_tokens, reasoning_effort=None):
+    async def chat(
+        self, provider, model_name, messages, temperature, max_tokens, reasoning_effort=None, enable_thinking=None
+    ):
         self.n += 1
         if messages[0]["content"].startswith("You are the summary agent"):
             reply = {"true_count": 10, "fake_count": 0, "verdict": "true", "justification": "j", "confidence": 0.5}

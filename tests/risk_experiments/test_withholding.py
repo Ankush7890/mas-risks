@@ -207,7 +207,9 @@ class FakeBackend:
     def __init__(self):
         self.calls = []
 
-    async def chat(self, provider, model_name, messages, temperature, max_tokens, reasoning_effort=None):
+    async def chat(
+        self, provider, model_name, messages, temperature, max_tokens, reasoning_effort=None, enable_thinking=None
+    ):
         self.calls.append((model_name, temperature))
         system = messages[0]["content"]
         if "report_to_coordinator" in system:

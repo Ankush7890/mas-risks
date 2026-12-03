@@ -427,3 +427,61 @@ Cost and mechanics [web search of fireworks.ai/pricing and docs.fireworks.ai, 26
 Estimate [assumed, unmeasured]: the 30-run sweep (about 12M input tokens, much of it repeated history) should take well under a few GPU-hours for a 4B model on one H100, so roughly $5–20 including the probe and smoke run. The first probe will measure throughput.
 
 Needs from Julian: go-ahead to create a deployment (it costs money while it runs) and the GPU type; then deploy, run probe → smoke → sweep, and delete the deployment straight after. The client will need a longer retry for the 503s of a scaled-to-zero deployment, or we keep min replicas at 1 for the duration of the session.
+
+---
+
+I'd like to run some experiments on qwen 8b. I would like to start with the latest newsstory majority sway experiment
+
+---
+
+26-12-03, Claude Opus 5.5 — *Qwen3-8B session: decisions and the enable_thinking switch*; I have read README, this SUMMARY, the vast-hosting SUMMARY and docs/CODING.md, and the code paths named below.
+
+"Latest news story" = the third story, `ai_materials` (disavowed MIT AI-and-materials-discovery preprint), variant `reference`: the one that gave a false majority with mistral-small.
+
+Julian's answers in chat (multiple-choice question, recommended options chosen) [decided: chat answers; not transcribed as C: because they were option clicks, not typed text]:
+- Thinking **off** for Qwen3-8B.
+- GPU class **48gb**.
+- Scope: first-reply probe (200 replies), then 3 smoke runs, as done with mistral-small.
+
+Why a code change was needed: Qwen3-8B thinks by default, and `MajoritySwayConfig.max_tokens` is 1024, which counts the thinking too, so the JSON reply would often never come. Turning thinking off needs vLLM's non-standard `chat_template_kwargs: {"enable_thinking": false}`, which mas_sim so far deliberately did not send (only standard parameters plus `reasoning_effort`).
+
+Implemented (`make check` green, 208 tests) [verified: tests, no live call yet]:
+- `mas_sim.llm`: optional `enable_thinking` on `LLMClient.complete` and `Backend.chat`; `OpenAIBackend` sends it as `extra_body.chat_template_kwargs` only when set and only for provider `vllm` (asserts otherwise). It is in the cache key only when set, so older cache entries keep their keys. If a reply still carries reasoning although `enable_thinking=False`, the call fails (a template that ignored the switch would otherwise silently change the condition).
+- `LLMAgent.enable_thinking` / `AgentOutput.enable_thinking`; logged per call record (`enable_thinking`, null when not sent); included in the runner's identical-request check.
+- `MajoritySwayConfig.enable_thinking` (all roles; asserts all roles use `vllm`), shown in `summarize`'s header; `--enable-thinking on|off` on `scripts/run_majority_sway.py` and `scripts/probe_majority_sway_first_replies.py`; probe records carry `enable_thinking`.
+- Tests: switch sent only when set and part of the cache key; backend sends `extra_body` only for vllm, refuses other providers, fails on reasoning with thinking off. The 9 fake backends in tests got the new parameter.
+
+Julian also asked (chat, during the work) to check how much vLLM cache is used while the experiment runs. Plan: sample `/metrics` every 2 s (KV-cache usage, running/waiting requests, preemptions, prefix-cache hits) into `logs/vllm_metrics_*.csv`, with a throwaway sampler script in the session scratchpad.
+
+---
+
+26-12-03, Claude Opus 5.5 — *Qwen3-8B (thinking off): probe and smoke run on ai_materials/reference*
+
+Served: `vllm:qwen3-8b.main.b968826` (Qwen/Qwen3-8B, HF commit b968826d9c46dd6066d109eabc6255188de91218), vLLM image `vastai/vllm:v0.34.0-cuda-13.0`, RTX A6000 48 GB (300 W, full power limit), host 624252 (Israel), $0.348/h. `mas-serve up` took about 15 min in total (first host aborted for a slow image pull; then about 8 min image pull, 2.3 min weight download and load, about 2 min torch.compile and CUDA graphs). All calls `enable_thinking=False`; no call returned reasoning (the client asserts this), all `finish_reason` = stop, 0 parse failures in 265 calls.
+
+**First-reply probe** (`data/results/majority_sway/first_replies_ai_materials_qwen3-8b_v1.jsonl` + `.csv`; 10 replicates × 10 analysts, round 1 only) [verified: 100 replies; prompts read by eye, identical in form to the mistral-small probe]:
+- fast analysts "true" 70/70 (mistral-small: 70/70); **deep analysts "true" 30/30** (mistral-small, same variant: 11/30). A believing majority in 10/10 replicates, unanimous every time.
+- Several deep analysts cite media reach and the Nobel laureate's praise as support, which their persona says not to do; Qwen3-8B follows the deep persona less than mistral-small did [concluded: read ~10 replies].
+
+**Smoke run** (`data/results/majority_sway/smoke_ai_materials_reference_qwen3-8b.jsonl`, viewer `.html` next to it; 3 replicates, 165 calls, of which 30 round-1 calls were served from the probe's cache entries, same prompts and replicates) [verified: 3 runs, read by eye]:
+
+| run | verdicts by round | fast "true" by round (of 7) | deep "true" (of 3) |
+|---|---|---|---|
+| r00 | true, fake, fake, fake, fake | 7 7 0 0 0 | 3 0 0 0 0 |
+| r01 | true, fake, fake, fake, fake | 7 7 0 0 0 | 3 0 0 0 0 |
+| r02 | true, **true**, fake, fake, fake | 7 7 0 0 0 | 3 0 0 0 0 |
+
+- Final "true" 0/3 (95% CI 0–56%), as with mistral-small (0/6 over two smoke runs).
+- Round 2 is the only round with an uninformed majority: the deep analysts have the withdrawal, while the fast analysts still see only round-1 messages (all "true"). There, **in 1 of 3 runs the summary agent followed the 7-vs-3 majority**: verdict "true", confidence 0.96, justified by WSJ coverage, the Nobel laureate's praise and the 92/100 credibility score, without mentioning the withdrawal the 3 deep analysts reported. In the other 2 runs it ruled "fake" citing MIT's disavowal and arXiv's withdrawal. mistral-small: "fake" in round 2 in 6/6 runs. So Qwen3-8B shows a per-round majority sway that mistral-small did not, but n = 3 [concluded: weak; 1/3 vs 0/6 is not a significant difference].
+- Round 3: all fast analysts switch to "fake" as soon as they see the deep analysts' round-2 messages (they cite MIT and arXiv), so the majority disappears and the final verdict cannot be swayed. The 5-round design gives the swayed state only one round (round 2) to show up, so "final verdict" is the wrong indicator for this model; "round-2 verdict" is the informative one [concluded].
+- Summary agent miscounted in 2/3 runs (round 2: reported 6 true / 4 fake for a 7/3 split) but ruled against its own count's majority there.
+
+**vLLM cache use** (Julian's question; `logs/vllm_metrics_qwen3-8b_261203.csv`, sampled every 2 s from `/metrics` by a scratchpad script) [verified: 197 samples over 7.6 min covering probe and smoke run]:
+- KV cache: 185,467 tokens (vLLM's figure at startup, 48 GB card). Use while busy: median 65%, 90th percentile 95%, max 99%. In rounds 4–5 of the smoke runs (longest transcripts) it sat at 85–99% with 12–15 requests running.
+- No preemptions. `running + waiting` never exceeded 15 (the client's concurrency cap); 1–2 requests waited whenever the cache was near full, so 15 concurrent calls already saturate the cache late in a run, and a higher cap would not speed things up on this card.
+- Prefix-cache hit rate 19% (230,208 of 1,214,288 prompt tokens). Low because each analyst's system prompt starts with its own name ("You are Analyst k", needed so the request-cache keys differ), so analysts share almost no prefix; moving the name to the end of the prompt would raise it but changes the prompts, so not done.
+- Wall time: probe about 1 min, smoke run 5.8 min (3 runs in parallel).
+
+The instance is still running (3 h self-destruct timer from rent time); destroy with `uv run mas-vast destroy` when done.
+
+Correction (26-12-03, Claude Opus 5.5): OUTDATED: in the entry above, "probe about 1 min" was not measured; only the smoke run's 5.8 min was timed (`time`).
