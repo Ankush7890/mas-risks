@@ -35,11 +35,17 @@ dependencies = [
     # Simulations (mas_sim, risk_experiments)
     "openai>=3.58.0",  # client for OpenAI, Mistral and local vLLM/Ollama endpoints
     "pyyaml>=6.0.4",  # scenario files
+    # Self-hosting on rented vast.ai GPUs (vast_hosting; also numpy, scipy, pydantic, pyyaml above)
+    "fire>=0.7.1",  # mas-vast and mas-serve command lines
     # Plumbing
-    "pydantic>=2.14.4",  # validates the agents' JSON outputs
+    "pydantic>=2.14.4",  # validates the agents' JSON outputs and the vast_hosting configs
     "python-dotenv>=1.2.4",  # reads keys such as HF_TOKEN from .env
     "tqdm",
 ]
+
+[project.scripts]
+mas-vast = "vast_hosting.vast.cli:cli"
+mas-serve = "vast_hosting.serve.cli:main"
 
 [build-system]
 requires = ["hatchling"]
@@ -49,7 +55,7 @@ build-backend = "hatchling.build"
 # (mas-risks) matches none of them, so hatchling must be told which to ship.
 # Add every new package under src/ here, or it will not be importable.
 [tool.hatch.build.targets.wheel]
-packages = ["src/mas_sim", "src/risk_experiments"]
+packages = ["src/mas_sim", "src/risk_experiments", "src/vast_hosting"]
 
 [dependency-groups]
 dev = [

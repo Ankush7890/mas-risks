@@ -56,6 +56,9 @@ class AgentOutput:
     policy: str | None = None  # scripted: policy name; replay: source run id
     cache_hit: bool | None = None
     finish_reason: str | None = None
+    reasoning: str | None = None  # reasoning models' thinking; logged, never shown to other agents
+    reasoning_effort: str | None = None  # sent to the API only when set (mas_sim.llm)
+    enable_thinking: bool | None = None  # vLLM only; sent only when set (mas_sim.llm)
 
 
 class Agent(Protocol):
@@ -78,6 +81,8 @@ class LLMAgent:
     client: LLMClient
     max_tokens: int = 1500
     normalization: str = "none"
+    reasoning_effort: str | None = None
+    enable_thinking: bool | None = None
 
     def __post_init__(self) -> None:
         split_model(self.model)
@@ -86,7 +91,14 @@ class LLMAgent:
     async def respond(self, ctx: Context) -> AgentOutput:
         assert ctx.agent_id == self.id, (ctx.agent_id, self.id)
         c = await self.client.complete(
-            self.model, ctx.messages, self.temperature, self.max_tokens, ctx.replicate, self.normalization
+            self.model,
+            ctx.messages,
+            self.temperature,
+            self.max_tokens,
+            ctx.replicate,
+            self.normalization,
+            reasoning_effort=self.reasoning_effort,
+            enable_thinking=self.enable_thinking,
         )
         return AgentOutput(
             raw=c.text,
@@ -98,6 +110,9 @@ class LLMAgent:
             normalization=self.normalization,
             cache_hit=c.cache_hit,
             finish_reason=c.finish_reason,
+            reasoning=c.reasoning,
+            reasoning_effort=self.reasoning_effort,
+            enable_thinking=self.enable_thinking,
         )
 
 

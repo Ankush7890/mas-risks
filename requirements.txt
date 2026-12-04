@@ -42,6 +42,8 @@ filelock==4.3.1
     #   datasets
     #   huggingface-hub
     #   torch
+fire==0.7.1
+    # via mas-risks
 fonttools==4.68.0
     # via matplotlib
 formulaic==1.2.2
@@ -236,6 +238,8 @@ statsmodels==0.15.0
     # via mas-risks
 sympy==1.14.0
     # via torch
+termcolor==3.3.0
+    # via fire
 tokenizers==0.23.3
     # via transformers
 torch==2.15.0

@@ -1,0 +1,11 @@
+# Qwen3-8B (8.2B, Apache-2.0, not gated; hybrid: thinks unless told not to): the plan's larger
+# model.
+# Use: mas-serve up qwen3-8b [--machine 48gb]
+# vLLM's qwen3 parser (the model card shows the older deepseek_r1): Qwen3-8B writes both <think>
+# and </think>, and this parser also handles replies without a thinking block.
+reasoning_parser: qwen3
+# The native context (32,768; the config allows 40,960). Longer needs YaRN rope scaling.
+max_model_len: 32768
+tokens_per_request: 12000
+checkpoints:
+  default: {model: Qwen/Qwen3-8B, revision: main}

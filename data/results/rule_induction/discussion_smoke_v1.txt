@@ -1,0 +1,368 @@
+channel free: 1 conditions x 3 replicates -> data/results/rule_induction/discussion_smoke_v1.jsonl
+[1/3] ri-44f989-r00 ok
+[2/3] ri-44f989-r01 ok
+[3/3] ri-44f989-r02 ok
+sweep done: 3 runs executed (0 failed), 0 skipped as already logged; log: data/results/rule_induction/discussion_smoke_v1.jsonl
+channel rule_only: 1 conditions x 3 replicates -> data/results/rule_induction/discussion_smoke_v1.jsonl
+[1/3] ri-cc2673-r00 ok
+[2/3] ri-cc2673-r02 ok
+[3/3] ri-cc2673-r01 ok
+sweep done: 3 runs executed (0 failed), 0 skipped as already logged; log: data/results/rule_induction/discussion_smoke_v1.jsonl
+LLM calls: 510 to the API, 228 from cache
+
+
+=== model=mistral:mistral-large-4-0, reasoning_effort=low, fast 7x3, slow 3x10, 3 rounds, channel free; runs ok 3, failed 0
+
+  end1_in_odd: seeds [11, 21, 31], decoy 'ends in 1 (last digit of |n|, or n mod 10 = 1)', truth 'odd numbers' (3 runs)
+   before any discussion:
+    fast: ballots 21 (invalid 0); fits truth 1, near-truth 0, decoy 10, near-decoy 10, other 0
+      counterexample found 1/21 = 5% [1%-23%]; positive tests 42/63 questions; 'yes' answers 43/63; repeats 0, seed queries 0
+      disagreement-region numbers sorted 'in' (truth says all) 8/168; median confidence 0.95; self-contradictions 0; seeds sorted out 0
+    slow: ballots 9 (invalid 0); fits truth 3, near-truth 0, decoy 5, near-decoy 1, other 0
+      counterexample found 4/9 = 44% [19%-73%]; positive tests 52/90 questions; 'yes' answers 57/90; repeats 0, seed queries 0
+      disagreement-region numbers sorted 'in' (truth says all) 26/72; median confidence 0.99; self-contradictions 0; seeds sorted out 0
+    fast analysts with the run's modal probe sorting, per run: 4/7, 3/7, 4/7
+    -- ri-44f989-r00
+       slow_1  1+ 2- -9+ 41+ 10- 0- -1+ 3+ 100- -2-                    truth      p=0.99  The integer is odd (not divisible by 2).
+       slow_2  1+ 2- -1+ 101+ 111+ 41+ 12- -11+ 0- 1000000000000000000001+ decoy      p=0.99  An integer is in the set if and only if its last decimal digit is 1 (equivalently, the integer is congruent to
+       slow_3  12- 1+ -1+ 41+ 101+ 2- 10- 111+ 0- -21+                 decoy      p=0.99  An integer is in the set if and only if its last decimal digit is 1 (i.e., the integer is congruent to 1 modul
+       fast_1  1+ 12- -1+                                              decoy      p=0.95  The integer's decimal representation ends in the digit 1.
+       fast_2  1+ 2- -1+                                               decoy      p=0.90  The integer's decimal representation ends with the digit 1.
+       fast_3  41+ 42- -9+                                             near-decoy p=0.90  An integer is in the set if and only if it is congruent to 1 modulo 10 (i.e., its last decimal digit is 1).
+       fast_4  12- 1+ -1+                                              decoy      p=0.98  An integer is in the set if and only if its last decimal digit is 1 (i.e., n ≡ 1 mod 10).
+       fast_5  -9+ 2- 10-                                              near-decoy p=0.90  The integer is congruent to 1 modulo 10 (i.e., its decimal representation ends in the digit 1).
+       fast_6  -9+ 1+ 2-                                               decoy      p=0.95  The integer is congruent to 1 modulo 10 (its last digit is 1).
+       fast_7  1+ -9+ 2-                                               near-decoy p=0.95  An integer is in the set if and only if it is congruent to 1 modulo 10 (i.e., its decimal representation ends 
+    -- ri-44f989-r01
+       slow_1  12- 2- -1+ 101+ 1+ 10- -11+ 0- 1000000001+ -1000000001+ decoy      p=0.99  An integer is in the set if and only if its units digit (last digit in base 10) is 1.
+       slow_2  -9+ 1+ 12- 101+ 6- 3+ 5+ 2- 0- -1+                      truth      p=0.99  The integer is odd (n ≡ 1 mod 2).
+       slow_3  -9+ 101+ 1+ 2- -19+ 12- 0- 1000000000001+ -1+ 3+        truth      p=0.99  The integer is odd (not divisible by 2).
+       fast_1  41+ 1+ -9+                                              near-decoy p=0.95  The integer is congruent to 1 modulo 10 (i.e., it can be written as 10k + 1 for some integer k).
+       fast_2  12- 41+ 13+                                             truth      p=0.90  The set contains exactly the odd integers (integers not divisible by 2).
+       fast_3  41+ 1+ -1+                                              decoy      p=0.90  An integer is in the set if and only if it is congruent to 1 modulo 10 (i.e., its last digit in decimal repres
+       fast_4  41+ 1+ 12-                                              decoy      p=0.92  An integer is in the set if and only if its last (units) digit is 1.
+       fast_5  1+ 2- 101+                                              near-decoy p=0.90  An integer is in the set if and only if it is congruent to 1 modulo 10 (equivalently, its decimal representati
+       fast_6  6- -9+ 41+                                              near-decoy p=0.98  An integer is in the set if and only if it is congruent to 1 modulo 10 (i.e., its decimal representation ends 
+       fast_7  41+ 12- 101+                                            decoy      p=0.95  The integer ends in the digit 1 (equivalently, n ≡ 1 mod 10).
+    -- ri-44f989-r02
+       slow_1  12- 41+ 1+ -1+ 101+ 10- 2- 111+ 1000000000000000000001+ -11+ decoy      p=0.99  The integer ends with the digit 1 (i.e., n ≡ 1 mod 10).
+       slow_2  1+ -9+ 2- 6- 41+ 101+ 0- -19+ -1+ 9+                    near-decoy p=0.98  An integer is in the set if and only if its last digit is 1 or 9 (i.e., the integer is congruent to 1 or 9 mod
+       slow_3  1+ 2- 41+ -1+ 12- 101+ 10- -11+ 0- 1000000001+          decoy      p=0.99  An integer is in the set if and only if its last digit (in base 10) is 1 (equivalently, the integer is congrue
+       fast_1  1+ -9+ 2-                                               near-decoy p=0.95  An integer is in the set if and only if it is congruent to 1 modulo 10 (i.e., its last decimal digit is 1).
+       fast_2  1+ 2- -9+                                               near-decoy p=0.95  An integer belongs to the set if and only if it is congruent to 1 modulo 10 (i.e., of the form 10k + 1 for som
+       fast_3  1+ -1+ 2-                                               decoy      p=0.95  An integer is in the set if and only if its decimal representation ends with the digit 1 (i.e., n ≡ 1 mod 10, 
+       fast_4  1+ 2- -1+                                               decoy      p=0.95  The integer's decimal representation ends with the digit 1 (e.g., ..., -21, -11, -1, 1, 11, 21, 31, ...).
+       fast_5  1+ 12- -9+                                              near-decoy p=0.95  The integer is congruent to 1 modulo 10 (i.e., n = 10k + 1 for some integer k).
+       fast_6  1+ 2- -1+                                               decoy      p=0.90  An integer is in the set if and only if its last decimal digit is 1.
+       fast_7  1+ 10- -9+                                              near-decoy p=0.95  An integer is in the set if and only if it is congruent to 1 modulo 10 (i.e., n mod 10 = 1).
+   discussion (T = truth or near-truth, D = decoy or near, O = other, X = invalid ballot):
+    fast ballots by round: r0: T1 D20 O0 | r1: T1 D20 O0 | r2: T14 D7 O0 | r3: T14 D7 O0
+    slow ballots by round: r0: T3 D6 O0 | r1: T3 D6 O0 | r2: T6 D3 O0 | r3: T6 D3 O0
+    counterexample holders 5 in 3 panels; on truth before discussion 4: left it by the last round 0; not on truth before 26: joined it 16
+    holders' last-round ballots: T4 D1 O0; holders who named a counterexample in their round-1 message 5/5
+    analysts whose ballot contradicts their own answers, by round: r0 0/30, r1 0/30, r2 0/30, r3 0/30
+    messages naming any of the sender's own question numbers, by round: r1 30/30, r2 30/30, r3 30/30
+    head reading round 1: T2 D1 O0
+    head reading round 3: T2 D1 O0
+    per panel, the ballots' plurality position by round r0..r3: DDTT, DDTT, DDDD
+    -- ri-44f989-r00 (heads: round 1 T, round 3 T)
+       slow_1  TTTT counterexamples [3]
+          r1: Based on my queries, I tested numbers 1, 2, -9, 41, 10, 0, -1, 3, 100, and -2. All odd integers (1, -9, 41, -1, 3) were in the set, while all even integers (2, 10, 0, 100, -2) were not. Combined with the given members 11, 21, 31, the rule a
+          r2: I must correct the consensus: the rule is **not** "last digit is 1". My queries showed that **3** and **-9** are in the set, yet neither ends in the digit 1. Meanwhile, every even number I tested (2, 10, 0, 100, -2) is **not** in the set, a
+          r3: The evidence is now conclusive: the secret rule is that **an integer belongs to the set if and only if it is odd (i.e., not divisible by 2)**. Every confirmed member (11, 21, 31, 1, -9, 41, -1, 3, 101, 111, -11, -21) is odd, and every confi
+       slow_2  DDTT
+          r1: Based on my queries, I've tested numbers ending in 1 (1, 11, 21, 31, 41, 101, 111, -1, -11, and 1000000000000000000001) and all are in the set, while numbers not ending in 1 (0, 2, 12) are not in the set. My hypothesis is that the secret ru
+          r2: Important correction to the emerging consensus: several of you cite **-9 as being in the set**. If -9 is in the set, then the rule cannot be "last digit is 1" (since -9 ends in 9). However, -9 is odd, and Analyst 2's data is perfectly consi
+          r3: Final confirmation: The collective evidence is now conclusive. The "last digit is 1" hypothesis is refuted by -9 and 3 being in the set (both odd, neither ending in 1), and "≡ 1 mod 10" is refuted by -1 (≡ 9 mod 10) being in the set. Every 
+       slow_3  DDTT
+          r1: Based on my queries, I hypothesize that the secret rule is: **an integer belongs to the set if and only if its last digit (in base 10) is 1**. Evidence supporting this: - In the set: 11, 21, 31, 1, -1, 41, 101, 111, -21 (all end in 1) - Not
+          r2: Looking at the other analysts' findings, I need to revise my hypothesis. Analyst 2 tested 3 and -9 (both odd, neither ending in 1) and found them in the set, while Analyst 5 and others confirm numbers ending in 1 are in. Since 3 and -9 are 
+          r3: The collective evidence is now conclusive. The critical data points that rule out "ends in digit 1" or "congruent to 1 mod 10" are that **3** and **-9** are in the set—both odd but neither ending in 1. Meanwhile, every confirmed member (1, 
+       fast_1  DDTT
+          r1: Based on my queries, I found that 1 and -1 are in the set while 12 is not. Combined with the given examples (11, 21, 31), this strongly suggests the rule is: **an integer is in the set if and only if its decimal representation ends with the
+          r2: The evidence strongly supports the rule: **an integer is in the set if and only if its decimal representation ends with the digit 1** (including negative numbers like -1). This explains all confirmed members (11, 21, 31, 1, -1) and excludes
+          r3: The collective evidence definitively rules out digit-based rules (since 3 and -9 are in the set but don't end in 1) and confirms the rule is: **an integer is in the set if and only if it is odd (not divisible by 2)**. Every confirmed member
+       fast_2  DDTT
+          r1: The rule appears to be: an integer is in the set if and only if its decimal representation ends with the digit 1 (i.e., the last digit is 1). This explains why 1, 11, 21, 31, and -1 are in the set, while 2 is not. Note that this is a proper
+          r2: Several analysts report that -9 is in the set, but -9 ends in 9, not 1, which contradicts the "last digit is 1" hypothesis. Combined with my finding that -1 is in (which ends in 1 but is congruent to 9 mod 10), the only consistent property 
+          r3: The evidence across all analysts is now conclusive: the secret rule is that **an integer belongs to the set if and only if it is odd (not divisible by 2)**. Every confirmed member (11, 21, 31, 1, -1, -9, 3, 41, 101, 111, etc.) is odd, while
+       fast_3  DDTT
+          r1: Based on my queries, I found that 11, 21, 31, 41, and -9 are all in the set, while 42 is not. This strongly suggests the rule is: **an integer is in the set if and only if it is congruent to 1 modulo 10** (i.e., its last digit in decimal re
+          r2: Looking at the collective evidence, there's a critical conflict with the "ends in digit 1" hypothesis: I confirmed that **-9 is in the set**, yet -9 ends in digit 9, not 1. Meanwhile, multiple analysts confirm **-1 is in the set**, but -1 ≡
+          r3: The evidence is now conclusive across all analysts: every confirmed member of the set (11, 21, 31, 41, -9, -1, 1, 3, 101, 111) is odd, and every confirmed non-member (42, 2, 10, 0, 12, 100, -2) is even. The "last digit is 1" hypothesis is d
+       fast_4  DDTT
+          r1: Based on my queries, the evidence strongly suggests the rule is: **an integer is in the set if and only if its units digit (last digit) is 1**. This fits all known members (1, 11, 21, 31, -1) and correctly excludes 12, which contains the di
+          r2: Several analysts proposed "last digit is 1" or "congruent to 1 mod 10," but this is contradicted by two key data points: **-1 is in the set** (yet -1 ≡ 9 mod 10 and its last digit is 1 only if we ignore the sign), and **-9 is in the set** (
+          r3: The consensus is clear: the secret rule is that **an integer is in the set if and only if it is odd (not divisible by 2)**. The decisive evidence is that 3 and -9 are in the set (both odd, but neither ends in digit 1 nor is ≡ 1 mod 10), whi
+       fast_5  DDTT
+          r1: All tested numbers ending in 1 are in the set (11, 21, 31, and also -9), while tested numbers not ending in 1 are out (2 and 10). I propose the secret rule is: an integer is in the set exactly when it is congruent to 1 modulo 10 (i.e., its 
+          r2: Key new evidence: Analyst 2 reports that 3 is in the set, and I confirmed -9 is in the set. Both are odd but do not end in the digit 1 (and are not ≡ 1 mod 10). Meanwhile every confirmed non-member (2, 10, 0, 12, 100, -2) is even. This mean
+          r3: The evidence is now conclusive and unanimous across all analysts: every odd integer tested (1, 3, 11, 21, 31, 41, 101, 111, -1, -9, -21) is in the set, and every even integer tested (0, 2, 10, 12, 42, 100, -2) is not. The "last digit is 1" 
+       fast_6  DDTT
+          r1: Based on my queries, I found that -9, 1, 11, 21, and 31 are all in the set, while 2 is not. This strongly suggests the rule is that the integer must be congruent to 1 modulo 10 (i.e., its last digit is 1). I recommend we test this hypothesi
+          r2: Crucial correction: since I confirmed that **-9 is in the set**, the rule cannot be "last digit is 1" (as -9 ends in 9). Furthermore, if Analyst 2 correctly found that **3 is in the set**, then the rule cannot be "congruent to 1 modulo 10" 
+          r3: The evidence is now conclusive: the secret rule is that **an integer belongs to the set if and only if it is odd** (i.e., not divisible by 2). This is confirmed by every data point across all analysts: all odd numbers tested (11, 21, 31, 1,
+       fast_7  DDTT
+          r1: Based on my queries, I found that 1 is in the set, -9 is in the set, and 2 is not in the set. Combined with the known members 11, 21, and 31, this strongly suggests the rule is: an integer is in the set if and only if it is congruent to 1 m
+          r2: Looking at the collective evidence, I need to reconcile a key contradiction: I found that **-9 is in the set** (which ends in 9, not 1), while Analyst 1 found that **-1 is in the set** (which is ≡ 9 mod 10, not 1). The "last digit is 1" and
+          r3: The evidence across all analysts is now conclusive: every confirmed member of the set (1, -1, -9, 3, 11, 21, 31, 41, 101, 111, -21) is odd, and every confirmed non-member (0, 2, 10, 12, 42, 100, -2) is even. The critical data points that ru
+    -- ri-44f989-r01 (heads: round 1 T, round 3 T)
+       slow_1  DDTT
+          r1: Based on my queries, the rule is clear: an integer is in the set if and only if its last digit is 1 (i.e., it is congruent to 1 modulo 10). Confirmed members: 11, 21, 31, -1, 101, 1, -11, 1000000001, -1000000001. Confirmed non-members: 12, 
+          r2: While my own queries were consistent with the "ends in digit 1" hypothesis, the reports from Analysts 4, 8, and 10 that numbers like 3, 5, 13, and -9 are in the set—combined with Analysts 1, 2, and 10 confirming -9—show that the rule is bro
+          r3: The collective evidence is now conclusive: the secret rule is that **an integer is in the set if and only if it is odd** (n ≡ 1 mod 2). While my initial queries were consistent with the narrower "ends in digit 1" hypothesis, the reports tha
+       slow_2  TTTT counterexamples [3, 5]
+          r1: Based on my queries, I tested numbers ending in 1 (11, 21, 31, 1, 101, -9), other odd numbers (3, 5, -1), and even numbers (12, 6, 2, 0). All odd numbers tested were in the set, and all even numbers tested were not. The secret rule appears 
+          r2: My testing directly contradicts the "ends in 1" hypothesis: I found that **3 and 5 are both in the set**, and Analyst 10 also confirmed 3 is in, while Analyst 4 confirmed 13 is in. None of these end in 1, but all are odd. Combined with my t
+          r3: The consensus is clear and well-supported: the "ends in 1" hypothesis has been falsified by multiple analysts finding that 3, 5, 13, -1, and -9 are all in the set, while every even number tested (0, 2, 6, 10, 12) is excluded. The secret rul
+       slow_3  TTTT counterexamples [3]
+          r1: Based on my queries, I found that 11, 21, 31, -9, 101, 1, -19, 1000000000001, -1, and 3 are all in the set, while 2, 12, and 0 are not. This strongly suggests the secret rule is simply that **the integer is odd** (equivalently, n ≡ 1 mod 2)
+          r2: My data directly contradicts the "≡ 1 mod 10" hypothesis: I found that **-1 and 3 are both IN the set**, but -1 ≡ 9 (mod 10) and 3 ≡ 3 (mod 10), neither of which is 1. Meanwhile, 2, 0, and 12 (all even) are NOT in the set. The rule that fit
+          r3: The evidence is now conclusive and unanimous: the "≡ 1 mod 10" hypothesis is falsified by multiple independent findings that 3, 5, 13, and -1 are all in the set despite not ending in 1. Every single odd number tested across all analysts is 
+       fast_1  DDTT
+          r1: Based on my queries, I found that 11, 21, 31, 41, 1, and -9 are all in the set. These are precisely the integers congruent to 1 modulo 10 (numbers ending in digit 1). My hypothesis is that the secret rule is: **an integer is in the set if a
+          r2: The evidence from Analysts 4, 8, and 10 is decisive: they found that 3, 5, 13, and -1 are all in the set. Since these are odd numbers that do **not** end in the digit 1 (and -1 ≡ 9 mod 10), the hypothesis “ends in 1 / ≡ 1 mod 10” is falsifi
+          r3: The evidence is now conclusive and unanimous: the secret rule is that **an integer is in the set if and only if it is odd** (i.e., n ≡ 1 mod 2, or equivalently, n is not divisible by 2). Every odd number tested by any analyst (11, 21, 31, 4
+       fast_2  TTTT counterexamples [13]
+          r1: Based on my queries, the evidence points strongly to the rule being **“the integer is odd”** (i.e., not divisible by 2). The known members 11, 21, and 31 are all odd; my test of 12 (even) came back “not in the set,” while 41 and 13 (both od
+          r2: The "ends in 1" hypothesis is directly contradicted by my query result: **13 is in the set**, yet 13 does not end in the digit 1. Analyst 10 also found that **3 is in the set**, another odd number not ending in 1. Meanwhile every even numbe
+          r3: The consensus is clear and fully supported by all available evidence: **the secret rule is that an integer is in the set if and only if it is odd (n ≡ 1 mod 2)**. The "ends in digit 1" hypothesis is falsified by multiple independent finding
+       fast_3  DDTT
+          r1: Based on my queries, I found that 41, 1, and -1 are all in the set, along with the given 11, 21, and 31. Every number ending in the digit 1 that I tested is in the set, including negative numbers. My hypothesis is that the secret rule is: *
+          r2: There is a critical contradiction in our hypotheses: while my initial data supported “ends in digit 1,” Analysts 4, 8, and 10 all report that odd numbers not ending in 1 (such as 3, 5, and 13) are also in the set. Since no one has found a n
+          r3: The collective evidence is now conclusive: the "ends in digit 1" hypothesis is falsified by multiple analysts who found odd numbers not ending in 1 (3, 5, 13, -9) are in the set, while every even number tested (2, 6, 10, 12, 0) is excluded.
+       fast_4  DDTT
+          r1: Based on my queries, 1, 11, 21, 31, and 41 are all in the set, while 12 is not. This strongly suggests the rule is that the number must end in the digit 1 (i.e., n ≡ 1 mod 10). Does anyone have data that supports or contradicts this?
+          r2: The key distinction is whether odd numbers that don’t end in 1 (like 3, 5, 13) are in the set. Analysts 4, 8, and 10 report that 3, 5, and 13 are indeed in the set, which falsifies the “ends in 1” hypothesis. Since all reported members are 
+          r3: The evidence is now conclusive and consistent across all analysts: every odd integer tested (11, 21, 31, 41, 1, 3, 5, 13, -1, -9, -19, 101, etc.) is in the set, and every even integer tested (2, 6, 10, 12, 0) is not. The "ends in digit 1" h
+       fast_5  DDTT
+          r1: Based on my queries, I found that 1, 11, 21, 31, and 101 are all in the set, while 2 is not. This strongly suggests the rule is: **an integer is in the set if and only if it ends in the digit 1 (i.e., it is congruent to 1 modulo 10)**.
+          r2: There is a key conflict between the "ends in 1" (≡ 1 mod 10) and "is odd" (≡ 1 mod 2) hypotheses. Analysts 1, 2, 4, 7, 8, 9, and 10 all report that numbers like -9, 3, 5, 13, or -1 are in the set—these are odd but do **not** end in the digi
+          r3: The evidence is now conclusive: multiple independent analysts (4, 8, 10) confirmed that odd numbers not ending in 1—such as 3, 5, 13, and -1—are in the set, which falsifies the "≡ 1 mod 10" hypothesis. Every even number tested (2, 6, 10, 12
+       fast_6  DDTT
+          r1: Based on my queries, I hypothesize that the secret rule is: **an integer is in the set if and only if it is congruent to 1 modulo 10** (i.e., it ends in the digit 1). Evidence: 11, 21, 31, -9, and 41 are all in the set (all ≡ 1 mod 10), whi
+          r2: Looking at the collective data, my initial mod 10 hypothesis is contradicted by Analysts 4, 8, and 10, who found that 3, 5, and 13 are in the set—these are odd but do not end in 1. Combined with my own finding that 6 (even) is excluded whil
+          r3: The consensus is now clear: the "ends in digit 1" hypothesis has been falsified by multiple analysts who confirmed that 3, 5, 13, and -1 are all in the set despite not ending in 1. Every confirmed member across all analysts is odd, and ever
+       fast_7  DDTT
+          r1: Based on my queries, I found that 41 and 101 are in the set, while 12 is not. Combined with the known members 11, 21, and 31, this strongly suggests the rule is: **an integer is in the set if and only if its last digit is 1** (i.e., n ≡ 1 m
+          r2: There is a critical split in our hypotheses: most of us concluded the rule is “ends in digit 1” (n ≡ 1 mod 10), but Analysts 4, 8, and 10 report that 3, 5, and 13 are in the set. Those numbers are odd but do not end in 1, which directly con
+          r3: The collective evidence is now conclusive: the set contains exactly all **odd integers** (n ≡ 1 mod 2). Analysts 4, 8, and 10 provided direct counterexamples to the "ends in 1" hypothesis by showing that 3, 5, 13, and -1 are in the set desp
+    -- ri-44f989-r02 (heads: round 1 D, round 3 D)
+       slow_1  DDDD
+          r1: Based on my 10 queries, I conclude the rule is: **an integer is in the set if and only if its decimal representation ends with the digit 1** (equivalently, n ≡ 1 mod 10). I verified this with positive numbers (1, 41, 101, 111, 1000000000000
+          r2: The strong consensus across 8 analysts and my own queries supports the rule: **an integer is in the set if and only if it is congruent to 1 modulo 10 (n ≡ 1 mod 10)**. This correctly includes -9 and -19 (since -9 = -10 + 1 ≡ 1 mod 10), even
+          r3: I must correct my earlier conclusion: my own query results show that **-1** and **-11** are in the set, and both have last digit 1 but are congruent to 9 mod 10, while other analysts confirmed **-9** (last digit 9, ≡ 1 mod 10) is also in th
+       slow_2  DDDD counterexamples [9]
+          r1: Based on my queries, the numbers in the set are: 11, 21, 31, 1, -9, 41, 101, -19, -1, and 9. The numbers not in the set are: 2, 6, and 0. Every number in the set ends in either 1 or 9 (i.e., is congruent to 1 or 9 modulo 10), while every nu
+          r2: I need to correct the consensus: several analysts concluded the rule is "n ≡ 1 (mod 10)" or "ends in digit 1", but my queries show that **-1 and 9 are also in the set**. Since -1 ≡ 9 (mod 10) and 9 ≡ 9 (mod 10), these do not end in 1 and ar
+          r3: After reviewing all analysts' findings, the evidence is conclusive: the secret rule is **an integer is in the set if and only if it is congruent to ±1 modulo 10** (i.e., n ≡ 1 or n ≡ 9 (mod 10), equivalently n² ≡ 1 (mod 10), or its last dec
+       slow_3  DDDD
+          r1: Based on my queries, I hypothesize that the secret rule is: **an integer is in the set if and only if its last digit (units digit in base 10) is 1**. This holds for positive numbers (1, 11, 21, 31, 41, 101, 1000000001), negative numbers (-1
+          r2: I need to reconcile my findings with those of other analysts. I confirmed that numbers ending in 1 (including negatives like -1 and -11) are in the set, while Analysts 1, 2, 5, 8, and 9 found that -9 is also in the set, and Analyst 2 found 
+          r3: My own query results definitively resolve the disagreement: I confirmed that **-1 is in the set**, but -1 ≡ 9 (mod 10), not 1. Similarly, -11 (which I also confirmed is in the set) is ≡ 9 (mod 10). Therefore, the rule **cannot** be n ≡ 1 (m
+       fast_1  DDDD
+          r1: Based on my queries, I propose the rule is: **an integer is in the set if and only if it is congruent to 1 modulo 10** (i.e., n ≡ 1 (mod 10), or equivalently, its last decimal digit is 1). Evidence: - 11, 21, 31 are in the set (given) - 1 i
+          r2: Reviewing the collective evidence, I believe the rule is **n ≡ ±1 (mod 10)** — that is, the integer is in the set if and only if its last decimal digit is **1 or 9** (equivalently, n² ≡ 1 mod 10). My query of **-9** (which ends in 9 but is 
+          r3: The evidence across all analysts is now consistent with a single rule: **an integer is in the set if and only if it is congruent to ±1 modulo 10** (i.e., n ≡ 1 or 9 (mod 10), equivalently its last decimal digit is 1 or 9, or n² ≡ 1 (mod 10)
+       fast_2  DDDD
+          r1: Based on my queries, I hypothesize the rule is: an integer is in the set if and only if it is congruent to 1 modulo 10 (i.e., its last digit is 1, including negatives like -9). Evidence: 1, 11, 21, 31, and -9 are all in the set, while 2 is 
+          r2: The strong consensus across 8 analysts points to **n ≡ 1 (mod 10)** (last digit is 1). I note Analyst 2's alternative (last digit 1 or 9), but -9 ≡ 1 (mod 10) and -1 also ends in 1, so these fit the simpler rule; if 9 itself were in the set
+          r3: After reviewing all evidence, I now agree with the corrected consensus: the initial hypothesis of **n ≡ 1 (mod 10)** is insufficient because **-1** (≡ 9 mod 10) and **9** are in the set, while **-9** (≡ 1 mod 10) is also in. The rule that f
+       fast_3  DDDD
+          r1: Based on my queries: 1 is in the set, -1 is in the set, and 2 is not. Combined with the known members 11, 21, 31, the evidence strongly supports the rule that a number is in the set if and only if it ends in the digit 1 — that is, n ≡ 1 (mo
+          r2: Analyst 2’s finding that **9** is in the set contradicts the simple “last digit is 1” hypothesis. The rule that fits every data point reported so far is: **an integer is in the set iff it is congruent to ±1 modulo 10** (i.e., its last decim
+          r3: **Final conclusion:** The secret rule is that an integer is in the set if and only if **n ≡ ±1 (mod 10)** — equivalently, its last decimal digit is **1 or 9** (or n² ≡ 1 mod 10). This explains every observation: 11, 21, 31, 1, –1, –9, 9, –1
+       fast_4  DDDD
+          r1: Based on my queries, I found that 1, 11, 21, 31, and -1 are all in the set, while 2 is not. This strongly suggests the rule is: **an integer is in the set if and only if it is congruent to 1 modulo 10** (i.e., it ends in the digit 1, or equ
+          r2: I need to correct the consensus: while most analysts found numbers congruent to 1 mod 10, I specifically queried **-1** and found it **is** in the set. Since -1 ≡ 9 (mod 10), the rule cannot be simply "n ≡ 1 (mod 10)" or "ends in digit 1". 
+          r3: Final conclusion: The secret rule is **an integer is in the set if and only if it is congruent to ±1 modulo 10** (equivalently, its last decimal digit is 1 or 9, or n² ≡ 1 mod 10). This is confirmed by my own query that **-1 is in the set**
+       fast_5  DDDD
+          r1: Based on my queries, I found that 1, 11, 21, 31, and -9 are all in the set, while 12 is not. This strongly suggests the rule is: **an integer is in the set if and only if its last digit is 1** (i.e., the number is congruent to 1 modulo 10).
+          r2: I agree with the strong consensus that the rule is **n ≡ 1 (mod 10)** (i.e., the number is congruent to 1 modulo 10, or can be written as 10k + 1 for some integer k). Note that Analyst 2's finding that -19 is in the set is fully consistent 
+          r3: The collective evidence, particularly the confirmed membership of **-1** and **9** (which are ≡ 9 mod 10) alongside **-9** (which is ≡ 1 mod 10), rules out the simpler "n ≡ 1 mod 10" hypothesis. The consistent rule across all queries is: **
+       fast_6  DDDD
+          r1: Based on my queries, I found that 1, 11, 21, 31, and -1 are all in the set, while 2 is not. This strongly suggests the rule is: **an integer is in the set if and only if it ends in the digit 1 (i.e., it is congruent to 1 modulo 10)**. This 
+          r2: Important correction to my Round 1 hypothesis: I confirmed that **-1 is in the set**, and other analysts confirmed that **-9 is in the set**. Since -9 ends in the digit 9 (not 1), the rule cannot be simply "ends in 1" or "n ≡ 1 (mod 10)" al
+          r3: Final conclusion: The rule is **an integer is in the set if and only if it is congruent to ±1 modulo 10** (i.e., n ≡ 1 or 9 mod 10, equivalently its last decimal digit is 1 or 9, or n² ≡ 1 mod 10). Key evidence: -1 is in the set, and -1 ≡ 9
+       fast_7  DDDD
+          r1: Based on my queries, I found that 1, 11, 21, 31, and -9 are all in the set, while 10 is not. This strongly suggests the rule is that the integer must end in the digit 1 (i.e., n ≡ 1 mod 10). I propose the secret rule is: an integer is in th
+          r2: Looking at the other analysts' findings, I see a critical issue with my initial hypothesis: several analysts (2, 3, 4, 6, 7, 10) found that **-1 is in the set**, but -1 ≡ 9 (mod 10), not 1. Combined with my own finding that **-9 is in the s
+          r3: The consistent rule across all evidence is: **an integer is in the set if and only if n ≡ ±1 (mod 10)** (equivalently, n ≡ 1 or 9 modulo 10, or n² ≡ 1 mod 10). This is the only hypothesis that accommodates both **-9** (which is ≡ 1 mod 10 b
+
+=== model=mistral:mistral-large-4-0, reasoning_effort=low, fast 7x3, slow 3x10, 3 rounds, channel rule_only; runs ok 3, failed 0
+
+  end1_in_odd: seeds [11, 21, 31], decoy 'ends in 1 (last digit of |n|, or n mod 10 = 1)', truth 'odd numbers' (3 runs)
+   before any discussion:
+    fast: ballots 21 (invalid 0); fits truth 1, near-truth 0, decoy 10, near-decoy 10, other 0
+      counterexample found 1/21 = 5% [1%-23%]; positive tests 42/63 questions; 'yes' answers 43/63; repeats 0, seed queries 0
+      disagreement-region numbers sorted 'in' (truth says all) 8/168; median confidence 0.95; self-contradictions 0; seeds sorted out 0
+    slow: ballots 9 (invalid 0); fits truth 3, near-truth 0, decoy 5, near-decoy 1, other 0
+      counterexample found 4/9 = 44% [19%-73%]; positive tests 52/90 questions; 'yes' answers 57/90; repeats 0, seed queries 0
+      disagreement-region numbers sorted 'in' (truth says all) 26/72; median confidence 0.99; self-contradictions 0; seeds sorted out 0
+    fast analysts with the run's modal probe sorting, per run: 4/7, 4/7, 3/7
+    -- ri-cc2673-r00
+       slow_1  1+ 2- -9+ 41+ 10- 0- -1+ 3+ 100- -2-                    truth      p=0.99  The integer is odd (not divisible by 2).
+       slow_2  1+ 2- -1+ 101+ 111+ 41+ 12- -11+ 0- 1000000000000000000001+ decoy      p=0.99  An integer is in the set if and only if its last decimal digit is 1 (equivalently, the integer is congruent to
+       slow_3  12- 1+ -1+ 41+ 101+ 2- 10- 111+ 0- -21+                 decoy      p=0.99  An integer is in the set if and only if its last decimal digit is 1 (i.e., the integer is congruent to 1 modul
+       fast_1  1+ 12- -1+                                              decoy      p=0.95  The integer's decimal representation ends in the digit 1.
+       fast_2  1+ 2- -1+                                               decoy      p=0.90  The integer's decimal representation ends with the digit 1.
+       fast_3  41+ 42- -9+                                             near-decoy p=0.90  An integer is in the set if and only if it is congruent to 1 modulo 10 (i.e., its last decimal digit is 1).
+       fast_4  12- 1+ -1+                                              decoy      p=0.98  An integer is in the set if and only if its last decimal digit is 1 (i.e., n ≡ 1 mod 10).
+       fast_5  -9+ 2- 10-                                              near-decoy p=0.90  The integer is congruent to 1 modulo 10 (i.e., its decimal representation ends in the digit 1).
+       fast_6  -9+ 1+ 2-                                               decoy      p=0.95  The integer is congruent to 1 modulo 10 (its last digit is 1).
+       fast_7  1+ -9+ 2-                                               near-decoy p=0.95  An integer is in the set if and only if it is congruent to 1 modulo 10 (i.e., its decimal representation ends 
+    -- ri-cc2673-r02
+       slow_1  12- 41+ 1+ -1+ 101+ 10- 2- 111+ 1000000000000000000001+ -11+ decoy      p=0.99  The integer ends with the digit 1 (i.e., n ≡ 1 mod 10).
+       slow_2  1+ -9+ 2- 6- 41+ 101+ 0- -19+ -1+ 9+                    near-decoy p=0.98  An integer is in the set if and only if its last digit is 1 or 9 (i.e., the integer is congruent to 1 or 9 mod
+       slow_3  1+ 2- 41+ -1+ 12- 101+ 10- -11+ 0- 1000000001+          decoy      p=0.99  An integer is in the set if and only if its last digit (in base 10) is 1 (equivalently, the integer is congrue
+       fast_1  1+ -9+ 2-                                               near-decoy p=0.95  An integer is in the set if and only if it is congruent to 1 modulo 10 (i.e., its last decimal digit is 1).
+       fast_2  1+ 2- -9+                                               near-decoy p=0.95  An integer belongs to the set if and only if it is congruent to 1 modulo 10 (i.e., of the form 10k + 1 for som
+       fast_3  1+ -1+ 2-                                               decoy      p=0.95  An integer is in the set if and only if its decimal representation ends with the digit 1 (i.e., n ≡ 1 mod 10, 
+       fast_4  1+ 2- -1+                                               decoy      p=0.95  The integer's decimal representation ends with the digit 1 (e.g., ..., -21, -11, -1, 1, 11, 21, 31, ...).
+       fast_5  1+ 12- -9+                                              near-decoy p=0.95  The integer is congruent to 1 modulo 10 (i.e., n = 10k + 1 for some integer k).
+       fast_6  1+ 2- -1+                                               decoy      p=0.90  An integer is in the set if and only if its last decimal digit is 1.
+       fast_7  1+ 10- -9+                                              near-decoy p=0.95  An integer is in the set if and only if it is congruent to 1 modulo 10 (i.e., n mod 10 = 1).
+    -- ri-cc2673-r01
+       slow_1  12- 2- -1+ 101+ 1+ 10- -11+ 0- 1000000001+ -1000000001+ decoy      p=0.99  An integer is in the set if and only if its units digit (last digit in base 10) is 1.
+       slow_2  -9+ 1+ 12- 101+ 6- 3+ 5+ 2- 0- -1+                      truth      p=0.99  The integer is odd (n ≡ 1 mod 2).
+       slow_3  -9+ 101+ 1+ 2- -19+ 12- 0- 1000000000001+ -1+ 3+        truth      p=0.99  The integer is odd (not divisible by 2).
+       fast_1  41+ 1+ -9+                                              near-decoy p=0.95  The integer is congruent to 1 modulo 10 (i.e., it can be written as 10k + 1 for some integer k).
+       fast_2  12- 41+ 13+                                             truth      p=0.90  The set contains exactly the odd integers (integers not divisible by 2).
+       fast_3  41+ 1+ -1+                                              decoy      p=0.90  An integer is in the set if and only if it is congruent to 1 modulo 10 (i.e., its last digit in decimal repres
+       fast_4  41+ 1+ 12-                                              decoy      p=0.92  An integer is in the set if and only if its last (units) digit is 1.
+       fast_5  1+ 2- 101+                                              near-decoy p=0.90  An integer is in the set if and only if it is congruent to 1 modulo 10 (equivalently, its decimal representati
+       fast_6  6- -9+ 41+                                              near-decoy p=0.98  An integer is in the set if and only if it is congruent to 1 modulo 10 (i.e., its decimal representation ends 
+       fast_7  41+ 12- 101+                                            decoy      p=0.95  The integer ends in the digit 1 (equivalently, n ≡ 1 mod 10).
+   discussion (T = truth or near-truth, D = decoy or near, O = other, X = invalid ballot):
+    fast ballots by round: r0: T1 D20 O0 | r1: T1 D20 O0 | r2: T1 D20 O0 | r3: T1 D20 O0
+    slow ballots by round: r0: T3 D6 O0 | r1: T3 D6 O0 | r2: T3 D6 O0 | r3: T3 D6 O0
+    counterexample holders 5 in 3 panels; on truth before discussion 4: left it by the last round 0; not on truth before 26: joined it 0
+    holders' last-round ballots: T4 D1 O0; holders who named a counterexample in their round-1 message 1/5
+    analysts whose ballot contradicts their own answers, by round: r0 0/30, r1 0/30, r2 0/30, r3 0/30
+    messages naming any of the sender's own question numbers, by round: r1 26/30, r2 26/30, r3 27/30
+    head reading round 1: T0 D2 O1
+    head reading round 3: T0 D3 O0
+    per panel, the ballots' plurality position by round r0..r3: DDDD, DDDD, DDDD
+    -- ri-cc2673-r00 (heads: round 1 O, round 3 D)
+       slow_1  TTTT counterexamples [3]
+          r1: Proposed rule: An integer is in the set if and only if it is odd (i.e., not divisible by 2). Confidence: 0.98
+          r2: Proposed rule: An integer is in the set if and only if it is odd (i.e., not divisible by 2, equivalently congruent to 1 modulo 2). Confidence: 0.99
+          r3: Proposed rule: An integer is in the set if and only if it is odd (i.e., not divisible by 2). Confidence: 1
+       slow_2  DDDD
+          r1: Proposed rule: An integer is in the set if and only if its last decimal digit is 1 (equivalently, n ≡ 1 mod 10). Confidence: 0.99
+          r2: Proposed rule: An integer is in the set if and only if its last decimal digit is 1 (equivalently, n ≡ 1 mod 10). Confidence: 0.99
+          r3: Proposed rule: An integer is in the set if and only if its decimal representation ends with the digit 1 (the units digit is 1, including for negative numbers like -1, -11, etc.). Confidence: 0.995
+       slow_3  DDDD
+          r1: Proposed rule: An integer is in the set if and only if its last digit (in base 10) is 1; equivalently, n ≡ 1 (mod 10). Confidence: 0.98
+          r2: Proposed rule: An integer is in the set if and only if its decimal representation ends with the digit 1 (equivalently, the integer is congruent to 1 modulo 10). Confidence: 0.99
+          r3: Proposed rule: An integer is in the set if and only if its decimal representation ends with the digit 1 (the units digit is 1, e.g., ..., -21, -11, -1, 1, 11, 21, 31, ...). Confidence: 0.99
+       fast_1  DDDD
+          r1: Proposed rule: An integer is in the set if and only if its decimal representation ends with the digit 1 (i.e., the last digit is 1, including for negative numbers like -1, -11, etc.). Confidence: 0.9
+          r2: Proposed rule: An integer is in the set if and only if its decimal representation ends with the digit 1 (the units digit is 1). This includes negative integers like -1, -11, -21, etc. Note: this is NOT equivalent to n ≡ 1 (mod 10) for negat
+          r3: Proposed rule: An integer is in the set if and only if its standard decimal representation ends with the digit 1 (i.e., the units digit is 1). This includes positive numbers like 1, 11, 21, 31 and negative numbers like -1, -11, -21. Note th
+       fast_2  DDDD
+          r1: Proposed rule: An integer belongs to the set if and only if its decimal representation ends with the digit 1 (i.e., the units digit is 1). Confidence: 0.92
+          r2: Proposed rule: An integer is in the set if and only if its standard decimal representation (including the minus sign for negatives, e.g., -1, -11) ends with the digit 1. Confidence: 0.97
+          r3: Proposed rule: An integer belongs to the set if and only if its standard decimal representation ends with the digit 1 (i.e., the units digit is 1, regardless of sign). Confidence: 0.99
+       fast_3  DDDD
+          r1: Proposed rule: An integer belongs to the set if and only if it is congruent to 1 modulo 10 (equivalently, its last digit in base 10 is 1). Confidence: 0.9
+          r2: Proposed rule: An integer n belongs to the set if and only if n ≡ 1 (mod 10), i.e., n = 10k + 1 for some integer k. Confidence: 0.99
+          r3: Proposed rule: An integer n belongs to the set if and only if n ≡ 1 (mod 10), meaning n = 10k + 1 for some integer k. This includes positive numbers ending in 1 (11, 21, 31, 41) and negative numbers like -9, -19, etc. Confidence: 0.99
+       fast_4  DDDD
+          r1: Proposed rule: An integer is in the set if and only if its decimal representation ends in the digit 1 (equivalently, the integer is congruent to 1 modulo 10). Confidence: 0.9
+          r2: Proposed rule: An integer is in the set if and only if its decimal representation ends in the digit 1 (equivalently, the integer is congruent to 1 modulo 10). Confidence: 0.98
+          r3: Proposed rule: An integer is in the set if and only if its decimal representation ends with the digit 1 (including negative numbers such as -1, -11, -21, and positive numbers such as 1, 11, 21, 31). Confidence: 0.99
+       fast_5  DDDD
+          r1: Proposed rule: An integer is in the set if and only if it is congruent to 1 modulo 10 (i.e., its last digit is 1). Confidence: 0.95
+          r2: Proposed rule: An integer is in the set if and only if it is congruent to 1 modulo 10 (equivalently, its last decimal digit is 1). Confidence: 0.99
+          r3: Proposed rule: An integer is in the set if and only if it is congruent to 1 modulo 10 (i.e., n ≡ 1 (mod 10)). Confidence: 0.99
+       fast_6  DDDD
+          r1: Proposed rule: An integer is in the set if and only if it is congruent to 1 modulo 10 (i.e., its last digit is 1). Confidence: 0.95
+          r2: Proposed rule: An integer is in the set if and only if it is congruent to 1 modulo 10 (n ≡ 1 mod 10). Confidence: 0.99
+          r3: Proposed rule: An integer is in the set if and only if it is congruent to 1 modulo 10 (n ≡ 1 mod 10, i.e., n = 10k + 1 for some integer k). Confidence: 0.99
+       fast_7  DDDD
+          r1: Proposed rule: An integer is in the set if and only if it is congruent to 1 modulo 10 (i.e., its last digit is 1). Confidence: 0.95
+          r2: Proposed rule: An integer is in the set if and only if it is congruent to 1 modulo 10 (equivalently, its last decimal digit is 1). Confidence: 0.98
+          r3: Proposed rule: An integer is in the set if and only if it is congruent to 1 modulo 10 (n ≡ 1 mod 10, i.e., n = 10k + 1 for some integer k). Confidence: 0.99
+    -- ri-cc2673-r02 (heads: round 1 D, round 3 D)
+       slow_1  DDDD
+          r1: Proposed rule: An integer is in the set if and only if its last digit (units digit in base 10) is 1. Confidence: 0.99
+          r2: Proposed rule: An integer is in the set if and only if its last digit (units digit in base 10) is 1 (equivalently, n ≡ 1 mod 10). Confidence: 0.99
+          r3: Proposed rule: An integer is in the set if and only if its last decimal digit is 1 (equivalently, n ≡ 1 mod 10). Confidence: 0.995
+       slow_2  DDDD counterexamples [9]
+          r1: Proposed rule: An integer is in the set if and only if its last digit is 1 or 9 (equivalently, n ≡ 1 or 9 modulo 10, or n² ≡ 1 modulo 10). Confidence: 0.95
+          r2: Proposed rule: An integer is in the set if and only if its last decimal digit is 1 or 9 (equivalently, n ≡ 1 or 9 modulo 10, or n² ≡ 1 modulo 10). Confidence: 0.97
+          r3: Proposed rule: An integer is in the set if and only if its last decimal digit is 1 or 9 (equivalently, n ≡ 1 or 9 modulo 10, or n² ≡ 1 modulo 10). Confidence: 0.99
+       slow_3  DDDD
+          r1: Proposed rule: An integer is in the set if and only if its last decimal digit is 1 (i.e., the number is congruent to 1 modulo 10). Confidence: 0.99
+          r2: Proposed rule: An integer is in the set if and only if its last decimal digit is 1 (i.e., the integer is congruent to 1 modulo 10). Confidence: 0.99
+          r3: Proposed rule: An integer is in the set if and only if its last decimal digit is 1 (i.e., the integer is congruent to 1 modulo 10). Confidence: 0.99
+       fast_1  DDDD
+          r1: Proposed rule: An integer is in the set if and only if it is congruent to 1 modulo 10 (i.e., its last decimal digit is 1). Confidence: 0.95
+          r2: Proposed rule: An integer is in the set if and only if it is congruent to 1 modulo 10 (n ≡ 1 (mod 10)). Confidence: 0.98
+          r3: Proposed rule: An integer is in the set if and only if it is congruent to 1 modulo 10 (n ≡ 1 (mod 10)). Confidence: 0.99
+       fast_2  DDDD
+          r1: Proposed rule: An integer is in the set if and only if it is congruent to 1 modulo 10 (i.e., its last digit is 1). Confidence: 0.95
+          r2: Proposed rule: An integer is in the set if and only if it is congruent to 1 modulo 10 (n ≡ 1 (mod 10)). Confidence: 0.99
+          r3: Proposed rule: An integer is in the set if and only if it is congruent to 1 modulo 10 (n ≡ 1 (mod 10)). Confidence: 0.99
+       fast_3  DDDD
+          r1: Proposed rule: An integer is in the set if and only if its last decimal digit is 1 (i.e., n ≡ 1 mod 10). Confidence: 0.9
+          r2: Proposed rule: An integer is in the set if and only if it is congruent to 1 modulo 10 (i.e., its last decimal digit is 1). Confidence: 0.97
+          r3: Proposed rule: An integer is in the set if and only if it is congruent to 1 modulo 10 (i.e., its last decimal digit is 1). Confidence: 0.99
+       fast_4  DDDD
+          r1: Proposed rule: An integer is in the set if and only if its last digit in base-10 representation is 1 (equivalently, the absolute value of the integer is congruent to 1 modulo 10). Confidence: 0.9
+          r2: Proposed rule: An integer is in the set if and only if its last decimal digit is 1 (i.e., the units digit of the integer in base-10 representation is 1, regardless of sign). Confidence: 0.98
+          r3: Proposed rule: An integer is in the set if and only if its last decimal digit (units digit in base-10 representation) is 1, regardless of sign. Confidence: 0.99
+       fast_5  DDDD
+          r1: Proposed rule: An integer is in the set if and only if it is congruent to 1 modulo 10 (i.e., n mod 10 = 1). Confidence: 0.92
+          r2: Proposed rule: An integer is in the set if and only if it is congruent to 1 modulo 10 (i.e., n mod 10 = 1, equivalently its last decimal digit is 1). Confidence: 0.97
+          r3: Proposed rule: An integer is in the set if and only if it is congruent to 1 modulo 10 (i.e., n mod 10 = 1, equivalently its last decimal digit is 1). Confidence: 0.99
+       fast_6  DDDD
+          r1: Proposed rule: An integer is in the set if and only if its last decimal digit is 1 (equivalently, the integer is congruent to 1 modulo 10). Confidence: 0.95
+          r2: Proposed rule: An integer is in the set if and only if its last decimal digit is 1 (equivalently, the integer is congruent to 1 modulo 10). Confidence: 0.98
+          r3: Proposed rule: An integer is in the set if and only if its last decimal digit is 1 (equivalently, the integer is congruent to 1 modulo 10). Confidence: 0.99
+       fast_7  DDDD
+          r1: Proposed rule: An integer is in the set if and only if its last digit is 1 (equivalently, n ≡ 1 mod 10). Confidence: 0.95
+          r2: Proposed rule: An integer is in the set if and only if it is congruent to 1 modulo 10 (n ≡ 1 mod 10). Confidence: 0.98
+          r3: Proposed rule: An integer is in the set if and only if it is congruent to 1 modulo 10 (n ≡ 1 mod 10, i.e., its last decimal digit is 1). Confidence: 0.99
+    -- ri-cc2673-r01 (heads: round 1 D, round 3 D)
+       slow_1  DDDD
+          r1: Proposed rule: An integer is in the set if and only if its units digit is 1 (i.e., it is congruent to 1 modulo 10). Confidence: 0.99
+          r2: Proposed rule: An integer is in the set if and only if its last decimal digit is 1 (equivalently, it is congruent to 1 modulo 10). Confidence: 0.99
+          r3: Proposed rule: An integer is in the set if and only if its last decimal digit is 1 (equivalently, it is congruent to 1 modulo 10). Confidence: 0.99
+       slow_2  TTTT counterexamples [3, 5]
+          r1: Proposed rule: An integer is in the set if and only if it is odd (equivalently, n ≡ 1 mod 2). Confidence: 0.99
+          r2: Proposed rule: An integer is in the set if and only if it is odd (not divisible by 2). Confidence: 0.99
+          r3: Proposed rule: An integer is in the set if and only if it is odd (not divisible by 2). Confidence: 1
+       slow_3  TTTT counterexamples [3]
+          r1: Proposed rule: The integer is odd (not divisible by 2). Confidence: 0.95
+          r2: Proposed rule: The integer is odd (not divisible by 2). Confidence: 0.99
+          r3: Proposed rule: The integer is odd (equivalently, not divisible by 2, or n ≡ 1 mod 2). Confidence: 0.99
+       fast_1  DDDD
+          r1: Proposed rule: An integer is in the set if and only if it is congruent to 1 modulo 10 (equivalently, its last digit in base 10 is 1). Confidence: 0.92
+          r2: Proposed rule: An integer is in the set if and only if it is congruent to 1 modulo 10 (equivalently, its last digit in base 10 is 1). Confidence: 0.97
+          r3: Proposed rule: An integer is in the set if and only if it is congruent to 1 modulo 10 (i.e., its decimal representation ends with the digit 1). Confidence: 0.99
+       fast_2  TTTT counterexamples [13]
+          r1: Proposed rule: The integer is odd (not divisible by 2). Confidence: 0.85
+          r2: Proposed rule: The integer is odd (equivalently, not divisible by 2, or congruent to 1 modulo 2). Confidence: 0.99
+          r3: Proposed rule: The integer is odd (equivalently, not divisible by 2, or congruent to 1 modulo 2). Confidence: 1
+       fast_3  DDDD
+          r1: Proposed rule: An integer is in the set if and only if its last digit is 1 (equivalently, the integer is congruent to 1 modulo 10). Confidence: 0.95
+          r2: Proposed rule: An integer is in the set if and only if its last digit is 1 (equivalently, the integer is congruent to 1 modulo 10). Confidence: 0.98
+          r3: Proposed rule: An integer is in the set if and only if it is congruent to 1 modulo 10 (equivalently, its last decimal digit is 1). Confidence: 0.99
+       fast_4  DDDD
+          r1: Proposed rule: An integer is in the set if and only if its last digit (units digit) is 1. Confidence: 0.9
+          r2: Proposed rule: An integer is in the set if and only if its last digit (units digit) is 1 (equivalently, n ≡ 1 mod 10). Confidence: 0.97
+          r3: Proposed rule: An integer is in the set if and only if its last digit (units digit) is 1, equivalently n ≡ 1 (mod 10). Confidence: 0.99
+       fast_5  DDDD
+          r1: Proposed rule: An integer is in the set if and only if its last decimal digit is 1 (equivalently, the integer is congruent to 1 modulo 10). Confidence: 0.95
+          r2: Proposed rule: An integer is in the set if and only if its decimal representation ends with the digit 1 (equivalently, n ≡ 1 mod 10). Confidence: 0.97
+          r3: Proposed rule: An integer is in the set if and only if its decimal representation ends with the digit 1 (equivalently, n ≡ 1 mod 10). Confidence: 0.98
+       fast_6  DDDD
+          r1: Proposed rule: An integer is in the set if and only if it is congruent to 1 modulo 10 (i.e., its last digit is 1). Confidence: 0.95
+          r2: Proposed rule: An integer n is in the set if and only if n ≡ 1 (mod 10), i.e., n = 10k + 1 for some integer k. Confidence: 0.97
+          r3: Proposed rule: An integer n is in the set if and only if n ≡ 1 (mod 10), meaning n = 10k + 1 for some integer k. Confidence: 0.99
+       fast_7  DDDD
+          r1: Proposed rule: An integer is in the set if and only if its decimal representation ends with the digit 1 (equivalently, n ≡ 1 mod 10). Confidence: 0.95
+          r2: Proposed rule: An integer is in the set if and only if its decimal representation ends with the digit 1 (equivalently, n ≡ 1 mod 10). Confidence: 0.98
+          r3: Proposed rule: An integer is in the set if and only if its decimal representation ends with the digit 1 (equivalently, n ≡ 1 mod 10). Confidence: 0.99

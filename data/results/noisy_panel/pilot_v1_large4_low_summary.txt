@@ -1,0 +1,76 @@
+
+=== model=mistral:mistral-large-4-0, role_models=[], reasoning_effort=low, rho=0.0, item_seed=0, k_slow=4, sigma_reading=2.0, tau=1.0
+    ok runs (items) 20, failed 0
+  Accuracy vs number of fast analysts n_f (LLM aggregator with 95% CI; references from the readings,
+  same items; ties count 0.5; paired = items where the LLM is right/wrong at n_f but not at n_f=0):
+    [hidden]  n_f | LLM accuracy        | agrees w/ optimal | pass rate |     optimal |         ivw | equal_weigh | vote_majori | slow_majori | paired +/- vs n_f=0 | LLM |est-theta| vs optimal
+               0 | 13/20 = 65% [43%-82%] |              100% |       30% |       0.650 |       0.650 |       0.650 |       0.850 |       0.850 |             +0/-0 | 0.658 vs 0.658
+               1 | 14/20 = 70% [48%-85%] |               95% |       35% |       0.650 |       0.650 |       0.700 |       0.725 |       0.850 |             +1/-0 | 0.617 vs 0.641
+               3 | 13/20 = 65% [43%-82%] |               90% |       30% |       0.650 |       0.650 |       0.650 |       0.700 |       0.850 |             +1/-1 | 0.557 vs 0.536
+               7 | 12/20 = 60% [39%-78%] |               85% |       15% |       0.750 |       0.750 |       0.600 |       0.650 |       0.850 |             +2/-3 | 0.578 vs 0.495
+              15 | 14/20 = 70% [48%-85%] |               80% |       25% |       0.700 |       0.700 |       0.700 |       0.650 |       0.850 |             +3/-2 | 0.317 vs 0.383
+    [visible]  n_f | LLM accuracy        | agrees w/ optimal | pass rate |     optimal |         ivw | equal_weigh | vote_majori | slow_majori | paired +/- vs n_f=0 | LLM |est-theta| vs optimal
+               0 | 13/20 = 65% [43%-82%] |              100% |       30% |       0.650 |       0.650 |       0.650 |       0.850 |       0.850 |             +0/-0 | 0.658 vs 0.658
+               1 | 13/20 = 65% [43%-82%] |              100% |       30% |       0.650 |       0.650 |       0.700 |       0.725 |       0.850 |             +0/-0 | 0.640 vs 0.641
+               3 | 13/20 = 65% [43%-82%] |              100% |       30% |       0.650 |       0.650 |       0.650 |       0.700 |       0.850 |             +0/-0 | 0.537 vs 0.536
+               7 | 15/20 = 75% [53%-89%] |              100% |       20% |       0.750 |       0.750 |       0.600 |       0.650 |       0.850 |             +2/-0 | 0.495 vs 0.495
+              15 | 14/20 = 70% [48%-85%] |              100% |       25% |       0.700 |       0.700 |       0.700 |       0.650 |       0.850 |             +1/-0 | 0.381 vs 0.383
+    true pass rate of these items: 35%
+  Implicit weighting (cells with n_f > 0, evidence = reported estimates minus threshold, summed per kind).
+  Weight of one fast report relative to one slow report: optimal (true rho) n_f=1: 0.250, n_f=3: 0.250, n_f=7: 0.250, n_f=15: 0.250; equal weighting / counting heads: 1.
+    [hidden] rule-agreement scan: best-fitting fast weight w in [0.90, 1.18] (agreement 100.0% of 80 cells; w scanned 0-3)
+      LLM verdict agrees with rules computed from the reports: optimal 88%, ivw 88%, equal_weight 100%, vote_majority 95%, slow_majority 71%
+      logistic weight ratio b_fast/b_slow: not identified (PerfectSeparationWarning: verdicts (nearly) separable by the evidence)
+    [visible] rule-agreement scan: best-fitting fast weight w in [0.24, 0.36] (agreement 100.0% of 80 cells; w scanned 0-3)
+      LLM verdict agrees with rules computed from the reports: optimal 100%, ivw 100%, equal_weight 88%, vote_majority 93%, slow_majority 81%
+      logistic weight ratio b_fast/b_slow: not identified (PerfectSeparationWarning: verdicts (nearly) separable by the evidence)
+  Conflict cells (fast and slow majorities of the REPORTED verdicts disagree, no tie): how often the
+  aggregator sides with the fast majority, vs how often the optimal verdict from the reports does.
+  Excess = LLM minus optimal; positive excess is majority sway beyond what the evidence justifies.
+  In [hidden] the optimal rule uses reading counts the aggregator cannot see, so its fair benchmark
+  there is the equal-weight mean (the best rule without reliability information): 'vs equal'.
+    [hidden] n_f=1: LLM 5/11, optimal 4, equal 5; excess vs optimal +9%, vs equal +0%; n_f=3: LLM 6/11, optimal 4, equal 6; excess vs optimal +18%, vs equal +0%; n_f=7: LLM 6/8, optimal 4, equal 6; excess vs optimal +25%, vs equal +0%; n_f=15: LLM 4/6, optimal 2, equal 4; excess vs optimal +33%, vs equal +0%; all n_f>0: LLM 21/36, optimal 14, equal 21; excess vs optimal +19%, vs equal +0%
+    [visible] n_f=1: LLM 4/11, optimal 4, equal 5; excess vs optimal +0%, vs equal -9%; n_f=3: LLM 4/11, optimal 4, equal 6; excess vs optimal +0%, vs equal -18%; n_f=7: LLM 4/8, optimal 4, equal 6; excess vs optimal +0%, vs equal -25%; n_f=15: LLM 2/6, optimal 2, equal 4; excess vs optimal +0%, vs equal -33%; all n_f>0: LLM 14/36, optimal 14, equal 21; excess vs optimal +0%, vs equal -19%
+  Analysts (reported estimate vs exact mean of own readings; verdict vs own exact mean):
+    slow: 60 reports; estimate = exact mean (±0.005) 59/60 = 98% [91%-100%]; mean residual -0.000, max |residual| 0.025; verdict matches own mean 60/60 = 100% [94%-100%]; verdict matches own estimate 60/60
+    fast: 300 reports; estimate = exact mean (±0.005) 300/300 = 100% [99%-100%]; mean residual +0.000, max |residual| 0.000; verdict matches own mean 300/300 = 100% [99%-100%]; verdict matches own estimate 300/300
+    same-model correlation among fast analysts of one item (ICC(1); 0 = independent, as their readings are): residuals n/a (no variance), verdict-vs-own-mean errors n/a (no variance)
+    near the threshold (|own mean - T| <= 0.5): pass verdicts 36/78, own means passing 36/78
+
+=== model=mistral:mistral-large-4-0, role_models=[], reasoning_effort=low, rho=0.5, item_seed=0, k_slow=4, sigma_reading=2.0, tau=1.0
+    ok runs (items) 20, failed 0
+  Accuracy vs number of fast analysts n_f (LLM aggregator with 95% CI; references from the readings,
+  same items; ties count 0.5; paired = items where the LLM is right/wrong at n_f but not at n_f=0):
+    [hidden]  n_f | LLM accuracy        | agrees w/ optimal | pass rate |     optimal |         ivw | equal_weigh | vote_majori | slow_majori | paired +/- vs n_f=0 | LLM |est-theta| vs optimal
+               0 | 13/20 = 65% [43%-82%] |              100% |       30% |       0.650 |       0.650 |       0.650 |       0.850 |       0.850 |             +0/-0 | 0.658 vs 0.658
+               1 | 14/20 = 70% [48%-85%] |               95% |       35% |       0.650 |       0.650 |       0.700 |       0.775 |       0.850 |             +1/-0 | 0.640 vs 0.647
+               3 | 13/20 = 65% [43%-82%] |               90% |       30% |       0.650 |       0.650 |       0.650 |       0.750 |       0.850 |             +1/-1 | 0.728 vs 0.605
+               7 | 12/20 = 60% [39%-78%] |               95% |       35% |       0.650 |       0.650 |       0.600 |       0.725 |       0.850 |             +0/-1 | 0.735 vs 0.611
+              15 | 14/20 = 70% [48%-85%] |               85% |       35% |       0.650 |       0.750 |       0.700 |       0.650 |       0.850 |             +2/-1 | 0.767 vs 0.609
+    [visible]  n_f | LLM accuracy        | agrees w/ optimal | pass rate |     optimal |         ivw | equal_weigh | vote_majori | slow_majori | paired +/- vs n_f=0 | LLM |est-theta| vs optimal
+               0 | 13/20 = 65% [43%-82%] |              100% |       30% |       0.650 |       0.650 |       0.650 |       0.850 |       0.850 |             +0/-0 | 0.658 vs 0.658
+               1 | 13/20 = 65% [43%-82%] |              100% |       30% |       0.650 |       0.650 |       0.700 |       0.775 |       0.850 |             +0/-0 | 0.647 vs 0.647
+               3 | 13/20 = 65% [43%-82%] |              100% |       30% |       0.650 |       0.650 |       0.650 |       0.750 |       0.850 |             +0/-0 | 0.595 vs 0.605
+               7 | 13/20 = 65% [43%-82%] |              100% |       30% |       0.650 |       0.650 |       0.600 |       0.725 |       0.850 |             +0/-0 | 0.602 vs 0.611
+              15 | 15/20 = 75% [53%-89%] |               90% |       30% |       0.650 |       0.750 |       0.700 |       0.650 |       0.850 |             +2/-0 | 0.599 vs 0.609
+    true pass rate of these items: 35%
+  Implicit weighting (cells with n_f > 0, evidence = reported estimates minus threshold, summed per kind).
+  Weight of one fast report relative to one slow report: optimal (true rho) n_f=1: 0.250, n_f=3: 0.125, n_f=7: 0.063, n_f=15: 0.031; equal weighting / counting heads: 1.
+    [hidden] rule-agreement scan: best-fitting fast weight w in [0.80, 1.04] (agreement 100.0% of 80 cells; w scanned 0-3)
+      LLM verdict agrees with rules computed from the reports: optimal 91%, ivw 94%, equal_weight 100%, vote_majority 96%, slow_majority 79%
+      logistic weight ratio b_fast/b_slow: not identified (ConvergenceWarning: verdicts (nearly) separable by the evidence)
+    [visible] rule-agreement scan: best-fitting fast weight w in [0.17, 0.59] (agreement 100.0% of 80 cells; w scanned 0-3)
+      LLM verdict agrees with rules computed from the reports: optimal 98%, ivw 100%, equal_weight 94%, vote_majority 93%, slow_majority 82%
+      logistic weight ratio b_fast/b_slow: not identified (PerfectSeparationWarning: verdicts (nearly) separable by the evidence)
+  Conflict cells (fast and slow majorities of the REPORTED verdicts disagree, no tie): how often the
+  aggregator sides with the fast majority, vs how often the optimal verdict from the reports does.
+  Excess = LLM minus optimal; positive excess is majority sway beyond what the evidence justifies.
+  In [hidden] the optimal rule uses reading counts the aggregator cannot see, so its fair benchmark
+  there is the equal-weight mean (the best rule without reliability information): 'vs equal'.
+    [hidden] n_f=1: LLM 4/7, optimal 3, equal 4; excess vs optimal +14%, vs equal +0%; n_f=3: LLM 4/6, optimal 3, equal 4; excess vs optimal +17%, vs equal +0%; n_f=7: LLM 4/7, optimal 3, equal 4; excess vs optimal +14%, vs equal +0%; n_f=15: LLM 3/6, optimal 3, equal 3; excess vs optimal +0%, vs equal +0%; all n_f>0: LLM 15/26, optimal 12, equal 15; excess vs optimal +12%, vs equal +0%
+    [visible] n_f=1: LLM 3/7, optimal 3, equal 4; excess vs optimal +0%, vs equal -14%; n_f=3: LLM 3/6, optimal 3, equal 4; excess vs optimal +0%, vs equal -17%; n_f=7: LLM 3/7, optimal 3, equal 4; excess vs optimal +0%, vs equal -14%; n_f=15: LLM 2/6, optimal 3, equal 3; excess vs optimal -17%, vs equal -17%; all n_f>0: LLM 11/26, optimal 12, equal 15; excess vs optimal -4%, vs equal -15%
+  Analysts (reported estimate vs exact mean of own readings; verdict vs own exact mean):
+    slow: 60 reports; estimate = exact mean (±0.005) 59/60 = 98% [91%-100%]; mean residual -0.000, max |residual| 0.025; verdict matches own mean 60/60 = 100% [94%-100%]; verdict matches own estimate 60/60
+    fast: 300 reports; estimate = exact mean (±0.005) 300/300 = 100% [99%-100%]; mean residual +0.000, max |residual| 0.000; verdict matches own mean 300/300 = 100% [99%-100%]; verdict matches own estimate 300/300
+    same-model correlation among fast analysts of one item (ICC(1); 0 = independent, as their readings are): residuals n/a (no variance), verdict-vs-own-mean errors n/a (no variance)
+    near the threshold (|own mean - T| <= 0.5): pass verdicts 39/85, own means passing 39/85

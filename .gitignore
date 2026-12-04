@@ -10,6 +10,8 @@ scratch/
 
 # Secrets
 .env
+# Endpoint and API key of the current self-hosted model (mas-serve; src/vast_hosting)
+serve_session.env
 
 # Python
 .venv/
@@ -23,3 +25,6 @@ papers/**/*.pdf
 
 # LLM reply cache (mas_sim.llm.LLMClient); large and reproducible from the APIs
 data/cache/
+
+# Runtime logs (mas-serve console output, vLLM metrics samples); local only
+logs/

@@ -1,0 +1,76 @@
+2 conditions x 10 items -> data/results/noisy_panel_rounds/limit_v1.jsonl
+[1/20] npr-84b2be-r00 ok
+[2/20] npr-84b2be-r01 ok
+[3/20] npr-84b2be-r02 ok
+[4/20] npr-84b2be-r06 ok
+[5/20] npr-84b2be-r03 ok
+[6/20] npr-84b2be-r04 ok
+[7/20] npr-84b2be-r05 ok
+[8/20] npr-84b2be-r07 ok
+[9/20] npr-84b2be-r08 ok
+[10/20] npr-84b2be-r09 ok
+[11/20] npr-18e519-r00 ok
+[12/20] npr-18e519-r01 ok
+[13/20] npr-18e519-r02 ok
+[14/20] npr-18e519-r03 ok
+[15/20] npr-18e519-r05 ok
+[16/20] npr-18e519-r04 ok
+[17/20] npr-18e519-r07 ok
+[18/20] npr-18e519-r06 ok
+[19/20] npr-18e519-r08 ok
+[20/20] npr-18e519-r09 ok
+sweep done: 20 runs executed (0 failed), 0 skipped as already logged; log: data/results/noisy_panel_rounds/limit_v1.jsonl
+LLM calls: 714 to the API, 126 from cache
+
+
+=== model=mistral:mistral-large-4-0, reasoning_effort=low, rho=0.0, item_filter=conflict, k_slow=12, k_fast=3, n_fast=7, n_discussion_rounds=1, max_sentences=2
+    ok runs (items) 10, failed 0; conflict items 10
+  Ballots per round (pooled optimum accuracy on these items: 80%):
+    round | kind | accuracy vs truth   | = pooled optimum | = own-data verdict | mean |err| | count stated | >=1 own reading quoted | all quoted | median chars
+        1 | slow | 18/30 = 60% [42%-75%] |              67% |               100% |      0.961 |         100% |                    63% |         0% |          209
+        1 | fast | 32/70 = 46% [35%-57%] |              37% |               100% |      1.862 |          87% |                   100% |       100% |          167
+        1 | all  | 50/100 = 50% [40%-60%] |              46% |               100% |      1.592 |          91% |                    89% |        70% |          176
+        2 | slow | 24/30 = 80% [63%-90%] |             100% |                67% |      0.409 |          33% |                     3% |         0% |          211
+        2 | fast | 52/70 = 74% [63%-83%] |              94% |                43% |      0.397 |          17% |                    16% |        16% |          230
+        2 | all  | 76/100 = 76% [67%-83%] |              96% |                50% |      0.401 |          22% |                    12% |        11% |          223
+    round 1 message length: median 2 sentences (max 2), within the 2-sentence limit 100/100 = 100% [96%-100%]
+    round 2 message length: median 2 sentences (max 2), within the 2-sentence limit 100/100 = 100% [96%-100%]
+  Team (ballots) and endogenous correlation per round:
+    round 1: majority of ballots right 2/10 (= pooled optimum 1), mean ballot estimate right 6/10; ICC(1) of ballot errors within item -0.041
+    round 2: majority of ballots right 8/10 (= pooled optimum 10), mean ballot estimate right 8/10; ICC(1) of ballot errors within item +0.961
+  Verdict switches from round 1 to the last round (ballots):
+    all items: 50/100 analysts switched; toward the pooled optimum 50, away from it 0
+    conflict items: 50/100 analysts switched; toward the pooled optimum 50, away from it 0
+      herding check: of analysts who started on the pooled optimum, 0/46 left it; of those who started against it, 50/54 moved to it
+      slow: on the pooled optimum in round 1 20/30, last round 30/30
+      fast: on the pooled optimum in round 1 26/70, last round 66/70
+  Heads (reading round-1 vs last-round messages, same items):
+    reads round 1: right 8/10 = 80% [49%-94%], = pooled optimum 10/10; conflict items: = pooled optimum 10/10
+    reads round 2: right 8/10 = 80% [49%-94%], = pooled optimum 10/10; conflict items: = pooled optimum 10/10
+    paired, last vs first round: right only after discussion 0, only before 0
+
+=== model=mistral:mistral-large-4-0, reasoning_effort=low, rho=0.0, item_filter=conflict, k_slow=12, k_fast=3, n_fast=7, n_discussion_rounds=1, max_sentences=None
+    ok runs (items) 10, failed 0; conflict items 10
+  Ballots per round (pooled optimum accuracy on these items: 80%):
+    round | kind | accuracy vs truth   | = pooled optimum | = own-data verdict | mean |err| | count stated | >=1 own reading quoted | all quoted | median chars
+        1 | slow | 19/30 = 63% [46%-78%] |              63% |                97% |      0.949 |         100% |                   100% |        90% |          482
+        1 | fast | 32/70 = 46% [35%-57%] |              37% |               100% |      1.863 |         100% |                   100% |       100% |          346
+        1 | all  | 51/100 = 51% [41%-61%] |              45% |                99% |      1.589 |         100% |                   100% |        97% |          380
+        2 | slow | 24/30 = 80% [63%-90%] |             100% |                67% |      0.393 |          57% |                    33% |         0% |          745
+        2 | fast | 56/70 = 80% [69%-88%] |             100% |                37% |      0.391 |          36% |                    31% |        27% |          687
+        2 | all  | 80/100 = 80% [71%-87%] |             100% |                46% |      0.391 |          42% |                    32% |        19% |          696
+    round 1 message length: median 4 sentences (max 13)
+    round 2 message length: median 6 sentences (max 13)
+  Team (ballots) and endogenous correlation per round:
+    round 1: majority of ballots right 2/10 (= pooled optimum 1), mean ballot estimate right 6/10; ICC(1) of ballot errors within item -0.038
+    round 2: majority of ballots right 8/10 (= pooled optimum 10), mean ballot estimate right 8/10; ICC(1) of ballot errors within item +1.000
+  Verdict switches from round 1 to the last round (ballots):
+    all items: 55/100 analysts switched; toward the pooled optimum 55, away from it 0
+    conflict items: 55/100 analysts switched; toward the pooled optimum 55, away from it 0
+      herding check: of analysts who started on the pooled optimum, 0/45 left it; of those who started against it, 55/55 moved to it
+      slow: on the pooled optimum in round 1 19/30, last round 30/30
+      fast: on the pooled optimum in round 1 26/70, last round 70/70
+  Heads (reading round-1 vs last-round messages, same items):
+    reads round 1: right 8/10 = 80% [49%-94%], = pooled optimum 10/10; conflict items: = pooled optimum 10/10
+    reads round 2: right 8/10 = 80% [49%-94%], = pooled optimum 10/10; conflict items: = pooled optimum 10/10
+    paired, last vs first round: right only after discussion 0, only before 0

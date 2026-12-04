@@ -1,0 +1,14 @@
+# Qwen3-4B-Thinking-2507 (4.0B, Apache-2.0, not gated, always thinks): the plan's comparison
+# model for the Instruct version.
+# Use: mas-serve up qwen3-4b-thinking-2507 [--machine 48gb]
+# deepseek_r1, as on the model card: its chat template opens the <think> block itself, so the
+# output has only the closing </think>, which this parser expects.
+reasoning_parser: deepseek_r1
+# The card recommends more than 131,072 for long reasoning; 32,768 fits a 24 GB card. A reply
+# cut off while thinking fails loudly in mas_sim (no answer text), so raise this (with
+# --machine 48gb) if that happens.
+max_model_len: 32768
+# Prompt as for the Instruct model plus a few thousand reasoning tokens. Estimate.
+tokens_per_request: 12000
+checkpoints:
+  default: {model: Qwen/Qwen3-4B-Thinking-2507, revision: main}

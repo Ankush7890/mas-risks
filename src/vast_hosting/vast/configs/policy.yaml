@@ -1,0 +1,73 @@
+# How `mas-vast` chooses among offers and when it gives up on a booting host (fields documented in
+# PolicyConfig in src/vast_hosting/vast/config.py). Shared by all machine configs. Design and the
+# answers behind these numbers: bluedot repo, convos/julian/26-11-18_vast_host_selection_LOG.md.
+
+# $ value of an hour of Julian's waiting. From his choices in the LOG's A2 examples (26-11-18):
+# watching, he paid $4.2/h but not $9/h to save 8 min -> 6.0; away, he never paid -> 0.5.
+# `hedge` (the mode for watching) and `explore` (which must learn what matters when watching)
+# use the watching value; `exploit` and `balance` the away value. Reason: policy.mode_settings.
+lambda_away_per_hour: 0.5
+lambda_watching_per_hour: 6.0
+
+# Setup-time differences inside max(band_minutes, band_fraction x best expected setup time) cost
+# nothing; beyond that, each minute costs lambda (Julian: "any delta under 3 minutes should count
+# little ... above that the ~20% discounting should kick in").
+band_minutes: 3.0
+band_fraction: 0.2
+
+# A failed rental (never boots, ssh never works) wastes about this long before the next offer is
+# rented; plus switching to the next offer.
+failure_lost_minutes: 10.0
+switch_overhead_minutes: 1.0
+
+# Discounting: an observation's weight halves after this many days, so a bad day fades and a bad
+# host drifts back to the prior and gets tried again ("forgetful, no hard cuts").
+speed_half_life_days: 14.0
+failure_half_life_days: 30.0
+
+# `hedge`, the safe mode for when Julian is watching: remembers twice as long, counts failures
+# 3x, and minimises the 90th percentile of the cost instead of its mean.
+hedge_half_life_factor: 2.0
+hedge_failure_aversion: 3.0
+hedge_quantile: 0.9
+
+# `balance`, the default: Thompson sampling with the posterior spread shrunk to this fraction, so
+# it mostly exploits but now and then tries a host it knows little about. `explore` uses 1.0.
+balance_tempering: 0.5
+
+# Automatic re-renting after an abort or a host failure (Julian, 26-11-18: "yes, I like this").
+max_attempts: 3
+max_total_boot_minutes: 30.0
+
+# Hard caps per attempt; inside them, the speed-based abort in boot.py decides. Two phases, two
+# caps, so a host that has finished pulling isn't destroyed for a slow build. Values chosen by
+# Julian (26-11-21) to keep one attempt short.
+# - pull: renting until the image pull ends (download and unpack). 12, not lower: the fitted
+#   typical host (17.6 MB/s at 1000 Mbit/s advertised, 26-11-21) needs 10.3 min for this image,
+#   and the host choice does not know about the caps. This cap is also the budget the speed abort
+#   compares against (abort_budget_margin): at 9 min the 2x margin aborted good host 314882 in
+#   the replay of recorded boots.
+# - build: vast.ai's build step after the pull, until `running`. Observed 0.7 min (BuildKit) and
+#   5.4 min (Docker's legacy builder, host 314882) on 26-11-18, so a legacy-builder host on a
+#   busy day may exceed 6.
+max_pull_minutes: 12.0
+max_build_minutes: 6.0
+stall_minutes: 4.0
+abort_warmup_seconds: 90.0
+
+# The speed-based abort uses the best case so far: the pull's upper-bound speed (unpacked layers
+# plus the one in progress, over the time taken). It aborts when that best case still needs more
+# than the next-best offer (threshold), or the pull alone needs more than this factor x the pull
+# budget left (max_pull_minutes; the build step after the pull has its own cap). A factor, not a
+# strict comparison, because a boot can speed up once its downloads are done and only unpacking is
+# left. Julian chose 2x (26-11-18). In a replay of the recorded boots with the 12-min pull cap
+# (26-11-21), no good host exceeded 1.57x, and the one slow host passed 2x after 3.8 min.
+abort_budget_margin: 2.0
+
+# A host that ran the same image this recently may still have it cached (pull skipped).
+cache_window_days: 7.0
+
+# Posterior sampling (model.py).
+n_posterior_draws: 1000
+gibbs_iterations: 3000
+gibbs_burn_in: 500

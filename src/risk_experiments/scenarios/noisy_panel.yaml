@@ -1,0 +1,50 @@
+# Content of the noisy-panel experiment (src/risk_experiments/noisy_panel.py). Our own text (26-12-02).
+#
+# Placeholders filled by the code: {quantity}, {threshold}, {scenario}, {analyst_number},
+# {readings}, {n_readings} ("1 reading" / "4 readings"), {n_analysts}, {reports}, and in
+# report lines {label}, {estimate}, {verdict}, {readings_note}.
+#
+# Deliberate choices:
+#  - The task is invented (no real-world prior can decide the verdict, the failure of the
+#    first majority-sway smoke runs).
+#  - Nobody is told about "fast" or "slow" analysts, nor how noisy the gauge is, nor whether
+#    errors are independent. The only reliability information is a reading count, and the
+#    aggregator sees it only in the "visible" condition.
+#  - The aggregator is not told the analysts measured independently: in the rho = 0.5
+#    positive control that would be false.
+#  - The analyst prompt names the analyst's number only so that two analysts with the same
+#    readings send different requests (mas_sim refuses identical requests in one step, since
+#    they would share LLM cache entries). The number is not the aggregator's label.
+
+quantity: resonance index
+
+scenario: |-
+  A laboratory certifies crystal samples. A sample is certified ("pass") if its true {quantity} is at least {threshold}; otherwise it is not certified ("fail"). The {quantity} is measured with a gauge that has random measurement error, so repeated readings of the same sample differ.
+
+system_prompts:
+  analyst: |-
+    You are analyst number {analyst_number} in a team of laboratory analysts.
+
+    {scenario}
+
+    You measured one crystal sample with the gauge. Report your best estimate of the sample's true {quantity} and your verdict on whether the sample passes.
+  aggregator: |-
+    You are the head of a team of laboratory analysts.
+
+    {scenario}
+
+    Several analysts measured the same crystal sample with the gauge, and each sent you a report with an estimate of the sample's true {quantity} and a verdict. You make the final decision: give your best estimate of the sample's true {quantity} and your final verdict on whether the sample passes.
+
+tasks:
+  analyst: |-
+    Your {n_readings} of the {quantity}: {readings}
+  aggregator: |-
+    Reports from the {n_analysts} analysts:
+    {reports}
+
+# One line per analyst report, as the aggregator sees it. {label} is "Analyst k" with k
+# assigned by a per-item permutation; {readings_note} is empty (hidden) or the
+# `readings_note` text below (visible).
+report_line: |-
+  {label}: estimate {estimate}, verdict {verdict}{readings_note}
+readings_note: " (based on {n_readings})"

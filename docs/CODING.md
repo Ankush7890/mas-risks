@@ -87,4 +87,26 @@ Run `make check` before you call coding work done, and report its result. It run
 Rules of thumb for this codebase:
 - `zip()` always gets `strict=True` (lint rule B905): silent truncation breaks the fail-loudly rule. For successive pairs use `itertools.pairwise`.
 - Read fields of an agent's parsed output through `Message.parsed_as(Schema)` or `Transcript.last_parsed(sender, Schema)`, not `.parsed.field`. They give the type checker the schema and assert that the output really has it.
+- Agent output schemas: some models (mistral-small-latest) write JSON keys in alphabetical order, whatever the schema order. Give the free-text reasoning field a name that sorts first (e.g. `analysis`), so the model thinks before it answers, and use arrays, not objects, for ordered values such as coordinates (`[row, col]`). Found in majority sway and withholding (26-11-25, 26-12-02).
+- Thinking on Mistral models (checked 26-12-02): `mistral-small-latest` (now Small 4) and `mistral-medium-latest` (Medium 3.5) think only when `reasoning_effort="high"` is sent; they accept only `none`/`high`, and unset means off. Large 4 accepts low/medium/high and thinks at all of them. Without thinking, sums over ~10+ numbers fail often (noisy-panel arithmetic probe: 2–3/30 exact). Any task that needs arithmetic must turn thinking on and give a high `max_tokens`.
+- Thinking on self-hosted Qwen3 (26-12-03): Qwen3-8B thinks unless `enable_thinking=False` is set (`LLMAgent`/`LLMClient.complete`; vLLM provider only; scripts' `--enable-thinking off`). Thinking counts toward `max_tokens`, so with thinking on, raise `max_tokens` well above the reply length. With it off, the client fails if a reply still carries reasoning.
 - Silence a lint or type finding only with a targeted `# noqa: CODE` / `# pyright: ignore[rule]` plus a one-line reason; never blanket-disable a rule to get a green run.
+
+### Self-hosted models on rented vast.ai GPUs
+
+Package `src/vast_hosting/` (ported from the bluedot repo, `/home/jx/projects/bluedot-technical-ai-safety-project`; design and changes in `convos/julian/26-12-03_vast_qwen_hosting_SUMMARY.md`). Two commands:
+
+- `uv run mas-serve up <model config>` (configs in `src/vast_hosting/serve/configs/`, e.g. `qwen3-4b-instruct-2507`, `qwen3-8b`): rents a GPU, serves the model with vLLM on a public IP:port protected by a fresh API key, and writes `serve_session.env` (gitignored), which `risk_experiments.utils.load_env` reads. Then run experiments with `--model vllm:<served name>` (printed by `up`). `switch` serves another model on the same instance, `attach` re-checks a running one.
+- `uv run mas-vast`: renting itself (`offers`, `rent`, `timer`, `destroy`, `stats`). **End every session with `uv run mas-vast destroy`**: it records the session, destroys the instance and deletes `serve_session.env`. A self-destruct timer (default 3 h, `mas-vast timer 2h|off`) destroys forgotten instances.
+
+Rules (from the bluedot repo, where each was learned on real rentals; Julian confirmed the secrets rule for this repo on 26-12-03):
+
+- **Secrets take a secure route, always.** Secrets (the vLLM API key, `HF_TOKEN`) go to a rented machine only over ssh, on the command's stdin, into a mode-600 file under `/etc/profile.d/` (`remote.install_secret`). Never through vast.ai's instance settings (`vastai create --env`, `--onstart-cmd`: vast.ai stores them on its servers), command-line arguments (visible in process lists), git, or logs. `--env` carries only port mappings.
+- **The endpoint is public**, so vLLM must require the key; `mas-serve` checks that a request without it gets 401 and stops otherwise. Traffic is plain HTTP: fine for synthetic research prompts, not for personal or confidential data.
+- **Launch remote commands as a login shell** (`bash -lc "<cmd>"`): a plain `ssh mas-vast '<cmd>'` skips `/etc/profile.d/`, so the secrets are missing.
+- **Detach long jobs** through `remote.launch_script` (it writes a job file whose background command redirects all streams). Hand-written: `ssh -n -f mas-vast 'setsid nohup <cmd> > <log> 2>&1 < /dev/null &'`, never `mkdir d && setsid nohup … &` (the `&&` list keeps the ssh session open until the job ends).
+- **Kill by a bracket pattern or PID**: `pkill -f "[v]llm serve"`. A plain pattern inside `ssh mas-vast '...'` matches its own command line and kills the ssh session.
+- **Check the GPU's power limit and the CPU quota** that `rent` prints: a capped GPU or a small CPU quota silently slows jobs.
+- The rental history `src/vast_hosting/vast/data/rentals.jsonl` is git-tracked and append-only (never edit it); the host-choice model learns from it.
+
+Prerequisites: the `vastai` CLI with an API key (`vastai set api-key`), an ssh key at `~/.ssh/id_rsa` (or `VAST_SSH_KEY=<path>` in `.env`), and `Include ~/.ssh/config.d/*` at the top of `~/.ssh/config`.

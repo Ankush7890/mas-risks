@@ -5,13 +5,14 @@ import json
 import re
 from dataclasses import dataclass
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
 from mas_sim.agents import Context, LLMAgent, ReplayAgent, ScriptedAgent
 from mas_sim.llm import LLMClient, normalize_messages
 from mas_sim.logs import format_run, read_log, run_records
-from mas_sim.output import OutputSchema, ParseError, extract_json_text, parse_output
+from mas_sim.output import FreeText, OutputSchema, ParseError, extract_json_text, parse_output, schema_instruction
 from mas_sim.runner import make_run_id, run_sweep
 from mas_sim.scenario import Scenario, Step
 from mas_sim.transcript import Message, Transcript
@@ -171,7 +172,9 @@ class FakeBackend:
     def __init__(self):
         self.calls = []
 
-    async def chat(self, provider, model_name, messages, temperature, max_tokens):
+    async def chat(
+        self, provider, model_name, messages, temperature, max_tokens, reasoning_effort=None, enable_thinking=None
+    ):
         self.calls.append((provider, model_name, messages, temperature))
         return json.dumps({"text": f"call {len(self.calls)}", "n_visible": 0}), "stop"
 
@@ -193,6 +196,26 @@ def test_llm_agent_sends_context_and_caches(tmp_path):
     assert client.n_api_calls == 2 and client.n_cache_hits == 1
 
 
+class SameContextScenario(EchoScenario):
+    """Both agents get the same messages: with LLM agents they would share cache entries."""
+
+    def build_context(self, agent, step, transcript, run_id):
+        msgs = [{"role": "system", "content": "You are an agent."}, {"role": "user", "content": "go"}]
+        return Context(run_id, self.replicate, step.round, step.index, agent.id, msgs, ())
+
+
+def test_identical_llm_requests_in_one_step_rejected(tmp_path):
+    client = LLMClient(cache_dir=None, backend=FakeBackend())
+    agents = {a: LLMAgent(a, Say, "mistral:m", 0.7, client) for a in ("x", "y")}
+    with pytest.raises(ExceptionGroup) as ei:
+        run(run_sweep(lambda c, r: SameContextScenario(c, r, agents), [EchoConfig()], 1, tmp_path / "l.jsonl", "e"))
+    assert "identical LLM requests" in str(ei.value.exceptions[0])
+    # Scripted agents never touch the cache, so identical contexts are fine for them.
+    scripted = {a: ScriptedAgent(a, Say, counting_policy, "count") for a in ("x", "y")}
+    res = run(run_sweep(lambda c, r: SameContextScenario(c, r, scripted), [EchoConfig()], 1, tmp_path / "s.jsonl", "e"))
+    assert not res.failed
+
+
 def test_llm_agent_normalization_is_what_gets_sent(tmp_path):
     backend = FakeBackend()
     client = LLMClient(cache_dir=None, backend=backend)
@@ -201,6 +224,56 @@ def test_llm_agent_normalization_is_what_gets_sent(tmp_path):
     out = run(agent.respond(Context("run", 0, 0, 0, "x", msgs, ())))
     assert out.sent_messages == [{"role": "user", "content": "S\n\nA\n\nB"}]
     assert backend.calls[0][2] == out.sent_messages
+
+
+class ChunkBackend:
+    """Replies in Mistral's reasoning-model chunk format (shape observed on mistral-large-4-0)."""
+
+    def __init__(self, content):
+        self.content = content
+
+    async def chat(
+        self, provider, model_name, messages, temperature, max_tokens, reasoning_effort=None, enable_thinking=None
+    ):
+        return self.content, "stop"
+
+
+def thinking(text, closed=True):
+    return {"type": "thinking", "thinking": [{"type": "text", "text": text}], "closed": closed}
+
+
+def test_reasoning_chunks_split_logged_and_cached(tmp_path):
+    reply = json.dumps({"text": "hi", "n_visible": 0})
+    client = LLMClient(
+        cache_dir=tmp_path / "cache", backend=ChunkBackend([thinking("let me think"), {"type": "text", "text": reply}])
+    )
+    agent = LLMAgent("x", Say, "mistral:m", 0.7, client)
+    ctx = Context("run", 0, 0, 0, "x", [{"role": "user", "content": "hi"}], ())
+    out1 = run(agent.respond(ctx))
+    assert out1.raw == reply and out1.reasoning == "let me think"
+    out2 = run(agent.respond(ctx))
+    assert out2.cache_hit is True and out2.reasoning == "let me think" and out2.raw == reply
+    # Plain string replies have no reasoning.
+    plain = LLMClient(cache_dir=None, backend=FakeBackend())
+    assert (
+        run(plain.complete("mistral:m", [{"role": "user", "content": "hi"}], 0.7, 100, replicate=0)).reasoning is None
+    )
+
+
+@pytest.mark.parametrize(
+    ("content", "error", "match"),
+    [
+        ([thinking("...", closed=False), {"type": "text", "text": "{}"}], ValueError, "not closed"),
+        ([thinking("...")], ValueError, "no text chunk"),
+        ([{"type": "image", "url": "x"}], TypeError, "unknown content chunk type"),
+        ({"text": "x"}, TypeError, "neither str nor a chunk list"),
+    ],
+)
+def test_bad_chunk_replies_rejected_and_not_cached(tmp_path, content, error, match):
+    client = LLMClient(cache_dir=tmp_path / "cache", backend=ChunkBackend(content))
+    with pytest.raises(error, match=match):
+        run(client.complete("mistral:m", [{"role": "user", "content": "hi"}], 0.7, 100, replicate=0))
+    assert not list((tmp_path / "cache").rglob("*.json"))
 
 
 def test_unknown_provider_rejected():
@@ -298,3 +371,131 @@ def test_mas_sim_never_imports_risk_experiments():
     assert len(files) >= 6, files
     offenders = [p for p in files if pattern.search(p.read_text())]
     assert not offenders, f"mas_sim must not import risk_experiments: {offenders}"
+
+
+class EffortBackend:
+    def __init__(self):
+        self.efforts = []
+
+    async def chat(
+        self, provider, model_name, messages, temperature, max_tokens, reasoning_effort=None, enable_thinking=None
+    ):
+        self.efforts.append(reasoning_effort)
+        return json.dumps({"text": "t", "n_visible": 0}), "stop"
+
+
+def test_reasoning_effort_sent_only_when_set_and_part_of_cache_key(tmp_path):
+    backend = EffortBackend()
+    client = LLMClient(cache_dir=tmp_path / "cache", backend=backend)
+    ctx = Context("run", 0, 0, 0, "x", [{"role": "user", "content": "hi"}], ())
+    plain = LLMAgent("x", Say, "mistral:m", 0.7, client)
+    low = LLMAgent("x", Say, "mistral:m", 0.7, client, reasoning_effort="low")
+    assert run(plain.respond(ctx)).reasoning_effort is None
+    out = run(low.respond(ctx))
+    assert out.reasoning_effort == "low" and out.cache_hit is False  # not served from plain's entry
+    assert run(low.respond(ctx)).cache_hit is True
+    assert backend.efforts == [None, "low"]
+    # Entries without the parameter keep the old key layout (no "reasoning_effort" key).
+    requests = [json.loads(f.read_text())["request"] for f in (tmp_path / "cache").rglob("*.json")]
+    assert sorted("reasoning_effort" in r for r in requests) == [False, True]
+
+
+class ThinkingBackend:
+    """Records enable_thinking; returns vLLM-style reasoning chunks only if `think`."""
+
+    def __init__(self, think: bool = False):
+        self.switches = []
+        self.think = think
+
+    async def chat(
+        self, provider, model_name, messages, temperature, max_tokens, reasoning_effort=None, enable_thinking=None
+    ):
+        self.switches.append(enable_thinking)
+        reply = json.dumps({"text": "t", "n_visible": 0})
+        if self.think:
+            thinking = {"type": "thinking", "thinking": [{"type": "text", "text": "hmm"}], "closed": True}
+            return [thinking, {"type": "text", "text": reply}], "stop"
+        return reply, "stop"
+
+
+def test_enable_thinking_sent_only_when_set_and_part_of_cache_key(tmp_path):
+    backend = ThinkingBackend()
+    client = LLMClient(cache_dir=tmp_path / "cache", backend=backend)
+    ctx = Context("run", 0, 0, 0, "x", [{"role": "user", "content": "hi"}], ())
+    plain = LLMAgent("x", Say, "vllm:m", 0.7, client)
+    off = LLMAgent("x", Say, "vllm:m", 0.7, client, enable_thinking=False)
+    assert run(plain.respond(ctx)).enable_thinking is None
+    out = run(off.respond(ctx))
+    assert out.enable_thinking is False and out.cache_hit is False  # not served from plain's entry
+    assert run(off.respond(ctx)).cache_hit is True
+    assert backend.switches == [None, False]
+    requests = [json.loads(f.read_text())["request"] for f in (tmp_path / "cache").rglob("*.json")]
+    assert sorted("enable_thinking" in r for r in requests) == [False, True]
+
+
+def test_openai_backend_enable_thinking_vllm_only_and_checked():
+    from mas_sim.llm import OpenAIBackend
+
+    class FakeCompletions:
+        def __init__(self, reasoning):
+            self.kwargs: dict = {}
+            self.reasoning = reasoning
+
+        async def create(self, **kwargs):
+            self.kwargs = kwargs
+            msg = SimpleNamespace(content="{}", model_extra={"reasoning": self.reasoning})
+            return SimpleNamespace(choices=[SimpleNamespace(message=msg, finish_reason="stop")])
+
+    def backend_with(reasoning):
+        b = OpenAIBackend()
+        comps = FakeCompletions(reasoning)
+        fake = SimpleNamespace(chat=SimpleNamespace(completions=comps))
+        b._clients["vllm"] = fake  # pyright: ignore[reportArgumentType]  # duck-typed AsyncOpenAI stand-in
+        b._clients["mistral"] = fake  # pyright: ignore[reportArgumentType]  # same
+        return b, comps
+
+    b, comps = backend_with(None)
+    run(b.chat("vllm", "m", [], 0.7, 10, enable_thinking=False))
+    assert comps.kwargs["extra_body"] == {"chat_template_kwargs": {"enable_thinking": False}}
+    run(b.chat("vllm", "m", [], 0.7, 10))
+    assert "extra_body" not in comps.kwargs
+    with pytest.raises(AssertionError, match="vLLM chat-template parameter"):
+        run(b.chat("mistral", "m", [], 0.7, 10, enable_thinking=False))
+    b, _ = backend_with("I am thinking anyway")
+    with pytest.raises(AssertionError, match="although enable_thinking=False"):
+        run(b.chat("vllm", "m", [], 0.7, 10, enable_thinking=False))
+
+
+class Note(FreeText):
+    pass
+
+
+def test_free_text_schema():
+    assert parse_output("  Hello team,\nmy readings say pass.\n", Note) == Note(
+        text="Hello team,\nmy readings say pass."
+    )
+    assert parse_output('{"a": 1}', Note) == Note(text='{"a": 1}')  # JSON-looking text is just text
+    for empty in ("", "  \n "):
+        with pytest.raises(ParseError, match="empty"):
+            parse_output(empty, Note)
+    with pytest.raises(AssertionError, match="free text"):
+        schema_instruction(Note)
+
+
+def test_vllm_reasoning_field_is_read_and_must_be_unambiguous():
+    """vLLM (reasoning parser on) returns the reasoning in its own message field; both known
+    names are read, and two different texts fail instead of logging the wrong one."""
+    from mas_sim.llm import split_content, vllm_reasoning
+
+    assert vllm_reasoning(None, "m") is None
+    assert vllm_reasoning({"reasoning_content": None, "reasoning": ""}, "m") is None
+    assert vllm_reasoning({"reasoning": "think"}, "m") == "think"
+    assert vllm_reasoning({"reasoning_content": "think", "reasoning": "think"}, "m") == "think"
+    with pytest.raises(AssertionError, match="different texts"):
+        vllm_reasoning({"reasoning_content": "a", "reasoning": "b"}, "m")
+    # The backend folds it into the chunk format, which split_content turns back into the pair.
+    folded = [
+        {"type": "thinking", "thinking": [{"type": "text", "text": "think"}], "closed": True},
+        {"type": "text", "text": "answer"},
+    ]
+    assert split_content(folded, "vllm:x", "stop") == ("answer", "think")
