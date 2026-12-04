@@ -79,3 +79,4 @@ Every run that touches `test_seen` or `test_unseen` adds a row here (work plan s
 | 2026-12-03T20:27:52+00:00 | test_unseen_b | naive_s0_c100 | plan 18b: pre-registered test run | `runs/gemma4b/test/test_unseen_b.jsonl` | `2d4f81e43685` |
 | 2026-12-03T22:46:41+00:00 | test_unseen_b | discerning_s1_c100 | plan 18b: pre-registered test run | `runs/gemma4b/test/test_unseen_b.jsonl` | `769a220223e9` |
 | 2026-12-04T00:56:37+00:00 | test_unseen_b | naive_s1_c100 | plan 18b: pre-registered test run | `runs/gemma4b/test/test_unseen_b.jsonl` | `b4dd142c5d8d` |
+| 2026-12-04T03:08:23+00:00 | test_unseen_b | discerning_s2_c100 | plan 18b: pre-registered test run | `runs/gemma4b/test/test_unseen_b.jsonl` | `88b39c278bac` |
