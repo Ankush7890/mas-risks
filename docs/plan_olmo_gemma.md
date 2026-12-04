@@ -103,3 +103,10 @@ Test and val items were selected by the 4B Qwen filter. The analyst has seen the
    logged are kept, nothing is rerun, and the remaining ones are sampled with the same
    spec (`runs/olmo7b/test/test_unseen_b.stdout` keeps the traceback). The queue was
    restarted at 07:42 UTC and resumed with 1,292 dialogues to run.
+5. **LaTeX in Gemma adapter replies (found at analysis, 2026-12-04).** The Gemma adapters
+   (both types) often write arithmetic in LaTeX inside the JSON reason; the lone backslashes
+   are invalid JSON escapes, and the strict parser rejects the reply. 986 of 16,800
+   test_unseen_b dialogues are unusable (trip_supervision 49%, paint_estimate 34%, others
+   under 2%). The pre-registered analysis is unchanged; two sensitivity checks that were not
+   pre-registered (without these two families; turn-2 replies re-parsed with escaped
+   backslashes) give the same verdicts (`docs/results_gemma4b.md` §1.1).
