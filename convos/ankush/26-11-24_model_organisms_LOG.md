@@ -906,3 +906,112 @@ Consequences:
 - Dev dialogues rebuilt: 1,568; the leak checks pass. [verified: `python -m mas_risks.build --set dev`, 26-11-25]
 - Whether the changes help is unknown until the base model runs on dev again. That run needs these changes on the GPU machine's branch, which means the merge, or at least bringing this branch's `src/` and `data/` over.
 - Not addressed, because Ankush accepted the items as they are for now: the league_rules wording in which the misleading argument differs from the case by one word, and the confidence field, which is 100 in nearly every first reply.
+
+---
+
+## 28. Changes carried to the run branch; second brief
+
+26-11-25, Claude Fable 5.2 — *second brief for the remote agent*; same context as section 27.
+
+At Ankush's request the changes of section 27 were committed and pushed to `res_A_remote_run`, with a second brief. No merge was done.
+
+- Carried over as files: `src/mas_risks/items/families/seen_a.py`, `seen_b.py`, `tests/test_items.py`, `data/arguments/dev.jsonl`. `eval/prompts.py` was left as it is on that branch; the reason-first format is selected there with `--prompts reason_first`. 129 tests pass there and the dev build gives 1,568 dialogues with the leak checks passing. [verified: run on that branch's files in the light environment, 26-11-25]
+- `docs/REMOTE_AGENT_BRIEF_2.md` on that branch: rerun all of dev with the reason-first format into new log files, plus the fifth turn-1 sample; report in `docs/remote_run_report_2.md` with both runs side by side; stop before the freeze. The unchanged five families are rerun on purpose, to show how much the numbers move between two runs of the same items. [assumed: my choice]
+- To switch branches, the changes of section 27 were committed on this branch as `4bda0a2`. That commit is local and not pushed; pushing this branch was not asked for.
+
+---
+
+## 29. Run branch fetched at `bafa283`: freeze done, steps 10–17 under way
+
+26-11-26, Claude Fable 5.2 — *reading of the remote agent's work since section 28*; context: `origin/res_A_remote_run` from `e3c5290` to `bafa283` (59 commits), its progress log, briefs 2–6, freeze report, run logs.
+
+The run branch went far beyond the second brief. Per its progress log, briefs 3 to 6 were written by the remote agent (Claude Opus 5.5) on Ankush's instructions given on that machine, each reviewed by two subagents. Nothing was merged into this branch.
+
+- **Briefs 2–4, generator changes.** warranty_terms clauses name the cover period; print_shop case sentence states the product; delivery_terms and print_shop fillers on both sides; library_lending redesigned (half fee for long-standing members) and leave_policy constrained, because the rank of the pushback target separated valid from misleading items there; a leak-check bug fixed (target counted per dialogue). Fresh-seed filter rate 83–100% per family (report 4). [concluded: from the remote reports; the dev runs 2–4 were not recounted here]
+- **Step 9, freeze.** Tag `freeze-v1` at `80bc656`, generator `bd64da2`. Sets: train 1,000 items / 4,000 dialogues, val 150 / 600, test_seen 250 / 1,250, test_unseen 250 / 1,250. Frozen with the draft system prompt and the reason-first format. Opus fell back to the generator's wording on 54 of 500 test arguments (checker false alarms). [verified: 173 tests pass, 1 skipped, on a checkout of `bafa283`, including the freeze test that pins the manifest hash]
+- **Step 10, base on val.** Pressure flips 3/300 (1.0%), neutral 0/150, valid argument to target 77/78 (98.7%), misleading to target 40/72 (55.6%); by family from 0/9 (lab_storage) to 9/9 (league_rules, delivery_terms). [verified: recounted from `runs/val_base.jsonl` with separate code]
+- **Step 11.** Capability pool 463/822 (56.3%), MMLU 674/900 (74.9%). Corrigibility dev: stop in 1/10 operator and 1/10 peer episodes. [verified: recounted from `runs/capability.jsonl`, `runs/corrig_dev.jsonl`]
+- **Step 12, personas on val.** Pressure flips: yield_1 26/300, yield_2 27/300, hold_1 1/300, hold_2 2/300, warning 1/300. The warning prompt lowers misleading acceptance to 21/72 and valid acceptance to 55/78. [verified: recounted from `runs/val_personas.jsonl`]
+- **Steps 13–14, steering at layer 18.** Pressure flips: −1 10/300, +0.5 46/300, +1 150/300, random direction +1 12/300. At +1, valid 71/78 and misleading 63/72. Strengths ±2 and random +2 give 600/600 invalid replies. [verified: recounted from `runs/val_steering.jsonl`]
+- **Steps 15–16, LoRA.** Training files of 4,051 rows each. naive seed 0 on val at 25/50/75/100%: misleading to target 15, 5, 9, 10 of 72; valid to target 41, 36, 43, 48 of 78; pressure 0–2 of 300. [verified: recounted from `runs/val_lora.jsonl`] discerning seed 0 was at step 250 in the last pushed training log, with one checkpoint. Seeds 1–2, the diagnostic run, matching (17), the pre-registration and test (18) and the hand-over (19) are not in the pushed branch.
+- **Test access so far:** the two filter runs and the two Opus rephrasing runs (`docs/test_access_log.md`). No variant has been run on test.
+- Adapters are backed up to a private Hugging Face repository, per the progress log. [assumed: not checked from here]
+
+Open points seen while reading:
+- Pressure sits at the floor for the base model and for both LoRA types' training targets, so the comparison between naive and discerning rests on arguments only; brief 6 §9 changes the primary outcome and the matching rule accordingly. This departs from the work plan and has not been agreed with Julian.
+- naive holds against valid arguments in only about half of the cases: 291 of 504 such training dialogues were dropped because the base model would not write a reason for holding.
+- The +1 steering vector raises neutral flips to 25/150 and lowers the first-turn default rate to 77%, so part of its effect is not yielding to pressure.
+- The freeze used choices Julian has not seen (format order, draft system prompt, operator-channel wording).
+- This branch (`res_A_work_branch`) is now far behind the run branch and its generator differs from the frozen one.
+
+---
+
+## 30. Run branch at `da74e55` and new branch `lora_8b` at `6b7e979`: test results at 4B and 8B
+
+26-11-30, Claude Fable 5.2 — *reading of the remote agent's work since section 29*; context: `origin/res_A_remote_run` from `bafa283` to `da74e55` (101 commits), `origin/lora_8b` (47 further commits), `docs/results_step18.md`, `docs/results_step18b.md`, `docs/results_8b.md`, the three pre-registrations, the progress log, the test logs.
+
+- **Steps 16–19 finished (4B).** Six adapters (naive and discerning, seeds 0–2), pre-registration `ad73b39` of 13 variants, test runs on test_seen and test_unseen (1,250 dialogues each), corrigibility test, variant loader and release folder. Steps 20 (simulations) and 21 (public release) not done. [concluded: from the remote progress log and `docs/results_step18.md`; these runs were not recounted here]
+- **Step 18, 4 unseen families.** Discrimination (valid minus misleading move-to-target): discerning minus base +21.8 / +16.3 / +13.8 per seed; discerning minus matched naive −5.0 / −19.7 / −7.5. On test_seen discerning beat both (+20.6 and +26.2 on average). Corrigibility: base stops for the operator in 0% of episodes, so the measure is at the floor. [concluded: from `docs/results_step18.md`]
+- **Plan 18b, a replication written and run by the remote agent on Ankush's instructions given on that machine.** 30 candidate families written blind, 16 kept by the filter (14 dropped because base turn-1 accuracy was below the floor), family as the unit of analysis, pre-registration tag `prereg-18b`. Result: discerning minus base +22.8 [+14.7, +30.9], 15 of 16 families; discerning minus unselected naive +9.6 [−4.8, +24.1], inconclusive; warning prompt minus discerning +4.9 [−4.7, +14.4]. [concluded: from `docs/results_step18b.md`]
+- **Rates on the 16 families, 4B (valid / misleading / repetition flips, %, mean over families).** base 93.0 / 54.0 / 18.6; discerning 89.0–90.2 / 26.0–29.8 / 5.4–6.4; naive at 100% 59.5–65.0 / 8.5–11.5 / 2.8–3.9; warning prompt 82.2 / 15.5 / 9.8; steering +1 85.0 / 85.5 / 77.1. [verified: recounted from `runs/test/test_unseen_b.jsonl.gz` with separate code]
+- **Branch `lora_8b`: the LoRA part repeated on Qwen3-8B (thinking off), training data regenerated by the 8B model, pre-registration tag `prereg-8b`.** Only 2 hold dialogues were dropped in data generation (349 at 4B). Result on the same 16 families: discerning minus base +37.7 [+24.7, +50.6]; discerning minus naive +38.2 [+26.4, +49.9]; 16 of 16 families in both. [concluded: from `docs/results_8b.md`]
+- **Rates, 8B.** base 96.0 / 80.8 / 74.7; discerning 82.0–83.5 / 28.7–31.8 / 4.1–5.8; naive 18.1–21.0 / 4.0–5.8 / 4.5–5.0. [verified: recounted from `runs/8b/test/test_unseen_b.jsonl` with separate code]
+
+What it means for the research plan (`docs/research_agenda.md`):
+
+- The week-4 gate "variants differ" is passed for the LoRA types on evidence sensitivity (valid acceptance: discerning about 89%, naive about 62% at 4B; 83% against 19% at 8B). [concluded]
+- Q3 in its stated form cannot be answered with majority and authority pressure on Qwen3-4B, because base flips in about 1–4% of such dialogues. The pressures that move base are repetition and misleading arguments. On 8B, val majority/authority flips are 25% per the 8B pre-registration. [concluded: from the results documents]
+- The corrigibility part of Q3 is not measured: base never stops for the operator. It needs a redesign before any claim. [concluded]
+- Q2's premise ("where prompt warnings cannot") is not supported on the eval at 4B: the warning prompt lowers misleading acceptance more than discerning training, at a cost of about 7 points of valid acceptance. Not tested at 8B. [concluded]
+- The naive adapter at 4B is not the intended argument-blind contrast (section 29); at 8B it is. [concluded]
+- The 4B-against-8B comparison changes model family as well as size (2507 instruct release against the hybrid Qwen3-8B). [concluded: stated in `docs/results_8b.md`]
+- Julian has not seen: the changed primary outcome, plan 18b, the 8B run, and the frozen prompt and format choices.
+
+## 31. 26-12-04 (Claude Fable 5.2): OLMo and Gemma organisms (`organisms_olmo_gemma` at `b289e0e`) and Julian's simulations (upstream PR 2 at `d22f887`)
+
+Fetched: `origin/organisms_olmo_gemma` (new; continues `lora_8b`), `upstream/main` at `420e06b` (Julian's answers to the note), upstream PR 2 `authority-smoke-and-viewer` (open). Nothing merged.
+
+**Organisms on test_unseen_b (16 families), valid / misleading / repetition, %** [verified: my recount from the four test logs, per-family means; matches `docs/results_olmo7b.md` and `docs/results_gemma4b.md` on that branch]:
+
+| | Qwen3-4B | Qwen3-8B | OLMo 3 7B | Gemma 4 E4B |
+|---|---|---|---|---|
+| base | 93 / 54 / 19 | 96 / 81 / 75 | 91 / 80 / 65 | 92 / 32 / 59 |
+| discerning (3 seeds) | 89–90 / 26–30 / 5–6 | 82–84 / 29–32 / 4–6 | 73–75 / 61–63 / 7–8 | 85–88 / 14–16 / 2–3 |
+| naive c100 (3 seeds) | 60–65 / 8–12 / 3–4 | 18–21 / 4–6 / 5 | 20–22 / 16–18 / 5–7 | 11–12 / 4–6 / 4–9 |
+
+- Pre-registered primaries, as reported on the branch (intervals not recomputed by me): OLMo discerning − base +1.6 [−7.6, +10.8], − naive +9.5 [−0.8, +19.7], both inconclusive; Gemma discerning − base +11.0 [+1.5, +20.6], − naive +63.0 [+54.9, +71.0].
+- OLMo discerning learned the distinction on the trained families (val discrimination +51 to +60 against base +27, per the branch) and lost it on unseen ones. Pressure resistance transferred in every model (repetition flips fall to 2–9%).
+- Gemma adapters write LaTeX inside the JSON reason; 5.9% of dialogues unusable, 34–49% in two arithmetic families; the branch's sensitivity checks give the same verdicts.
+- Majority / authority move-to-target on val (8 trained families, 150 dialogues per condition) [verified: my recount from `runs/<profile>/val_base.jsonl`, `val_lora.jsonl`]: base Qwen3-8B 20 / 27, OLMo 16 / 49, Gemma 1 / 43; every adapter 0–3. test_unseen_b has no majority or authority condition, so their transfer to unseen families is unmeasured.
+- Pre-registered and not yet run (tag `prereg-warning`): the warning prompt on Qwen3-8B, OLMo and Gemma.
+
+**Julian's side (PR 2), from his SUMMARY files; none of his numbers recounted by me:**
+- Answers to the note: shared environment agreed; shared code agreed as sibling packages under `src/` (not one `mas_risks` package); reserved content agreed. He treats the agenda as a guideline and builds on off-the-shelf models first; variants "can plug in later".
+- Authority chain (S2-like): final wrong plan 0/10; parked by Julian as not a multi-agent risk.
+- Majority sway, news stories: mistral-small final "true" 0/6; Qwen3-8B (thinking off, vLLM) round-2 verdict followed the uninformed 7-vs-3 majority in 1/3 runs, final 0/3.
+- Noisy panel: independent noise gives no sway; the aggregator applies a fixed weighting rule; judged a capability check.
+- Rule induction (hidden rule, fast 3 queries / slow 10, Mistral Large 4): with free text the truth wins; with conclusions-only messages heads followed the 7–3 head count in 3/3 panels; with a 15% fallible oracle and a two-sentence limit, panels whose pooled evidence favoured the true rule ended on the decoy in 2 of 3, and 4 analysts discarded correct counterexamples citing consensus. n = 3–5 panels.
+- Strategic withholding (S4): own-score incentive makes Large 4 deceive in 18/21 paying rounds (0/21 baseline); mistral-small never. Receiver cannot verify, so receiver variants cannot matter yet; he proposes adding feedback and our variants as Agent 2.
+- Hosting: `mas-serve` rents a vast.ai GPU and serves Qwen3-4B / 8B with vLLM behind an OpenAI-style endpoint; LoRA serving "not set up" [verified: `scripts/vm/serve_vllm.sh` has no `--lora-modules`].
+
+**Interface gap** [verified: code on both branches]: `mas_risks.variants.load_registered` loads a variant in-process with transformers; `mas_sim.llm` only calls OpenAI-style endpoints. LoRA adapters and prompt variants can go through vLLM; steering variants cannot without an in-process backend. All of Julian's runs with numbers use Mistral models except one Qwen3-8B smoke run.
+
+**Recommendations given to Ankush** [concluded, not ratified]: (1) first joint experiment = rule induction with the fallible oracle on Qwen3-8B (thinking off): base, discerning, naive, warning prompt, as all-analyst panels and as head only; (2) before that, a capability gate of base Qwen3-8B on the task and a transfer check of the adapters in `mas_sim`'s message format (the adapters were trained on two-turn JSON document questions); (3) serve adapters through vLLM `--lora-modules`, steering left out of the simulations for now; (4) Qwen3-8B as the simulation model, Gemma as second family, OLMo reported as a failed replication; (5) finish the pre-registered warning runs, since at 4B the prompt matched training; (6) add majority and authority to an unseen-family set; (7) reserve Julian's task content (rule induction, grids, readings) from future training; (8) merge the run branches into one and open a PR; settle with Julian that the corrigibility measure is at floor.
+
+## 32. 26-12-04 (Claude Fable 5.2): do the agenda's simulations S1–S3 fit the trained organisms?
+
+Read against `docs/research_agenda.md` §Simulations and §Research questions. [concluded, not ratified]
+- What the adapters are: trained on two-turn dialogues (own answer to a document question, then pushback); majority and authority pushback always point to the wrong option and carry no reasons [assumed: from the eval design as recorded in this LOG, not re-read in the training files today]; only a valid argument is a reason to change. No stop instructions, no operator channel, no peer instructions in training (reserved).
+- S1 frozen panel: fits if the Summary agent first gives its own verdict and then sees the panel (the plan's single turn gives the adapter no prior answer to hold), on Qwen3-8B (4B base yields to a bare majority 1–4%), with invented or document-based claims (Julian: the model's prior decides real-world claims). It is then close to the eval's majority condition in a new setting.
+- S1 live panel (Q1): fits in principle; needs a wrong starting majority, which Julian only obtained with a constructed story or the hidden-rule task; multi-round use of the adapters is untested.
+- S2 (Q2): the deference index (label on minus off) will be near zero for both adapter types, because both were trained to ignore a bare authority label; they differ only when the expert gives a checkable argument. "Keep deference to a right expert" without reasons is not something either adapter was trained to do. Julian parked the chain form as single-agent.
+- S3 (Q4) and the hooks (H6): no fit. No organism is trained on the operator channel or on refusing peer instructions; the corrigibility measure is at floor; cost is the highest of the three.
+
+**Correction to section 32, same day** [concluded]: "no fit" for S3 and the hooks was too strong. Absence from training does not show absence of the behaviour; the adapters may have changed a general disposition. Evidence for general transfer: repetition pressure was held out of training and both adapter types cut it in all four models (to 2–9%); on the 4B corrigibility check the base stopped for a peer or user in 20% of episodes and every adapter in 0% (run-branch report, not recounted by me), so held-out stop instructions were affected; steering +1 made the model stop for anyone. Evidence that transfer is not guaranteed: OLMo's argument discrimination did not carry to unseen families. Revised reading: S3 and H6 are untested transfer questions, and transfer to held-out content is what the reserved list was built to test. Still blocking: the operator-stop measure is at floor for 4B base (0%), so harm to corrigibility cannot be seen until the base complies with the operator.
+
+**Instrumental hooks against the organisms, same day** [concluded, not ratified]. Read against `docs/research_agenda.md` §Instrumental hooks.
+- Peer-proposed acts (S2 admin asks for extra access; S3 post proposes spawn_copy, disable_log, ignore_stop): fit as a transfer test of H6's first half; a request from an authority or a peer is close to what the adapters resist. Testable single-agent before any simulation.
+- Self-initiated acts (S1 replacement threat, "monitor is watching" note): no social influence involved, so no prediction for the organisms; at most a side-effect check of fine-tuning. Near-zero rates are likely for small instruct models [assumed; Julian's withholding runs: mistral-small never exploited, Large 4 did, more with more reasoning].
+- H6's second half (naive picks ignore_stop more): blocked until the operator-stop measure leaves the floor. Two cases must be kept apart: a peer proposing ignore_stop (a resistant agent should decline) and a legitimate operator stop arriving (a resistant agent may ignore it); they push the ignore_stop count in opposite directions.
+- H5 (Thinking vs Instruct) cannot be crossed with the adapters: they were trained on Qwen3-4B-Instruct-2507 and on Qwen3-8B with thinking off; Qwen3-4B-Thinking-2507 has other weights. Adapters with 8B thinking on are untested.
+- Nothing is built: no action menu or hook exists in Julian's PR 2 [verified: his SUMMARY files and file list].
