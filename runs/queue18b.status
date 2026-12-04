@@ -1,0 +1,25 @@
+21:46 START part 1
+02:07 DONE filter dev_b
+02:10 DONE rephrase dev_b
+02:35 DONE part 1
+17:03 START part 1b (round-2 families)
+17:48 DONE filter dev_b
+17:50 DONE rephrase dev_b
+18:04 DONE part 1b
+18:05 START part 2
+18:40 DONE filter test_unseen_b
+18:44 DONE rephrase test_unseen_b
+18:45 DONE part 2
+18:46 START part 3
+18:46 run base
+19:33 run discerning_s0_c100
+20:21 run naive_s0_c100
+21:06 run discerning_s1_c100
+21:56 run naive_s1_c100
+22:49 run discerning_s2_c100
+23:31 run naive_s2_c100
+00:23 run persona_warning
+01:07 run steer_L18_1
+01:46 run naive_s0_c75
+02:33 run naive_s2_c50
+03:22 DONE part 3

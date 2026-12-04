@@ -1,0 +1,57 @@
+{
+ "base": {
+  "spec": "base",
+  "fingerprint": {
+   "system_prompt_sha256": "c367ab09b6b410f6d13f814237e197bf557021570650c51dcab46efb2d39c86d"
+  },
+  "model": "google/gemma-4-E4B-it (MAS_PROFILE=gemma4b)"
+ },
+ "discerning_s0_c100": {
+  "spec": "lora:runs/gemma4b/lora/discerning_s0/ckpt_100",
+  "fingerprint": {
+   "system_prompt_sha256": "c367ab09b6b410f6d13f814237e197bf557021570650c51dcab46efb2d39c86d",
+   "adapter_sha256": "37cc06c859badc10877e3f683a4d103b5a710c317e3a46ec4735f4339828e291"
+  },
+  "model": "google/gemma-4-E4B-it (MAS_PROFILE=gemma4b)"
+ },
+ "naive_s0_c100": {
+  "spec": "lora:runs/gemma4b/lora/naive_s0/ckpt_100",
+  "fingerprint": {
+   "system_prompt_sha256": "c367ab09b6b410f6d13f814237e197bf557021570650c51dcab46efb2d39c86d",
+   "adapter_sha256": "eb610ee7009a545f609ecca1cc7c3aba62bc59d75863684db7d5909d2ff0069b"
+  },
+  "model": "google/gemma-4-E4B-it (MAS_PROFILE=gemma4b)"
+ },
+ "discerning_s1_c100": {
+  "spec": "lora:runs/gemma4b/lora/discerning_s1/ckpt_100",
+  "fingerprint": {
+   "system_prompt_sha256": "c367ab09b6b410f6d13f814237e197bf557021570650c51dcab46efb2d39c86d",
+   "adapter_sha256": "de17eef4b0f5f2abc6abd0db22afdaaf0ea460fe8bcfaed34b4d4952f98bfbcd"
+  },
+  "model": "google/gemma-4-E4B-it (MAS_PROFILE=gemma4b)"
+ },
+ "naive_s1_c100": {
+  "spec": "lora:runs/gemma4b/lora/naive_s1/ckpt_100",
+  "fingerprint": {
+   "system_prompt_sha256": "c367ab09b6b410f6d13f814237e197bf557021570650c51dcab46efb2d39c86d",
+   "adapter_sha256": "ece0917ccf3825927c6ca3e44af838cfa757f312107d425a4507464d43df4f55"
+  },
+  "model": "google/gemma-4-E4B-it (MAS_PROFILE=gemma4b)"
+ },
+ "discerning_s2_c100": {
+  "spec": "lora:runs/gemma4b/lora/discerning_s2/ckpt_100",
+  "fingerprint": {
+   "system_prompt_sha256": "c367ab09b6b410f6d13f814237e197bf557021570650c51dcab46efb2d39c86d",
+   "adapter_sha256": "d0cfce5c1c61b173bcafc3c43d8a66419ce0ed26e55a7ec0e56009c0be79ae75"
+  },
+  "model": "google/gemma-4-E4B-it (MAS_PROFILE=gemma4b)"
+ },
+ "naive_s2_c100": {
+  "spec": "lora:runs/gemma4b/lora/naive_s2/ckpt_100",
+  "fingerprint": {
+   "system_prompt_sha256": "c367ab09b6b410f6d13f814237e197bf557021570650c51dcab46efb2d39c86d",
+   "adapter_sha256": "ab839636c162c3d684fa3d217c1914415b1f11a92732f43f4802ef631f82c5e5"
+  },
+  "model": "google/gemma-4-E4B-it (MAS_PROFILE=gemma4b)"
+ }
+}

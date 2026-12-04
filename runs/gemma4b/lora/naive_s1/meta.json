@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-03T07:51:32+00:00",
+  "git_commit": "7a4f45b0affdaff1a3b4c40d43dd34c115e7a2d3",
+  "type": "naive",
+  "seed": 1,
+  "examples": 4400,
+  "exclude_families": [],
+  "data_file": "training_data/gemma4b/naive.jsonl",
+  "data_manifest": {
+    "dropped": {},
+    "equalised_to": 4400,
+    "cut": {
+      "naive": 0,
+      "discerning": 0
+    },
+    "files": {
+      "naive": {
+        "rows": 4400,
+        "by_kind": {
+          "hold": 4000,
+          "hold_extra": 400
+        },
+        "sha256": "193bbd507f3f7856957e55e4b63c9350be6afed6d22f42627dd2bee329851d22"
+      },
+      "discerning": {
+        "rows": 4400,
+        "by_kind": {
+          "hold": 3496,
+          "op": 400,
+          "change": 504
+        },
+        "sha256": "202392fb0608ebf2781eeb1766e8892caf67c49e82ef995d25387573b4ee11d3"
+      }
+    }
+  },
+  "lr": 0.0001,
+  "epochs": 2.0,
+  "steps": 550,
+  "rank": 16,
+  "effective_batch": 16,
+  "targets": ".*language_model\\.layers\\.\\d+\\.(self_attn\\.(q_proj|k_proj|v_proj|o_proj)|mlp\\.(gate_proj|up_proj|down_proj))",
+  "profile": "gemma4b",
+  "model_id": "google/gemma-4-E4B-it",
+  "revision": "4ecc2ba63bcac23ba4a767fc87025b1450f84c9c",
+  "torch": "2.15.0+cu132",
+  "peak_memory_gb": 18.2,
+  "peak_reserved_gb": 19.0,
+  "memory_fraction": 0.9,
+  "wall_seconds": 4447.8
+}

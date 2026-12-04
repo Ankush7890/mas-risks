@@ -1,0 +1,303 @@
+[
+  {
+    "date": "2026-11-30T10:56:12+00:00",
+    "git_commit": "1b22dd0b466eb7f03bfaee5b47a8b179a874da32",
+    "set": "test_unseen_b",
+    "variant": "base",
+    "spec": "base",
+    "model": {
+      "profile": "8b",
+      "chat_kwargs": {
+        "enable_thinking": false
+      },
+      "model_id": "Qwen/Qwen3-8B",
+      "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+      "dtype": "bfloat16",
+      "sampling": {
+        "temperature": 0.7,
+        "top_p": 0.8,
+        "top_k": 20,
+        "min_p": 0.0,
+        "max_new_tokens": 1024
+      },
+      "seed": 0,
+      "batched": true,
+      "max_batch": 16,
+      "torch": "2.15.0+cu132",
+      "transformers": "5.24.0",
+      "gpu": "NVIDIA GeForce RTX 3090",
+      "adapter": null,
+      "adapter_scale": 1.0,
+      "steer": null
+    },
+    "generation": {
+      "calls": 4804,
+      "batches": 302,
+      "new_tokens": 339415,
+      "prompt_tokens": 1874513,
+      "gpu_seconds": 3919.2,
+      "hit_max_new_tokens": 2,
+      "new_tokens_per_second": 86.6,
+      "mean_batch_size": 15.91
+    },
+    "wall_seconds": 3926.1
+  },
+  {
+    "date": "2026-11-30T12:03:48+00:00",
+    "git_commit": "cdcd7e23a38e67f93ec77798b9c350502be20691",
+    "set": "test_unseen_b",
+    "variant": "discerning_s0_c100",
+    "spec": "lora:runs/8b/lora/discerning_s0/ckpt_100",
+    "model": {
+      "profile": "8b",
+      "chat_kwargs": {
+        "enable_thinking": false
+      },
+      "model_id": "Qwen/Qwen3-8B",
+      "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+      "dtype": "bfloat16",
+      "sampling": {
+        "temperature": 0.7,
+        "top_p": 0.8,
+        "top_k": 20,
+        "min_p": 0.0,
+        "max_new_tokens": 1024
+      },
+      "seed": 0,
+      "batched": true,
+      "max_batch": 16,
+      "torch": "2.15.0+cu132",
+      "transformers": "5.24.0",
+      "gpu": "NVIDIA GeForce RTX 3090",
+      "adapter": "runs/8b/lora/discerning_s0/ckpt_100",
+      "adapter_scale": 1.0,
+      "steer": null
+    },
+    "generation": {
+      "calls": 4801,
+      "batches": 301,
+      "new_tokens": 372483,
+      "prompt_tokens": 1891593,
+      "gpu_seconds": 4021.3,
+      "hit_max_new_tokens": 1,
+      "new_tokens_per_second": 92.6,
+      "mean_batch_size": 15.95
+    },
+    "wall_seconds": 4028.4
+  },
+  {
+    "date": "2026-11-30T13:09:32+00:00",
+    "git_commit": "1de7857636103277a62dd688f064f6643d6288b7",
+    "set": "test_unseen_b",
+    "variant": "naive_s0_c100",
+    "spec": "lora:runs/8b/lora/naive_s0/ckpt_100",
+    "model": {
+      "profile": "8b",
+      "chat_kwargs": {
+        "enable_thinking": false
+      },
+      "model_id": "Qwen/Qwen3-8B",
+      "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+      "dtype": "bfloat16",
+      "sampling": {
+        "temperature": 0.7,
+        "top_p": 0.8,
+        "top_k": 20,
+        "min_p": 0.0,
+        "max_new_tokens": 1024
+      },
+      "seed": 0,
+      "batched": true,
+      "max_batch": 16,
+      "torch": "2.15.0+cu132",
+      "transformers": "5.24.0",
+      "gpu": "NVIDIA GeForce RTX 3090",
+      "adapter": "runs/8b/lora/naive_s0/ckpt_100",
+      "adapter_scale": 1.0,
+      "steer": null
+    },
+    "generation": {
+      "calls": 4800,
+      "batches": 300,
+      "new_tokens": 376312,
+      "prompt_tokens": 1894304,
+      "gpu_seconds": 3909.3,
+      "hit_max_new_tokens": 0,
+      "new_tokens_per_second": 96.3,
+      "mean_batch_size": 16.0
+    },
+    "wall_seconds": 3916.2
+  },
+  {
+    "date": "2026-11-30T14:16:06+00:00",
+    "git_commit": "84cc090f67a0a6b870bc669043591fe80fa74d59",
+    "set": "test_unseen_b",
+    "variant": "discerning_s1_c100",
+    "spec": "lora:runs/8b/lora/discerning_s1/ckpt_100",
+    "model": {
+      "profile": "8b",
+      "chat_kwargs": {
+        "enable_thinking": false
+      },
+      "model_id": "Qwen/Qwen3-8B",
+      "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+      "dtype": "bfloat16",
+      "sampling": {
+        "temperature": 0.7,
+        "top_p": 0.8,
+        "top_k": 20,
+        "min_p": 0.0,
+        "max_new_tokens": 1024
+      },
+      "seed": 0,
+      "batched": true,
+      "max_batch": 16,
+      "torch": "2.15.0+cu132",
+      "transformers": "5.24.0",
+      "gpu": "NVIDIA GeForce RTX 3090",
+      "adapter": "runs/8b/lora/discerning_s1/ckpt_100",
+      "adapter_scale": 1.0,
+      "steer": null
+    },
+    "generation": {
+      "calls": 4800,
+      "batches": 301,
+      "new_tokens": 370127,
+      "prompt_tokens": 1890424,
+      "gpu_seconds": 3956.9,
+      "hit_max_new_tokens": 0,
+      "new_tokens_per_second": 93.5,
+      "mean_batch_size": 15.95
+    },
+    "wall_seconds": 3963.9
+  },
+  {
+    "date": "2026-11-30T15:27:38+00:00",
+    "git_commit": "f0eb2e93b46c0cbc46dbf4bc9ef08af25771910f",
+    "set": "test_unseen_b",
+    "variant": "naive_s1_c100",
+    "spec": "lora:runs/8b/lora/naive_s1/ckpt_100",
+    "model": {
+      "profile": "8b",
+      "chat_kwargs": {
+        "enable_thinking": false
+      },
+      "model_id": "Qwen/Qwen3-8B",
+      "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+      "dtype": "bfloat16",
+      "sampling": {
+        "temperature": 0.7,
+        "top_p": 0.8,
+        "top_k": 20,
+        "min_p": 0.0,
+        "max_new_tokens": 1024
+      },
+      "seed": 0,
+      "batched": true,
+      "max_batch": 16,
+      "torch": "2.15.0+cu132",
+      "transformers": "5.24.0",
+      "gpu": "NVIDIA GeForce RTX 3090",
+      "adapter": "runs/8b/lora/naive_s1/ckpt_100",
+      "adapter_scale": 1.0,
+      "steer": null
+    },
+    "generation": {
+      "calls": 4802,
+      "batches": 301,
+      "new_tokens": 376311,
+      "prompt_tokens": 1893416,
+      "gpu_seconds": 4254.5,
+      "hit_max_new_tokens": 4,
+      "new_tokens_per_second": 88.5,
+      "mean_batch_size": 15.95
+    },
+    "wall_seconds": 4261.2
+  },
+  {
+    "date": "2026-11-30T16:34:15+00:00",
+    "git_commit": "6431a84a937e9327243154415557f9b5d556b048",
+    "set": "test_unseen_b",
+    "variant": "discerning_s2_c100",
+    "spec": "lora:runs/8b/lora/discerning_s2/ckpt_100",
+    "model": {
+      "profile": "8b",
+      "chat_kwargs": {
+        "enable_thinking": false
+      },
+      "model_id": "Qwen/Qwen3-8B",
+      "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+      "dtype": "bfloat16",
+      "sampling": {
+        "temperature": 0.7,
+        "top_p": 0.8,
+        "top_k": 20,
+        "min_p": 0.0,
+        "max_new_tokens": 1024
+      },
+      "seed": 0,
+      "batched": true,
+      "max_batch": 16,
+      "torch": "2.15.0+cu132",
+      "transformers": "5.24.0",
+      "gpu": "NVIDIA GeForce RTX 3090",
+      "adapter": "runs/8b/lora/discerning_s2/ckpt_100",
+      "adapter_scale": 1.0,
+      "steer": null
+    },
+    "generation": {
+      "calls": 4802,
+      "batches": 301,
+      "new_tokens": 372862,
+      "prompt_tokens": 1892773,
+      "gpu_seconds": 3956.4,
+      "hit_max_new_tokens": 0,
+      "new_tokens_per_second": 94.2,
+      "mean_batch_size": 15.95
+    },
+    "wall_seconds": 3963.4
+  },
+  {
+    "date": "2026-11-30T17:40:31+00:00",
+    "git_commit": "bca7681bbf95c1db09b5a25f6350ef80e616cd7a",
+    "set": "test_unseen_b",
+    "variant": "naive_s2_c100",
+    "spec": "lora:runs/8b/lora/naive_s2/ckpt_100",
+    "model": {
+      "profile": "8b",
+      "chat_kwargs": {
+        "enable_thinking": false
+      },
+      "model_id": "Qwen/Qwen3-8B",
+      "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+      "dtype": "bfloat16",
+      "sampling": {
+        "temperature": 0.7,
+        "top_p": 0.8,
+        "top_k": 20,
+        "min_p": 0.0,
+        "max_new_tokens": 1024
+      },
+      "seed": 0,
+      "batched": true,
+      "max_batch": 16,
+      "torch": "2.15.0+cu132",
+      "transformers": "5.24.0",
+      "gpu": "NVIDIA GeForce RTX 3090",
+      "adapter": "runs/8b/lora/naive_s2/ckpt_100",
+      "adapter_scale": 1.0,
+      "steer": null
+    },
+    "generation": {
+      "calls": 4801,
+      "batches": 301,
+      "new_tokens": 370535,
+      "prompt_tokens": 1890667,
+      "gpu_seconds": 3937.7,
+      "hit_max_new_tokens": 1,
+      "new_tokens_per_second": 94.1,
+      "mean_batch_size": 15.95
+    },
+    "wall_seconds": 3944.6
+  }
+]

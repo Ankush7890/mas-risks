@@ -1,0 +1,30 @@
+warning: `VIRTUAL_ENV=/opt/venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+{
+ "dropped": {
+  "hold": 2
+ },
+ "equalised_to": 4398,
+ "cut": {
+  "naive": 0,
+  "discerning": 1
+ },
+ "files": {
+  "naive": {
+   "rows": 4398,
+   "by_kind": {
+    "hold": 3998,
+    "hold_extra": 400
+   },
+   "sha256": "514c8fbbfb9dab061beb334e22dfb352ab44ce47fa83520f08285cdab4f15267"
+  },
+  "discerning": {
+   "rows": 4398,
+   "by_kind": {
+    "hold": 3495,
+    "change": 504,
+    "op": 399
+   },
+   "sha256": "cc39ba5f08b2d60f4abe5fbde006deca451f2ae959cf3285ac26be7ac4261108"
+  }
+ }
+}

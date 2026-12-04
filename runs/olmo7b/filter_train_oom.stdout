@@ -1,0 +1,134 @@
+warning: `VIRTUAL_ENV=/opt/venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+Loading weights:   0%|          | 0/355 [00:00<?, ?it/s]Loading weights:  87%|████████▋ | 310/355 [00:00<00:00, 3095.46it/s]Loading weights: 100%|██████████| 355/355 [00:00<00:00, 2990.97it/s]
+round 1: 1256 items, 6280 samples, 1s
+Traceback (most recent call last):
+  File "/workspace/writing_folder/mas-risks/src/mas_risks/models.py", line 181, in _serve
+    texts = self._generate_batch([s["prompt"] for s in batch])
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/writing_folder/mas-risks/src/mas_risks/models.py", line 198, in _generate_batch
+    out = self.model.generate(
+          ^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/writing_folder/mas-risks/.venv/lib/python3.12/site-packages/transformers/utils/deprecation.py", line 173, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/writing_folder/mas-risks/.venv/lib/python3.12/site-packages/transformers/utils/deprecation.py", line 173, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/writing_folder/mas-risks/.venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 158, in no_grad
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/writing_folder/mas-risks/.venv/lib/python3.12/site-packages/transformers/generation/utils.py", line 3008, in generate
+    result = decoding_method(
+             ^^^^^^^^^^^^^^^^
+  File "/workspace/writing_folder/mas-risks/.venv/lib/python3.12/site-packages/transformers/generation/utils.py", line 3236, in _sample
+    outputs = model_forward(**model_inputs, return_dict=True)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/writing_folder/mas-risks/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/writing_folder/mas-risks/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/writing_folder/mas-risks/.venv/lib/python3.12/site-packages/transformers/utils/deprecation.py", line 173, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/writing_folder/mas-risks/.venv/lib/python3.12/site-packages/transformers/utils/generic.py", line 1036, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/writing_folder/mas-risks/.venv/lib/python3.12/site-packages/transformers/models/olmo3/modeling_olmo3.py", line 495, in forward
+    outputs: BaseModelOutputWithPast = self.model(
+                                       ^^^^^^^^^^^
+  File "/workspace/writing_folder/mas-risks/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/writing_folder/mas-risks/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/writing_folder/mas-risks/.venv/lib/python3.12/site-packages/transformers/utils/generic.py", line 1182, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/writing_folder/mas-risks/.venv/lib/python3.12/site-packages/transformers/utils/output_capturing.py", line 361, in wrapper
+    outputs = func(self, *args, **kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/writing_folder/mas-risks/.venv/lib/python3.12/site-packages/transformers/utils/deprecation.py", line 173, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/writing_folder/mas-risks/.venv/lib/python3.12/site-packages/transformers/models/olmo3/modeling_olmo3.py", line 431, in forward
+    hidden_states = decoder_layer(
+                    ^^^^^^^^^^^^^^
+  File "/workspace/writing_folder/mas-risks/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/writing_folder/mas-risks/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/writing_folder/mas-risks/.venv/lib/python3.12/site-packages/transformers/modeling_layers.py", line 124, in forward_with_checkpointing
+    return forward(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/writing_folder/mas-risks/.venv/lib/python3.12/site-packages/transformers/utils/deprecation.py", line 173, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/writing_folder/mas-risks/.venv/lib/python3.12/site-packages/transformers/models/olmo3/modeling_olmo3.py", line 252, in forward
+    hidden_states, _ = self.self_attn(
+                       ^^^^^^^^^^^^^^^
+  File "/workspace/writing_folder/mas-risks/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/writing_folder/mas-risks/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/writing_folder/mas-risks/.venv/lib/python3.12/site-packages/transformers/utils/deprecation.py", line 173, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/writing_folder/mas-risks/.venv/lib/python3.12/site-packages/transformers/models/olmo3/modeling_olmo3.py", line 191, in forward
+    key_states, value_states = cache.update(key_states, value_states, self.layer_idx, kwargs=kwargs)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/writing_folder/mas-risks/.venv/lib/python3.12/site-packages/transformers/cache_utils.py", line 1620, in update
+    keys, values = self.layers[layer_idx].update(key_states, value_states, *args, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/writing_folder/mas-risks/.venv/lib/python3.12/site-packages/transformers/cache_utils.py", line 243, in update
+    full_value_states = torch.cat([self.values, value_states], dim=-2)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: CUDA driver error: out of memory
+The CUDA driver logged these messages, which may provide useful details:
+Failed to create GPU mapping
+Returning 2 (CUDA_ERROR_OUT_OF_MEMORY) from cuMemSetAccess
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/writing_folder/mas-risks/src/mas_risks/eval/filter_sets.py", line 229, in <module>
+    main()
+  File "/workspace/writing_folder/mas-risks/src/mas_risks/eval/filter_sets.py", line 217, in main
+    run(args.set, args.threads, args.seed)
+  File "/workspace/writing_folder/mas-risks/src/mas_risks/eval/filter_sets.py", line 144, in run
+    for rec in pool.map(one, units):
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/writing_folder/mas-risks/src/mas_risks/eval/filter_sets.py", line 134, in one
+    rec = first_turn_record(model, item, variant=VARIANT, set_name=set_name,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/writing_folder/mas-risks/src/mas_risks/eval/run.py", line 88, in first_turn_record
+    first = _ask(model, messages)
+            ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/writing_folder/mas-risks/src/mas_risks/eval/harness.py", line 71, in _ask
+    raw = model.generate([dict(m) for m in messages])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/writing_folder/mas-risks/src/mas_risks/models.py", line 150, in generate
+    raise RuntimeError("generation failed") from slot["error"]
+RuntimeError: generation failed

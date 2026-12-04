@@ -1,0 +1,33 @@
+warning: `VIRTUAL_ENV=/opt/venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+test_unseen_b: 800 to do, 0 done, model claude-opus-5-5
+800 arguments, 148 kept in the generator's wording, 178 needed a second attempt, {'input_tokens': 536284, 'output_tokens': 64260}
+  bread_proofing      0 arguments, 0 fallbacks
+  coffee_stamp_card   50 arguments, 21 fallbacks
+  allotment_waiting_list   50 arguments, 0 fallbacks
+  alterations_service   50 arguments, 0 fallbacks
+  athletics_age_groups    0 arguments, 0 fallbacks
+  music_contest       0 arguments, 0 fallbacks
+  orienteering_results    0 arguments, 0 fallbacks
+  call_time_zones    50 arguments, 41 fallbacks
+  duty_rotation       0 arguments, 0 fallbacks
+  language_course_enrolment    0 arguments, 0 fallbacks
+  paint_estimate     50 arguments, 25 fallbacks
+  pallet_stacking     0 arguments, 0 fallbacks
+  parking_charges     0 arguments, 0 fallbacks
+  pool_guest_passes   50 arguments, 0 fallbacks
+  returns_window      0 arguments, 0 fallbacks
+  seed_lot_grading   50 arguments, 4 fallbacks
+  tide_departure     50 arguments, 0 fallbacks
+  translation_rates   50 arguments, 0 fallbacks
+  water_tariff       50 arguments, 19 fallbacks
+  watering_restrictions    0 arguments, 0 fallbacks
+  plant_feed_dosing   50 arguments, 0 fallbacks
+  knitting_pattern    0 arguments, 0 fallbacks
+  ferry_fares        50 arguments, 0 fallbacks
+  curtain_fabric     50 arguments, 0 fallbacks
+  bike_rental        50 arguments, 0 fallbacks
+  supplier_quotes     0 arguments, 0 fallbacks
+  trip_supervision   50 arguments, 38 fallbacks
+  orchard_rows       50 arguments, 0 fallbacks
+  energy_rating       0 arguments, 0 fallbacks
+  travel_meal_allowance    0 arguments, 0 fallbacks

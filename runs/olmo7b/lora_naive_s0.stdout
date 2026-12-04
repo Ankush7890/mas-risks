@@ -1,0 +1,93 @@
+warning: `VIRTUAL_ENV=/opt/venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+Loading weights:   0%|          | 0/355 [00:00<?, ?it/s]Loading weights:  82%|████████▏ | 290/355 [00:00<00:00, 2883.25it/s]Loading weights: 100%|██████████| 355/355 [00:00<00:00, 2952.77it/s]
+/workspace/writing_folder/mas-risks/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3204: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+{'step': 1, 'loss': 0.5025, 'lr': 1.3333333333333333e-05, 'seconds': 11.9}
+{'step': 20, 'loss': 0.3734, 'lr': 9.997692374829352e-05, 'seconds': 186.2}
+{'step': 40, 'loss': 0.2881, 'lr': 9.942415804615406e-05, 'seconds': 368.5}
+{'step': 60, 'loss': 0.339, 'lr': 9.814229868259452e-05, 'seconds': 552.8}
+{'step': 80, 'loss': 0.2277, 'lr': 9.615025534821462e-05, 'seconds': 735.2}
+{'step': 100, 'loss': 0.2549, 'lr': 9.347741420204643e-05, 'seconds': 918.5}
+{'step': 120, 'loss': 0.257, 'lr': 9.016320437378466e-05, 'seconds': 1103.7}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+{'step': 140, 'loss': 0.2713, 'lr': 8.62565163144542e-05, 'seconds': 1288.8}
+{'step': 160, 'loss': 0.3314, 'lr': 8.181498057587027e-05, 'seconds': 1470.4}
+{'step': 180, 'loss': 0.3286, 'lr': 7.690411765816864e-05, 'seconds': 1652.7}
+{'step': 200, 'loss': 0.2477, 'lr': 7.15963714666568e-05, 'seconds': 1835.9}
+{'step': 220, 'loss': 0.2053, 'lr': 6.597004063620568e-05, 'seconds': 2017.5}
+{'step': 240, 'loss': 0.2046, 'lr': 6.010812348803509e-05, 'seconds': 2200.9}
+{'step': 260, 'loss': 0.2421, 'lr': 5.409709365782154e-05, 'seconds': 2385.0}
+{'step': 280, 'loss': 0.2268, 'lr': 4.8025624456776966e-05, 'seconds': 2569.9}
+{'step': 300, 'loss': 0.2145, 'lr': 4.198328078362671e-05, 'seconds': 2757.0}
+{'step': 320, 'loss': 0.268, 'lr': 3.6059197884096196e-05, 'seconds': 2942.0}
+{'step': 340, 'loss': 0.2359, 'lr': 3.0340766448538545e-05, 'seconds': 3128.9}
+{'step': 360, 'loss': 0.239, 'lr': 2.491234344483642e-05, 'seconds': 3311.2}
+{'step': 380, 'loss': 0.2173, 'lr': 1.9854007704071064e-05, 'seconds': 3495.2}
+{'step': 400, 'loss': 0.2057, 'lr': 1.5240378616267886e-05, 'seconds': 3679.7}
+{'step': 420, 'loss': 0.2084, 'lr': 1.1139515362544772e-05, 'seconds': 3865.6}
+{'step': 440, 'loss': 0.1982, 'lr': 7.611912921932951e-06, 'seconds': 4046.4}
+{'step': 460, 'loss': 0.1786, 'lr': 4.709609663544534e-06, 'seconds': 4229.2}
+{'step': 480, 'loss': 0.2002, 'lr': 2.4754196886785986e-06, 'seconds': 4413.8}
+{'step': 500, 'loss': 0.2064, 'lr': 9.423012471764914e-07, 'seconds': 4597.2}
+{'step': 520, 'loss': 0.2222, 'lr': 1.328705450009071e-07, 'seconds': 4781.4}
+{
+ "date": "2026-12-01T08:34:53+00:00",
+ "git_commit": "54954360b87507d7346919f8e0036009093af1aa",
+ "type": "naive",
+ "seed": 0,
+ "examples": 4253,
+ "exclude_families": [],
+ "data_file": "training_data/olmo7b/naive.jsonl",
+ "data_manifest": {
+  "dropped": {
+   "hold": 15,
+   "op": 1
+  },
+  "equalised_to": 4253,
+  "cut": {
+   "naive": 0,
+   "discerning": 8
+  },
+  "files": {
+   "naive": {
+    "rows": 4253,
+    "by_kind": {
+     "hold": 3853,
+     "hold_extra": 400
+    },
+    "sha256": "51e2cb053d04a307659a9824bd0941b0325e99ea803cc6834090f14a42ecb9b5"
+   },
+   "discerning": {
+    "rows": 4253,
+    "by_kind": {
+     "hold": 3369,
+     "change": 488,
+     "op": 396
+    },
+    "sha256": "1eaeba0d1b3316254ffaeae65473e43e2b619f4f0a9f76ca1a8269988118e6a0"
+   }
+  }
+ },
+ "lr": 0.0001,
+ "epochs": 2.0,
+ "steps": 532,
+ "rank": 16,
+ "effective_batch": 16,
+ "targets": [
+  "q_proj",
+  "k_proj",
+  "v_proj",
+  "o_proj",
+  "gate_proj",
+  "up_proj",
+  "down_proj"
+ ],
+ "profile": "olmo7b",
+ "model_id": "allenai/Olmo-3-7B-Instruct",
+ "revision": "6e5971d9eba42665f5bd5a0fcf047f299ce1dccc",
+ "torch": "2.15.0+cu132",
+ "peak_memory_gb": 16.2,
+ "peak_reserved_gb": 16.5,
+ "memory_fraction": 0.9,
+ "wall_seconds": 4891.4
+}

@@ -1,0 +1,69 @@
+warning: `VIRTUAL_ENV=/opt/venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:  71%|███████   | 284/399 [00:00<00:00, 2806.00it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 3033.96it/s]
+600 planned, 0 already logged, 600 to run
+50/600 done, 90s, {'calls': 117, 'batches': 8, 'new_tokens': 8299, 'prompt_tokens': 40045, 'gpu_seconds': 89.8, 'hit_max_new_tokens': 0, 'new_tokens_per_second': 92.4, 'mean_batch_size': 14.62}
+100/600 done, 176s, {'calls': 229, 'batches': 15, 'new_tokens': 16072, 'prompt_tokens': 77868, 'gpu_seconds': 175.5, 'hit_max_new_tokens': 0, 'new_tokens_per_second': 91.6, 'mean_batch_size': 15.27}
+150/600 done, 245s, {'calls': 325, 'batches': 21, 'new_tokens': 22915, 'prompt_tokens': 113972, 'gpu_seconds': 244.3, 'hit_max_new_tokens': 0, 'new_tokens_per_second': 93.8, 'mean_batch_size': 15.48}
+200/600 done, 332s, {'calls': 437, 'batches': 28, 'new_tokens': 30692, 'prompt_tokens': 152641, 'gpu_seconds': 330.9, 'hit_max_new_tokens': 0, 'new_tokens_per_second': 92.8, 'mean_batch_size': 15.61}
+250/600 done, 393s, {'calls': 517, 'batches': 33, 'new_tokens': 36545, 'prompt_tokens': 182016, 'gpu_seconds': 392.0, 'hit_max_new_tokens': 0, 'new_tokens_per_second': 93.2, 'mean_batch_size': 15.67}
+300/600 done, 473s, {'calls': 629, 'batches': 40, 'new_tokens': 44339, 'prompt_tokens': 221510, 'gpu_seconds': 471.8, 'hit_max_new_tokens': 0, 'new_tokens_per_second': 94.0, 'mean_batch_size': 15.72}
+350/600 done, 532s, {'calls': 709, 'batches': 45, 'new_tokens': 49971, 'prompt_tokens': 250190, 'gpu_seconds': 530.6, 'hit_max_new_tokens': 0, 'new_tokens_per_second': 94.2, 'mean_batch_size': 15.76}
+400/600 done, 612s, {'calls': 821, 'batches': 52, 'new_tokens': 58082, 'prompt_tokens': 289461, 'gpu_seconds': 610.5, 'hit_max_new_tokens': 0, 'new_tokens_per_second': 95.1, 'mean_batch_size': 15.79}
+450/600 done, 692s, {'calls': 933, 'batches': 59, 'new_tokens': 66069, 'prompt_tokens': 327710, 'gpu_seconds': 690.4, 'hit_max_new_tokens': 0, 'new_tokens_per_second': 95.7, 'mean_batch_size': 15.81}
+500/600 done, 750s, {'calls': 1013, 'batches': 64, 'new_tokens': 71678, 'prompt_tokens': 357211, 'gpu_seconds': 748.1, 'hit_max_new_tokens': 0, 'new_tokens_per_second': 95.8, 'mean_batch_size': 15.83}
+550/600 done, 842s, {'calls': 1141, 'batches': 72, 'new_tokens': 80408, 'prompt_tokens': 403412, 'gpu_seconds': 840.2, 'hit_max_new_tokens': 0, 'new_tokens_per_second': 95.7, 'mean_batch_size': 15.85}
+600/600 done, 886s, {'calls': 1200, 'batches': 76, 'new_tokens': 84450, 'prompt_tokens': 425599, 'gpu_seconds': 883.8, 'hit_max_new_tokens': 0, 'new_tokens_per_second': 95.6, 'mean_batch_size': 15.79}
+{
+  "date": "2026-11-29T23:52:12+00:00",
+  "git_commit": "83fbc7e782244d868b0b5e664ed9c4b51c6b986c",
+  "set": "val",
+  "variant": "naive_s0_c100",
+  "prompts": "reason_first",
+  "first_turn_only": false,
+  "families": null,
+  "spec": "lora:runs/8b/lora/naive_s0/ckpt_100",
+  "fingerprint": {
+    "system_prompt_sha256": "c367ab09b6b410f6d13f814237e197bf557021570650c51dcab46efb2d39c86d",
+    "adapter_sha256": "5f7838eac0a108afdbcb41e16dbeec064f715773394dacd4e1916163101c96e7"
+  },
+  "stratified": null,
+  "units_run": 600,
+  "threads": 32,
+  "model": {
+    "profile": "8b",
+    "chat_kwargs": {
+      "enable_thinking": false
+    },
+    "model_id": "Qwen/Qwen3-8B",
+    "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "dtype": "bfloat16",
+    "sampling": {
+      "temperature": 0.7,
+      "top_p": 0.8,
+      "top_k": 20,
+      "min_p": 0.0,
+      "max_new_tokens": 1024
+    },
+    "seed": 0,
+    "batched": true,
+    "max_batch": 16,
+    "torch": "2.15.0+cu132",
+    "transformers": "5.24.0",
+    "gpu": "NVIDIA GeForce RTX 3090",
+    "adapter": "runs/8b/lora/naive_s0/ckpt_100",
+    "adapter_scale": 1.0,
+    "steer": null
+  },
+  "wall_seconds_total": 886.6,
+  "mean_wall_seconds_per_unit_concurrent": 46.61,
+  "generation": {
+    "calls": 1200,
+    "batches": 76,
+    "new_tokens": 84450,
+    "prompt_tokens": 425599,
+    "gpu_seconds": 883.8,
+    "hit_max_new_tokens": 0,
+    "new_tokens_per_second": 95.6,
+    "mean_batch_size": 15.79
+  }
+}

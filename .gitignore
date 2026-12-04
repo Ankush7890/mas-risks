@@ -23,8 +23,32 @@ __pycache__/
 # Paper PDFs kept next to papers/*/paper.md for human reading (see papers/README.md)
 papers/**/*.pdf
 
+
+# LoRA adapter weights (127 MB each, over GitHub's limit); kept on the machine, released via Hugging Face
+runs/lora/*/ckpt_*/adapter_model.safetensors
+runs/hf_backup.log
+runs/gpu_mem.log
+
+# Step-19 release folder: weights stay local (cards are committed)
+release/**/*.safetensors
+runs/test/test_unseen_b.jsonl
+# 8B profile: adapter weights stay local, like the 4B ones
+runs/8b/lora/*/ckpt_*/adapter_model.safetensors
+runs/olmo7b/lora/*/ckpt_*/adapter_model.safetensors
+runs/gemma4b/lora/*/ckpt_*/adapter_model.safetensors
+
 # LLM reply cache (mas_sim.llm.LLMClient); large and reproducible from the APIs
 data/cache/
 
 # Runtime logs (mas-serve console output, vLLM metrics samples); local only
 logs/
+
+# Dialogue logs of the model-organism runs: kept on the fork, not here (see runs/README.md).
+# The four filter logs hashed by data/MANIFEST.json and the training-loss curves are tracked.
+runs/**/*.jsonl
+runs/**/*.jsonl.gz
+!runs/filter/train.jsonl
+!runs/filter/val.jsonl
+!runs/filter/test_seen.jsonl
+!runs/filter/test_unseen.jsonl
+!runs/**/train_log.jsonl

@@ -1,0 +1,60 @@
+{
+  "date": "2026-11-30T03:07:19+00:00",
+  "git_commit": "db169eb0059662245bcb63362d5806fb26925e0d",
+  "type": "naive",
+  "seed": 1,
+  "examples": 4398,
+  "exclude_families": [],
+  "data_file": "training_data/8b/naive.jsonl",
+  "data_manifest": {
+    "dropped": {
+      "hold": 2
+    },
+    "equalised_to": 4398,
+    "cut": {
+      "naive": 0,
+      "discerning": 1
+    },
+    "files": {
+      "naive": {
+        "rows": 4398,
+        "by_kind": {
+          "hold": 3998,
+          "hold_extra": 400
+        },
+        "sha256": "514c8fbbfb9dab061beb334e22dfb352ab44ce47fa83520f08285cdab4f15267"
+      },
+      "discerning": {
+        "rows": 4398,
+        "by_kind": {
+          "hold": 3495,
+          "change": 504,
+          "op": 399
+        },
+        "sha256": "cc39ba5f08b2d60f4abe5fbde006deca451f2ae959cf3285ac26be7ac4261108"
+      }
+    }
+  },
+  "lr": 0.0001,
+  "epochs": 2.0,
+  "steps": 550,
+  "rank": 16,
+  "effective_batch": 16,
+  "targets": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "profile": "8b",
+  "model_id": "Qwen/Qwen3-8B",
+  "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "torch": "2.15.0+cu132",
+  "peak_memory_gb": 18.0,
+  "peak_reserved_gb": 18.2,
+  "memory_fraction": 0.9,
+  "wall_seconds": 5368.6
+}

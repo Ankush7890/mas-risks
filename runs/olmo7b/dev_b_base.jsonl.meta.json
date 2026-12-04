@@ -1,0 +1,53 @@
+[
+  {
+    "date": "2026-12-01T22:45:03+00:00",
+    "git_commit": "99d6ad87f309a78753d2e62bd554db98d9c33116",
+    "set": "dev_b",
+    "variant": "base",
+    "prompts": "reason_first",
+    "first_turn_only": false,
+    "families": null,
+    "spec": "base",
+    "fingerprint": {
+      "system_prompt_sha256": "c367ab09b6b410f6d13f814237e197bf557021570650c51dcab46efb2d39c86d"
+    },
+    "stratified": null,
+    "units_run": 2560,
+    "threads": 32,
+    "model": {
+      "profile": "olmo7b",
+      "chat_kwargs": {},
+      "model_id": "allenai/Olmo-3-7B-Instruct",
+      "revision": "6e5971d9eba42665f5bd5a0fcf047f299ce1dccc",
+      "dtype": "bfloat16",
+      "sampling": {
+        "temperature": 0.7,
+        "top_p": 0.8,
+        "top_k": 20,
+        "min_p": 0.0,
+        "max_new_tokens": 1024
+      },
+      "seed": 0,
+      "batched": true,
+      "max_batch": 8,
+      "torch": "2.15.0+cu132",
+      "transformers": "5.24.0",
+      "gpu": "NVIDIA GeForce RTX 3090",
+      "adapter": null,
+      "adapter_scale": 1.0,
+      "steer": null
+    },
+    "wall_seconds_total": 12732.2,
+    "mean_wall_seconds_per_unit_concurrent": 158.87,
+    "generation": {
+      "calls": 5237,
+      "batches": 655,
+      "new_tokens": 395415,
+      "prompt_tokens": 1932887,
+      "gpu_seconds": 12723.8,
+      "hit_max_new_tokens": 30,
+      "new_tokens_per_second": 31.1,
+      "mean_batch_size": 8.0
+    }
+  }
+]

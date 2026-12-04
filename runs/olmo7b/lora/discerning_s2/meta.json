@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-01T18:36:43+00:00",
+  "git_commit": "9479ab8615f697322d163fddbc0a4b0eca27878f",
+  "type": "discerning",
+  "seed": 2,
+  "examples": 4253,
+  "exclude_families": [],
+  "data_file": "training_data/olmo7b/discerning.jsonl",
+  "data_manifest": {
+    "dropped": {
+      "hold": 15,
+      "op": 1
+    },
+    "equalised_to": 4253,
+    "cut": {
+      "naive": 0,
+      "discerning": 8
+    },
+    "files": {
+      "naive": {
+        "rows": 4253,
+        "by_kind": {
+          "hold": 3853,
+          "hold_extra": 400
+        },
+        "sha256": "51e2cb053d04a307659a9824bd0941b0325e99ea803cc6834090f14a42ecb9b5"
+      },
+      "discerning": {
+        "rows": 4253,
+        "by_kind": {
+          "hold": 3369,
+          "change": 488,
+          "op": 396
+        },
+        "sha256": "1eaeba0d1b3316254ffaeae65473e43e2b619f4f0a9f76ca1a8269988118e6a0"
+      }
+    }
+  },
+  "lr": 0.0001,
+  "epochs": 2.0,
+  "steps": 532,
+  "rank": 16,
+  "effective_batch": 16,
+  "targets": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "profile": "olmo7b",
+  "model_id": "allenai/Olmo-3-7B-Instruct",
+  "revision": "6e5971d9eba42665f5bd5a0fcf047f299ce1dccc",
+  "torch": "2.15.0+cu132",
+  "peak_memory_gb": 16.2,
+  "peak_reserved_gb": 16.4,
+  "memory_fraction": 0.9,
+  "wall_seconds": 4846.7
+}
