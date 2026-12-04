@@ -1026,3 +1026,11 @@ Context: sections 29–32 and the files they name; Julian's SUMMARY files on ups
 - **Size:** the merged tree adds about 870 MB of files, the largest 73 MB (`runs/gemma4b/test/test_unseen_b.jsonl`). Raised in the note and the pull request as Julian's call.
 - **Note for Julian:** `convos/ankush/26-12-04_note_for_julian_simulations.md`: state and results of the organisms, how to load them, proposals for the next simulations (the content of sections 31–32), six questions. Recommendations are the agent's. [concluded, not ratified]
 - SUMMARY and README updated to the current state. README team list still says Julian's role is "assumed by elimination"; left as is, his to confirm.
+
+## 34. 26-12-04 (Claude Fable 5.2): dialogue logs removed from the merged branch
+
+OUTDATED in section 33: "run logs" are no longer part of the merge, the commit ids `27257db`, `111cb56`, `69b1962` are replaced, and the size is no longer about 870 MB.
+
+- The three commits after `a8d4cc7` were rebuilt with the same content minus every `runs/**/*.jsonl` and `.jsonl.gz` except `lora/*/train_log.jsonl` (50 files, about 740 MB), so the logs are not in the branch's history either; the branch was force-pushed. New ids: squash `15ee2d6`, merge of `upstream/main` `4927bb7`, note `4ca399a`. The logs remain on `origin/organisms_olmo_gemma` at `b289e0e`; a local tag `backup-with-logs` points at the old tip.
+- Restored in a following commit: `runs/filter/{train,val,test_seen,test_unseen}.jsonl` (24 MB), because `data/MANIFEST.json` hashes them and `tests/test_freeze.py::test_every_hashed_file_is_unchanged` failed without them [verified: 1 failed, then 251 passed, 1 skipped, 26-12-04]. The two filter logs in `data/MANIFEST_B.json` (`dev_b`, `test_unseen_b`) are not restored; no test checks that manifest, and `python -m mas_risks.freeze` on it will report them missing until they are fetched. [concluded]
+- Added `runs/README.md` (where the logs are, how to fetch one) and `.gitignore` rules so fetched logs are not committed. Tree size now about 157 MB of files, largest 14 MB [verified: `git ls-tree -r -l`].

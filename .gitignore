@@ -33,3 +33,13 @@ runs/gemma4b/lora/*/ckpt_*/adapter_model.safetensors
 
 # LLM reply cache (mas_sim.llm.LLMClient); large and reproducible from the APIs
 data/cache/
+
+# Dialogue logs of the model-organism runs: kept on the fork, not here (see runs/README.md).
+# The four filter logs hashed by data/MANIFEST.json and the training-loss curves are tracked.
+runs/**/*.jsonl
+runs/**/*.jsonl.gz
+!runs/filter/train.jsonl
+!runs/filter/val.jsonl
+!runs/filter/test_seen.jsonl
+!runs/filter/test_unseen.jsonl
+!runs/**/train_log.jsonl

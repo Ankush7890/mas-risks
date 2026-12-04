@@ -88,7 +88,7 @@ Qwen3-8B with thinking off as the simulation model (pliable base, clean naive co
 3. **Reserved content.** Future training data will keep out: hidden number rules and membership queries, grids with cell values and relayed reports, gauge readings with pass/fail thresholds, the three news stories. Add what is missing. The adapters that exist were trained before these experiments existed and on invented office documents only.
 4. The operator-channel wording for 3.3.
 5. **This merge changes shared files:** `pyproject.toml` now builds `mas_risks` next to your two packages; `uv.lock` is yours plus the `anthropic` package (a separate dependency group, used once to write pushback wordings). `src/mas_risks` and its tests are excluded from ruff and pyright for now, because the code was written to other settings and some generator files are frozen by a test; its tests run under `make test`. Say if you want it brought under `make check` before merging.
-6. **Size.** The merge adds about 870 MB of run logs and training data as files (largest file 73 MB). You raised log size as needing a policy. If you prefer, the logs can stay on Ankush's fork and the PR can carry code, documents and small result files only.
+6. **Size.** The dialogue logs of the runs (about 740 MB) are not in this merge; they stay on Ankush's fork (`runs/README.md` says where and how to fetch one). What remains is about 157 MB of files, mostly training data, the frozen eval sets and four filter logs that the freeze test checks, the largest 14 MB. Say if that is still too much.
 
 ## 5. Changed without you, for your information
 
