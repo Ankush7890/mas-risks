@@ -29,6 +29,13 @@ class ServeConfig(YamlModel):
     # headroom). Suggested concurrency (mas_sim's LLMClient max_concurrency) = vLLM's KV cache
     # tokens // this.
     tokens_per_request: int = Field(gt=0)
+    # vLLM --gpu-memory-utilization: share of the card vLLM may take (weights, activations, KV
+    # cache). 0.90 leaves room for other GPU users and vLLM's own estimate errors; raise it only
+    # where the KV cache is the bottleneck (e.g. a 32B model on a 48 GB card).
+    gpu_memory_utilization: float = Field(default=0.90, gt=0, le=1)
+    # vLLM --kv-cache-dtype: "auto" keeps the KV cache in the model dtype (bf16); "fp8" halves it
+    # per token, doubling the cache, at a small precision cost (unscaled e4m3: no calibration).
+    kv_cache_dtype: str = "auto"
     # Measured exceptions to that rule, by mas-vast machine config (e.g. {"48gb": 32}).
     max_connections_override: dict[str, int] = Field(default_factory=dict)
     checkpoints: dict[str, Checkpoint] = Field(min_length=1)

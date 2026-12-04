@@ -52,7 +52,7 @@ def test_script_args_in_serve_vllm_order() -> None:
     """serve_vllm.sh reads $1 model, $2 revision, $3 parser, $4 context length."""
     config = load_serve_config("qwen3-8b")
     _, ckpt = resolve_checkpoint(config, None)
-    assert serve_script_args(config, ckpt) == ["Qwen/Qwen3-8B", "main", "qwen3", "32768"]
+    assert serve_script_args(config, ckpt) == ["Qwen/Qwen3-8B", "main", "qwen3", "32768", "0.9", "auto"]
 
 
 def test_served_name() -> None:

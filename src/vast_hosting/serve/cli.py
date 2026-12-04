@@ -90,12 +90,15 @@ def log(message: str) -> None:
 
 
 def serve_script_args(config: ServeConfig, checkpoint: Checkpoint) -> list[str]:
-    """Arguments of scripts/vm/serve_vllm.sh: model, revision, reasoning parser, context length."""
+    """Arguments of scripts/vm/serve_vllm.sh: model, revision, reasoning parser, context length,
+    GPU memory share, KV-cache dtype (positional, in this order)."""
     return [
         checkpoint.model,
         checkpoint.revision,
         config.reasoning_parser,
         str(config.max_model_len),
+        str(config.gpu_memory_utilization),
+        config.kv_cache_dtype,
     ]
 
 

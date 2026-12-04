@@ -12,6 +12,7 @@ scratch/
 .env
 # Endpoint and API key of the current self-hosted model (mas-serve; src/vast_hosting)
 serve_session.env
+.claude/settings.local.json
 
 # Python
 .venv/
