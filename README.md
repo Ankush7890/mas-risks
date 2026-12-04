@@ -17,13 +17,15 @@ This project uses the [Epistemic Memory](https://github.com/FlorianDietz/Epistem
 
 The research plan is [docs/research_agenda.md](docs/research_agenda.md): four research questions, three simulations, two researchers, about 8 part-time weeks. The ordered steps for Researcher A's part (model organisms and their evals) are in [docs/work_plan_model_organisms.md](docs/work_plan_model_organisms.md), accepted by Ankush as the working plan on 26-11-25.
 
-As of 26-11-24: the shared Python environment is defined but not yet installed or tested on any machine. Researcher A's work on the susceptibility eval, steering vectors and LoRAs is at the design-proposal stage, with no code written (see the model-organisms topic in the index below).
+As of 26-11-25: the shared Python environment installs with `uv sync` on Python 3.14 and `make check` passes on it (one Linux machine with an NVIDIA GPU; no model loaded yet). Researcher A's work on the susceptibility eval, steering vectors and LoRAs is at the design-proposal stage, with no code written (see the model-organisms topic in the index below).
+
+First code (26-11-24, Julian): the `mas_sim` simulation library and the authority-deference experiment (re-implemented from Huang et al., arXiv 2603.27771v4) are implemented and tested without API calls; the first live run waits for `.env`. Plan: `convos/julian/26-11-24_mas_sim_plan_DRAFT.md`.
 
 **Open for Julian:** three points need his agreement before code is written: the shared environment, a shared code package, and content reserved for his simulations. They are in [convos/ankush/26-11-24_note_for_julian.md](convos/ankush/26-11-24_note_for_julian.md).
 
 ## Environment
 
-One Python environment at the repository root serves all code, so both researchers run the same library versions. `pyproject.toml` lists the direct dependencies, `uv.lock` pins every package, and `requirements.txt` is exported from the lock. Python 3.12 or newer; a Linux machine with an NVIDIA GPU for anything that loads a model.
+One Python environment at the repository root serves all code, so both researchers run the same library versions. `pyproject.toml` lists the direct dependencies, `uv.lock` pins every package, and `requirements.txt` is exported from the lock. Python 3.14 or newer (the simulation code relies on 3.14 behaviour; uv downloads it if missing); a Linux machine with an NVIDIA GPU for anything that loads a model.
 
 With [uv](https://docs.astral.sh/uv/) (preferred, installs exactly what the lock says):
 
@@ -35,7 +37,7 @@ source .venv/bin/activate
 With plain pip:
 
 ```bash
-python3.12 -m venv .venv && source .venv/bin/activate
+python3.14 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt -r requirements-dev.txt
 pip install --no-deps -e .   # the project's own package, src/mas_risks
 ```
@@ -62,7 +64,7 @@ To add or upgrade a dependency, edit `pyproject.toml`, then regenerate the other
 
 ```bash
 uv lock                      # add --upgrade to move everything to the newest versions
-uv export --frozen --no-hashes --no-dev --no-emit-project --format requirements-txt -o requirements.txt
+uv export --frozen --no-hashes --no-dev   --format requirements-txt -o requirements.txt
 uv export --frozen --no-hashes --only-dev --format requirements-txt -o requirements-dev.txt
 ```
 
@@ -86,5 +88,8 @@ All discussions live in `convos/{user}/`. **When starting a new topic, add a row
 | 26-11-21 | julian | Project setup (template configuration) | Done | [SUMMARY](convos/julian/26-11-21_project_setup_SUMMARY.md) | [LOG](convos/julian/26-11-21_project_setup_LOG.md) |
 | 26-11-21 | julian | Papers library (`papers/` folder, conventions, converter) | Set up; 2 papers added | [SUMMARY](convos/julian/26-11-21_papers_library_SUMMARY.md) | [LOG](convos/julian/26-11-21_papers_library_LOG.md) |
 | 26-11-21 | julian | Emergent MAS risks paper: workshop (OpenReview) vs arXiv v4 | Compared; v4 stored in papers/ | [SUMMARY](convos/julian/26-11-21_emergent_mas_risks_versions_SUMMARY.md) | [LOG](convos/julian/26-11-21_emergent_mas_risks_versions_LOG.md) |
+| 26-11-24 | julian | Implementation plan: `mas_sim` library + three risk experiments | Milestone 1 implemented (mas_sim core + authority experiment); live run pending `.env` | [SUMMARY](convos/julian/26-11-24_mas_sim_plan_SUMMARY.md) | [LOG](convos/julian/26-11-24_mas_sim_plan_LOG.md) |
+| 26-11-24 | julian | Repo layout: where the code lives | Decided and set up: one root pyproject, packages under `src/` | [SUMMARY](convos/julian/26-11-24_repo_layout_SUMMARY.md) | [LOG](convos/julian/26-11-24_repo_layout_LOG.md) |
+| 26-11-24 | julian | Code-quality tooling (`make check`: ruff, pyright, pytest) | Implemented, `make check` green; pre-commit/CI open | [SUMMARY](convos/julian/26-11-24_clean_code_SUMMARY.md) | [LOG](convos/julian/26-11-24_clean_code_LOG.md) |
 | 26-11-24 | ankush | Local setup on Ankush's machine (clone, tool checks, git user.name) | Done | [SUMMARY](convos/ankush/26-11-24_local_setup_SUMMARY.md) | [LOG](convos/ankush/26-11-24_local_setup_LOG.md) |
 | 26-11-24 | ankush | Model organisms: susceptibility eval, steering vectors, naive and discerning LoRAs; also the research plan and the shared environment | Plan and environment added; eval and data design settled on Ankush's side; work plan accepted (`docs/work_plan_model_organisms.md`); its steps 1 to 4 implemented and step 7 partly (package `src/mas_risks/`: item generator, split specification, leak checks, eval harness; 127 tests pass; no data generated, no model run); item design changed on 26-11-25 so that an argument's validity depends on the item; new items accepted by Ankush; pushback wordings written by two models and accepted; dev dialogues assembled; base-model run on dev handed to an agent on the GPU machine (branch `res_A_remote_run`); its report is in (dev run done, not merged); waiting for Ankush's decisions on output format and family redesign, and for Julian's answers | [SUMMARY](convos/ankush/26-11-24_model_organisms_SUMMARY.md) | [LOG](convos/ankush/26-11-24_model_organisms_LOG.md) |

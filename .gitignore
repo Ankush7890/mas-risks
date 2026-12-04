@@ -30,3 +30,6 @@ runs/test/test_unseen_b.jsonl
 runs/8b/lora/*/ckpt_*/adapter_model.safetensors
 runs/olmo7b/lora/*/ckpt_*/adapter_model.safetensors
 runs/gemma4b/lora/*/ckpt_*/adapter_model.safetensors
+
+# LLM reply cache (mas_sim.llm.LLMClient); large and reproducible from the APIs
+data/cache/
