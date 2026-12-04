@@ -121,6 +121,9 @@ def _sha256(path: Path) -> str:
 def hashed_files() -> list[Path]:
     tracked = subprocess.run(["git", "ls-files", "data"], cwd=REPO, capture_output=True,
                              text=True, check=True).stdout.split()
+    # data/results/ holds the simulation outputs (mas_sim, risk_experiments), not eval data:
+    # they change with every run and are not part of the freeze.
+    tracked = [p for p in tracked if not p.startswith("data/results/")]
     files = {REPO / p for p in tracked} | set((REPO / "data" / "sets").glob("*"))
     files |= set((REPO / "runs" / "filter").glob("*.jsonl"))
     files |= {REPO / "src/mas_risks/splits/split_spec.toml", REPO / "src/mas_risks/eval/prompts.py"}
