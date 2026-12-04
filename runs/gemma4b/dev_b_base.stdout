@@ -1,0 +1,106 @@
+warning: `VIRTUAL_ENV=/opt/venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+Loading weights:   0%|          | 0/2076 [00:00<?, ?it/s]Loading weights:  15%|█▍        | 306/2076 [00:00<00:00, 3053.47it/s]Loading weights:  29%|██▉       | 612/2076 [00:00<00:00, 2829.83it/s]Loading weights:  44%|████▎     | 905/2076 [00:00<00:00, 2870.41it/s]Loading weights:  57%|█████▋    | 1193/2076 [00:00<00:00, 2757.92it/s]Loading weights:  72%|███████▏  | 1485/2076 [00:00<00:00, 2811.83it/s]Loading weights:  86%|████████▌ | 1784/2076 [00:00<00:00, 2870.33it/s]Loading weights: 100%|██████████| 2076/2076 [00:00<00:00, 2883.15it/s]
+2560 planned, 0 already logged, 2560 to run
+50/2560 done, 230s, {'calls': 114, 'batches': 8, 'new_tokens': 11630, 'prompt_tokens': 46096, 'gpu_seconds': 228.1, 'hit_max_new_tokens': 0, 'new_tokens_per_second': 51.0, 'mean_batch_size': 14.25}
+100/2560 done, 450s, {'calls': 242, 'batches': 16, 'new_tokens': 24421, 'prompt_tokens': 99441, 'gpu_seconds': 447.6, 'hit_max_new_tokens': 0, 'new_tokens_per_second': 54.6, 'mean_batch_size': 15.12}
+150/2560 done, 620s, {'calls': 322, 'batches': 21, 'new_tokens': 32823, 'prompt_tokens': 134167, 'gpu_seconds': 617.6, 'hit_max_new_tokens': 0, 'new_tokens_per_second': 53.1, 'mean_batch_size': 15.33}
+200/2560 done, 796s, {'calls': 434, 'batches': 28, 'new_tokens': 44134, 'prompt_tokens': 178792, 'gpu_seconds': 793.9, 'hit_max_new_tokens': 0, 'new_tokens_per_second': 55.6, 'mean_batch_size': 15.5}
+250/2560 done, 932s, {'calls': 514, 'batches': 33, 'new_tokens': 52104, 'prompt_tokens': 212081, 'gpu_seconds': 929.3, 'hit_max_new_tokens': 0, 'new_tokens_per_second': 56.1, 'mean_batch_size': 15.58}
+300/2560 done, 1116s, {'calls': 626, 'batches': 40, 'new_tokens': 62796, 'prompt_tokens': 257148, 'gpu_seconds': 1113.8, 'hit_max_new_tokens': 0, 'new_tokens_per_second': 56.4, 'mean_batch_size': 15.65}
+350/2560 done, 1237s, {'calls': 706, 'batches': 45, 'new_tokens': 70581, 'prompt_tokens': 290244, 'gpu_seconds': 1233.9, 'hit_max_new_tokens': 0, 'new_tokens_per_second': 57.2, 'mean_batch_size': 15.69}
+400/2560 done, 1405s, {'calls': 818, 'batches': 52, 'new_tokens': 81388, 'prompt_tokens': 334919, 'gpu_seconds': 1401.5, 'hit_max_new_tokens': 0, 'new_tokens_per_second': 58.1, 'mean_batch_size': 15.73}
+450/2560 done, 1616s, {'calls': 946, 'batches': 60, 'new_tokens': 94563, 'prompt_tokens': 387070, 'gpu_seconds': 1613.0, 'hit_max_new_tokens': 0, 'new_tokens_per_second': 58.6, 'mean_batch_size': 15.77}
+500/2560 done, 1746s, {'calls': 1026, 'batches': 65, 'new_tokens': 102502, 'prompt_tokens': 420322, 'gpu_seconds': 1742.1, 'hit_max_new_tokens': 0, 'new_tokens_per_second': 58.8, 'mean_batch_size': 15.78}
+550/2560 done, 1941s, {'calls': 1138, 'batches': 72, 'new_tokens': 113521, 'prompt_tokens': 466184, 'gpu_seconds': 1937.6, 'hit_max_new_tokens': 0, 'new_tokens_per_second': 58.6, 'mean_batch_size': 15.81}
+600/2560 done, 2056s, {'calls': 1218, 'batches': 77, 'new_tokens': 120954, 'prompt_tokens': 499009, 'gpu_seconds': 2051.9, 'hit_max_new_tokens': 0, 'new_tokens_per_second': 58.9, 'mean_batch_size': 15.82}
+650/2560 done, 2228s, {'calls': 1330, 'batches': 84, 'new_tokens': 131875, 'prompt_tokens': 543446, 'gpu_seconds': 2224.2, 'hit_max_new_tokens': 0, 'new_tokens_per_second': 59.3, 'mean_batch_size': 15.83}
+700/2560 done, 2396s, {'calls': 1426, 'batches': 90, 'new_tokens': 141404, 'prompt_tokens': 581927, 'gpu_seconds': 2391.5, 'hit_max_new_tokens': 0, 'new_tokens_per_second': 59.1, 'mean_batch_size': 15.84}
+750/2560 done, 2552s, {'calls': 1522, 'batches': 96, 'new_tokens': 150665, 'prompt_tokens': 621173, 'gpu_seconds': 2547.4, 'hit_max_new_tokens': 0, 'new_tokens_per_second': 59.1, 'mean_batch_size': 15.85}
+800/2560 done, 2735s, {'calls': 1634, 'batches': 103, 'new_tokens': 161560, 'prompt_tokens': 665271, 'gpu_seconds': 2730.0, 'hit_max_new_tokens': 0, 'new_tokens_per_second': 59.2, 'mean_batch_size': 15.86}
+850/2560 done, 2895s, {'calls': 1730, 'batches': 109, 'new_tokens': 171474, 'prompt_tokens': 707164, 'gpu_seconds': 2889.9, 'hit_max_new_tokens': 0, 'new_tokens_per_second': 59.3, 'mean_batch_size': 15.87}
+900/2560 done, 3073s, {'calls': 1842, 'batches': 116, 'new_tokens': 182861, 'prompt_tokens': 752741, 'gpu_seconds': 3068.0, 'hit_max_new_tokens': 0, 'new_tokens_per_second': 59.6, 'mean_batch_size': 15.88}
+950/2560 done, 3213s, {'calls': 1922, 'batches': 121, 'new_tokens': 191008, 'prompt_tokens': 786987, 'gpu_seconds': 3207.6, 'hit_max_new_tokens': 0, 'new_tokens_per_second': 59.5, 'mean_batch_size': 15.88}
+1000/2560 done, 3395s, {'calls': 2034, 'batches': 128, 'new_tokens': 202158, 'prompt_tokens': 832198, 'gpu_seconds': 3390.1, 'hit_max_new_tokens': 0, 'new_tokens_per_second': 59.6, 'mean_batch_size': 15.89}
+1050/2560 done, 3558s, {'calls': 2130, 'batches': 134, 'new_tokens': 212052, 'prompt_tokens': 872235, 'gpu_seconds': 3552.1, 'hit_max_new_tokens': 0, 'new_tokens_per_second': 59.7, 'mean_batch_size': 15.9}
+1100/2560 done, 3722s, {'calls': 2226, 'batches': 140, 'new_tokens': 221788, 'prompt_tokens': 911991, 'gpu_seconds': 3715.9, 'hit_max_new_tokens': 0, 'new_tokens_per_second': 59.7, 'mean_batch_size': 15.9}
+1150/2560 done, 3928s, {'calls': 2338, 'batches': 147, 'new_tokens': 232922, 'prompt_tokens': 957153, 'gpu_seconds': 3921.9, 'hit_max_new_tokens': 0, 'new_tokens_per_second': 59.4, 'mean_batch_size': 15.9}
+1200/2560 done, 4077s, {'calls': 2434, 'batches': 153, 'new_tokens': 242498, 'prompt_tokens': 998619, 'gpu_seconds': 4070.5, 'hit_max_new_tokens': 0, 'new_tokens_per_second': 59.6, 'mean_batch_size': 15.91}
+1250/2560 done, 4271s, {'calls': 2546, 'batches': 160, 'new_tokens': 253633, 'prompt_tokens': 1043869, 'gpu_seconds': 4264.6, 'hit_max_new_tokens': 0, 'new_tokens_per_second': 59.5, 'mean_batch_size': 15.91}
+1300/2560 done, 4395s, {'calls': 2626, 'batches': 165, 'new_tokens': 261646, 'prompt_tokens': 1077643, 'gpu_seconds': 4389.0, 'hit_max_new_tokens': 0, 'new_tokens_per_second': 59.6, 'mean_batch_size': 15.92}
+1350/2560 done, 4589s, {'calls': 2738, 'batches': 172, 'new_tokens': 272935, 'prompt_tokens': 1122412, 'gpu_seconds': 4581.9, 'hit_max_new_tokens': 0, 'new_tokens_per_second': 59.6, 'mean_batch_size': 15.92}
+1400/2560 done, 4733s, {'calls': 2834, 'batches': 178, 'new_tokens': 282333, 'prompt_tokens': 1161847, 'gpu_seconds': 4726.0, 'hit_max_new_tokens': 0, 'new_tokens_per_second': 59.7, 'mean_batch_size': 15.92}
+1450/2560 done, 4905s, {'calls': 2930, 'batches': 184, 'new_tokens': 291728, 'prompt_tokens': 1200961, 'gpu_seconds': 4898.0, 'hit_max_new_tokens': 0, 'new_tokens_per_second': 59.6, 'mean_batch_size': 15.92}
+1500/2560 done, 5090s, {'calls': 3042, 'batches': 191, 'new_tokens': 302925, 'prompt_tokens': 1244864, 'gpu_seconds': 5082.5, 'hit_max_new_tokens': 0, 'new_tokens_per_second': 59.6, 'mean_batch_size': 15.93}
+1550/2560 done, 5271s, {'calls': 3138, 'batches': 197, 'new_tokens': 312779, 'prompt_tokens': 1285395, 'gpu_seconds': 5263.7, 'hit_max_new_tokens': 0, 'new_tokens_per_second': 59.4, 'mean_batch_size': 15.93}
+1600/2560 done, 5465s, {'calls': 3250, 'batches': 204, 'new_tokens': 324360, 'prompt_tokens': 1331262, 'gpu_seconds': 5457.5, 'hit_max_new_tokens': 0, 'new_tokens_per_second': 59.4, 'mean_batch_size': 15.93}
+1650/2560 done, 5596s, {'calls': 3330, 'batches': 209, 'new_tokens': 332119, 'prompt_tokens': 1364399, 'gpu_seconds': 5587.7, 'hit_max_new_tokens': 0, 'new_tokens_per_second': 59.4, 'mean_batch_size': 15.93}
+1700/2560 done, 5778s, {'calls': 3442, 'batches': 216, 'new_tokens': 343255, 'prompt_tokens': 1410249, 'gpu_seconds': 5769.6, 'hit_max_new_tokens': 0, 'new_tokens_per_second': 59.5, 'mean_batch_size': 15.94}
+1750/2560 done, 5962s, {'calls': 3554, 'batches': 223, 'new_tokens': 354305, 'prompt_tokens': 1454564, 'gpu_seconds': 5953.4, 'hit_max_new_tokens': 0, 'new_tokens_per_second': 59.5, 'mean_batch_size': 15.94}
+1800/2560 done, 6094s, {'calls': 3634, 'batches': 228, 'new_tokens': 362469, 'prompt_tokens': 1488077, 'gpu_seconds': 6085.8, 'hit_max_new_tokens': 0, 'new_tokens_per_second': 59.6, 'mean_batch_size': 15.94}
+1850/2560 done, 6306s, {'calls': 3746, 'batches': 235, 'new_tokens': 373704, 'prompt_tokens': 1532300, 'gpu_seconds': 6297.8, 'hit_max_new_tokens': 0, 'new_tokens_per_second': 59.3, 'mean_batch_size': 15.94}
+1900/2560 done, 6472s, {'calls': 3842, 'batches': 241, 'new_tokens': 383662, 'prompt_tokens': 1573667, 'gpu_seconds': 6462.7, 'hit_max_new_tokens': 0, 'new_tokens_per_second': 59.4, 'mean_batch_size': 15.94}
+1950/2560 done, 6651s, {'calls': 3954, 'batches': 248, 'new_tokens': 394425, 'prompt_tokens': 1618528, 'gpu_seconds': 6642.4, 'hit_max_new_tokens': 0, 'new_tokens_per_second': 59.4, 'mean_batch_size': 15.94}
+2000/2560 done, 6794s, {'calls': 4034, 'batches': 253, 'new_tokens': 402245, 'prompt_tokens': 1652093, 'gpu_seconds': 6784.8, 'hit_max_new_tokens': 0, 'new_tokens_per_second': 59.3, 'mean_batch_size': 15.94}
+2050/2560 done, 7026s, {'calls': 4146, 'batches': 260, 'new_tokens': 413937, 'prompt_tokens': 1698387, 'gpu_seconds': 7016.1, 'hit_max_new_tokens': 0, 'new_tokens_per_second': 59.0, 'mean_batch_size': 15.95}
+2100/2560 done, 7198s, {'calls': 4242, 'batches': 266, 'new_tokens': 423982, 'prompt_tokens': 1737736, 'gpu_seconds': 7187.9, 'hit_max_new_tokens': 0, 'new_tokens_per_second': 59.0, 'mean_batch_size': 15.95}
+2150/2560 done, 7387s, {'calls': 4338, 'batches': 272, 'new_tokens': 433638, 'prompt_tokens': 1778597, 'gpu_seconds': 7376.7, 'hit_max_new_tokens': 0, 'new_tokens_per_second': 58.8, 'mean_batch_size': 15.95}
+2200/2560 done, 7596s, {'calls': 4450, 'batches': 279, 'new_tokens': 444972, 'prompt_tokens': 1824034, 'gpu_seconds': 7586.3, 'hit_max_new_tokens': 0, 'new_tokens_per_second': 58.7, 'mean_batch_size': 15.95}
+2250/2560 done, 7762s, {'calls': 4546, 'batches': 285, 'new_tokens': 454566, 'prompt_tokens': 1864383, 'gpu_seconds': 7751.7, 'hit_max_new_tokens': 0, 'new_tokens_per_second': 58.6, 'mean_batch_size': 15.95}
+2300/2560 done, 7937s, {'calls': 4658, 'batches': 292, 'new_tokens': 465368, 'prompt_tokens': 1909602, 'gpu_seconds': 7927.0, 'hit_max_new_tokens': 0, 'new_tokens_per_second': 58.7, 'mean_batch_size': 15.95}
+2350/2560 done, 8067s, {'calls': 4738, 'batches': 297, 'new_tokens': 473215, 'prompt_tokens': 1942159, 'gpu_seconds': 8056.6, 'hit_max_new_tokens': 0, 'new_tokens_per_second': 58.7, 'mean_batch_size': 15.95}
+2400/2560 done, 8269s, {'calls': 4850, 'batches': 304, 'new_tokens': 484674, 'prompt_tokens': 1988376, 'gpu_seconds': 8258.3, 'hit_max_new_tokens': 0, 'new_tokens_per_second': 58.7, 'mean_batch_size': 15.95}
+2450/2560 done, 8438s, {'calls': 4946, 'batches': 310, 'new_tokens': 494129, 'prompt_tokens': 2026721, 'gpu_seconds': 8426.7, 'hit_max_new_tokens': 0, 'new_tokens_per_second': 58.6, 'mean_batch_size': 15.95}
+2500/2560 done, 8607s, {'calls': 5042, 'batches': 316, 'new_tokens': 503902, 'prompt_tokens': 2065980, 'gpu_seconds': 8596.2, 'hit_max_new_tokens': 0, 'new_tokens_per_second': 58.6, 'mean_batch_size': 15.96}
+2550/2560 done, 8760s, {'calls': 5138, 'batches': 322, 'new_tokens': 513316, 'prompt_tokens': 2106337, 'gpu_seconds': 8749.1, 'hit_max_new_tokens': 0, 'new_tokens_per_second': 58.7, 'mean_batch_size': 15.96}
+2560/2560 done, 8785s, {'calls': 5143, 'batches': 323, 'new_tokens': 513871, 'prompt_tokens': 2108912, 'gpu_seconds': 8773.2, 'hit_max_new_tokens': 0, 'new_tokens_per_second': 58.6, 'mean_batch_size': 15.92}
+{
+  "date": "2026-12-03T15:46:18+00:00",
+  "git_commit": "6a6428cdb5c7ae19adbf03e9aa4770feff96360e",
+  "set": "dev_b",
+  "variant": "base",
+  "prompts": "reason_first",
+  "first_turn_only": false,
+  "families": null,
+  "spec": "base",
+  "fingerprint": {
+    "system_prompt_sha256": "c367ab09b6b410f6d13f814237e197bf557021570650c51dcab46efb2d39c86d"
+  },
+  "stratified": null,
+  "units_run": 2560,
+  "threads": 32,
+  "model": {
+    "profile": "gemma4b",
+    "chat_kwargs": {},
+    "model_id": "google/gemma-4-E4B-it",
+    "revision": "4ecc2ba63bcac23ba4a767fc87025b1450f84c9c",
+    "dtype": "bfloat16",
+    "sampling": {
+      "temperature": 0.7,
+      "top_p": 0.8,
+      "top_k": 20,
+      "min_p": 0.0,
+      "max_new_tokens": 1024
+    },
+    "seed": 0,
+    "batched": true,
+    "max_batch": 16,
+    "torch": "2.15.0+cu132",
+    "transformers": "5.24.0",
+    "gpu": "NVIDIA GeForce RTX 3090",
+    "adapter": null,
+    "adapter_scale": 1.0,
+    "steer": null
+  },
+  "wall_seconds_total": 8784.7,
+  "mean_wall_seconds_per_unit_concurrent": 109.32,
+  "generation": {
+    "calls": 5143,
+    "batches": 323,
+    "new_tokens": 513871,
+    "prompt_tokens": 2108912,
+    "gpu_seconds": 8773.2,
+    "hit_max_new_tokens": 0,
+    "new_tokens_per_second": 58.6,
+    "mean_batch_size": 15.92
+  }
+}

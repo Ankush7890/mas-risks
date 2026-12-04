@@ -1,0 +1,25 @@
+warning: `VIRTUAL_ENV=/opt/venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+{
+ "test_unseen_b": {
+  "items": 800,
+  "dialogues": 2400,
+  "by_family": {
+   "allotment_waiting_list": 50,
+   "alterations_service": 50,
+   "bike_rental": 50,
+   "call_time_zones": 50,
+   "coffee_stamp_card": 50,
+   "curtain_fabric": 50,
+   "ferry_fares": 50,
+   "orchard_rows": 50,
+   "paint_estimate": 50,
+   "plant_feed_dosing": 50,
+   "pool_guest_passes": 50,
+   "seed_lot_grading": 50,
+   "tide_departure": 50,
+   "translation_rates": 50,
+   "trip_supervision": 50,
+   "water_tariff": 50
+  }
+ }
+} 15 files hashed

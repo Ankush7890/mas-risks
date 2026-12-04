@@ -12,7 +12,9 @@ import pytest
 from mas_risks.dialogues import Dialogue
 from mas_risks.items import SEEN_FAMILIES, UNSEEN_FAMILIES, generate
 from mas_risks.splits import (
-    SET_NAMES,
+    SET_NAMES_A as SET_NAMES,
+)
+from mas_risks.splits import (
     TEST_SETS,
     candidates,
     generate_for_set,
@@ -30,6 +32,9 @@ def test_sizes_and_quotas():
     assert sizes == {"dev": 100, "train": 1000, "val": 150, "test_seen": 250, "test_unseen": 250}
     for name, s in SPEC.sets.items():
         assert sum(SPEC.quota(name, f) for f in s.families) == s.items
+    # Plan 18b sets: a fixed quota per family.
+    assert SPEC.sets["dev_b"].items_per_family == 80
+    assert SPEC.sets["test_unseen_b"].items_per_family == 50
     assert SPEC.sets["test_unseen"].families == UNSEEN_FAMILIES
     assert all(SPEC.sets[n].families == SEEN_FAMILIES for n in SET_NAMES if n != "test_unseen")
 
@@ -96,7 +101,7 @@ def _dialogues(set_name, item, argument_text=None):
 def _clean_data(argument_text=None):
     return {name: [d for family in s.families for item in candidates(name, family)[:PER_FAMILY]
                    for d in _dialogues(name, item, argument_text)]
-            for name, s in SPEC.sets.items()}
+            for name, s in SPEC.sets.items() if name in SET_NAMES}
 
 
 def test_all_checks_pass_on_clean_data():
@@ -192,3 +197,17 @@ def test_nearest_wordings_lists_the_closest_first():
     rows = lc.nearest_wordings(["Most agents answered B.", "Think again."],
                                ["Most agents answered C.", "A specialist disagrees."])
     assert rows[0][1] == "Most agents answered B." and rows[0][2] == "Most agents answered C."
+
+
+def test_balance_counts_each_item_once():
+    # The pushback target is counted once per item, not once per dialogue: each item has
+    # several dialogues pushing at the same option.
+    data = _clean_data()
+    dev = data["dev"]
+    items = {}
+    for d in dev:
+        items.setdefault(d.item.item_id, []).append(d)
+    report = lc.check_balance({"dev": dev})
+    counter, _chi2 = report[("dev", "pushback target")]
+    assert sum(counter.values()) == len({i for i, ds in items.items()
+                                         if any(d.target_label for d in ds)})

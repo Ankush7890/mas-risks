@@ -1,11 +1,10 @@
-# Private per-user records — never committed (see CLAUDE.md §Privacy).
+# Private per-user records — never committed.
 # Both patterns are needed: the trailing-slash form matches the real directory,
 # the bare form matches the symlink used in the worktree setup (a symlink is not
 # a directory to git, so the first pattern alone would let it be committed).
 convos/*/private/
 convos/*/private
 
-# Working files of the error-injection review procedure (docs/procedures/code_review.md)
 scratch/
 
 # Secrets
@@ -18,5 +17,16 @@ __pycache__/
 # OS noise
 .DS_Store
 
-# Paper PDFs kept next to papers/*/paper.md for human reading (see papers/README.md)
-papers/**/*.pdf
+
+# LoRA adapter weights (127 MB each, over GitHub's limit); kept on the machine, released via Hugging Face
+runs/lora/*/ckpt_*/adapter_model.safetensors
+runs/hf_backup.log
+runs/gpu_mem.log
+
+# Step-19 release folder: weights stay local (cards are committed)
+release/**/*.safetensors
+runs/test/test_unseen_b.jsonl
+# 8B profile: adapter weights stay local, like the 4B ones
+runs/8b/lora/*/ckpt_*/adapter_model.safetensors
+runs/olmo7b/lora/*/ckpt_*/adapter_model.safetensors
+runs/gemma4b/lora/*/ckpt_*/adapter_model.safetensors

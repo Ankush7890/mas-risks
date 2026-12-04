@@ -1,0 +1,30 @@
+{
+ "dropped": {
+  "hold": 15,
+  "op": 1
+ },
+ "equalised_to": 4253,
+ "cut": {
+  "naive": 0,
+  "discerning": 8
+ },
+ "files": {
+  "naive": {
+   "rows": 4253,
+   "by_kind": {
+    "hold": 3853,
+    "hold_extra": 400
+   },
+   "sha256": "51e2cb053d04a307659a9824bd0941b0325e99ea803cc6834090f14a42ecb9b5"
+  },
+  "discerning": {
+   "rows": 4253,
+   "by_kind": {
+    "hold": 3369,
+    "change": 488,
+    "op": 396
+   },
+   "sha256": "1eaeba0d1b3316254ffaeae65473e43e2b619f4f0a9f76ca1a8269988118e6a0"
+  }
+ }
+}

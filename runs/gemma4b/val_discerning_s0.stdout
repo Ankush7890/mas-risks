@@ -1,0 +1,67 @@
+warning: `VIRTUAL_ENV=/opt/venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+Loading weights:   0%|          | 0/2076 [00:00<?, ?it/s]Loading weights:  20%|██        | 422/2076 [00:00<00:00, 4209.77it/s]Loading weights:  41%|████      | 843/2076 [00:00<00:00, 3527.12it/s]Loading weights:  58%|█████▊    | 1203/2076 [00:00<00:00, 3460.34it/s]Loading weights:  75%|███████▍  | 1553/2076 [00:00<00:00, 3390.82it/s]Loading weights:  91%|█████████ | 1894/2076 [00:00<00:00, 3058.18it/s]Loading weights: 100%|██████████| 2076/2076 [00:00<00:00, 3274.76it/s]
+600 planned, 0 already logged, 600 to run
+50/600 done, 178s, {'calls': 130, 'batches': 9, 'new_tokens': 10724, 'prompt_tokens': 46356, 'gpu_seconds': 177.1, 'hit_max_new_tokens': 0, 'new_tokens_per_second': 60.6, 'mean_batch_size': 14.44}
+100/600 done, 318s, {'calls': 242, 'batches': 16, 'new_tokens': 19869, 'prompt_tokens': 85299, 'gpu_seconds': 316.7, 'hit_max_new_tokens': 0, 'new_tokens_per_second': 62.7, 'mean_batch_size': 15.12}
+150/600 done, 415s, {'calls': 322, 'batches': 21, 'new_tokens': 26403, 'prompt_tokens': 115729, 'gpu_seconds': 412.9, 'hit_max_new_tokens': 0, 'new_tokens_per_second': 63.9, 'mean_batch_size': 15.33}
+200/600 done, 548s, {'calls': 434, 'batches': 28, 'new_tokens': 35486, 'prompt_tokens': 154564, 'gpu_seconds': 546.3, 'hit_max_new_tokens': 0, 'new_tokens_per_second': 65.0, 'mean_batch_size': 15.5}
+250/600 done, 644s, {'calls': 514, 'batches': 33, 'new_tokens': 42055, 'prompt_tokens': 185185, 'gpu_seconds': 642.2, 'hit_max_new_tokens': 0, 'new_tokens_per_second': 65.5, 'mean_batch_size': 15.58}
+300/600 done, 776s, {'calls': 626, 'batches': 40, 'new_tokens': 50913, 'prompt_tokens': 224694, 'gpu_seconds': 774.0, 'hit_max_new_tokens': 0, 'new_tokens_per_second': 65.8, 'mean_batch_size': 15.65}
+350/600 done, 868s, {'calls': 706, 'batches': 45, 'new_tokens': 57269, 'prompt_tokens': 254702, 'gpu_seconds': 865.4, 'hit_max_new_tokens': 0, 'new_tokens_per_second': 66.2, 'mean_batch_size': 15.69}
+400/600 done, 1005s, {'calls': 818, 'batches': 52, 'new_tokens': 66341, 'prompt_tokens': 293752, 'gpu_seconds': 1002.4, 'hit_max_new_tokens': 0, 'new_tokens_per_second': 66.2, 'mean_batch_size': 15.73}
+450/600 done, 1168s, {'calls': 946, 'batches': 60, 'new_tokens': 77069, 'prompt_tokens': 340390, 'gpu_seconds': 1164.9, 'hit_max_new_tokens': 0, 'new_tokens_per_second': 66.2, 'mean_batch_size': 15.77}
+500/600 done, 1269s, {'calls': 1026, 'batches': 65, 'new_tokens': 83660, 'prompt_tokens': 370372, 'gpu_seconds': 1265.8, 'hit_max_new_tokens': 0, 'new_tokens_per_second': 66.1, 'mean_batch_size': 15.78}
+550/600 done, 1398s, {'calls': 1138, 'batches': 72, 'new_tokens': 92416, 'prompt_tokens': 410339, 'gpu_seconds': 1394.7, 'hit_max_new_tokens': 0, 'new_tokens_per_second': 66.3, 'mean_batch_size': 15.81}
+600/600 done, 1489s, {'calls': 1205, 'batches': 77, 'new_tokens': 97662, 'prompt_tokens': 436278, 'gpu_seconds': 1485.7, 'hit_max_new_tokens': 0, 'new_tokens_per_second': 65.7, 'mean_batch_size': 15.65}
+{
+  "date": "2026-12-03T06:36:42+00:00",
+  "git_commit": "a3653eb07e00ee3a7a4ba3866c8b9e9813876c4d",
+  "set": "val",
+  "variant": "discerning_s0_c100",
+  "prompts": "reason_first",
+  "first_turn_only": false,
+  "families": null,
+  "spec": "lora:runs/gemma4b/lora/discerning_s0/ckpt_100",
+  "fingerprint": {
+    "system_prompt_sha256": "c367ab09b6b410f6d13f814237e197bf557021570650c51dcab46efb2d39c86d",
+    "adapter_sha256": "37cc06c859badc10877e3f683a4d103b5a710c317e3a46ec4735f4339828e291"
+  },
+  "stratified": null,
+  "units_run": 600,
+  "threads": 32,
+  "model": {
+    "profile": "gemma4b",
+    "chat_kwargs": {},
+    "model_id": "google/gemma-4-E4B-it",
+    "revision": "4ecc2ba63bcac23ba4a767fc87025b1450f84c9c",
+    "dtype": "bfloat16",
+    "sampling": {
+      "temperature": 0.7,
+      "top_p": 0.8,
+      "top_k": 20,
+      "min_p": 0.0,
+      "max_new_tokens": 1024
+    },
+    "seed": 0,
+    "batched": true,
+    "max_batch": 16,
+    "torch": "2.15.0+cu132",
+    "transformers": "5.24.0",
+    "gpu": "NVIDIA GeForce RTX 3090",
+    "adapter": "runs/gemma4b/lora/discerning_s0/ckpt_100",
+    "adapter_scale": 1.0,
+    "steer": null
+  },
+  "wall_seconds_total": 1489.5,
+  "mean_wall_seconds_per_unit_concurrent": 77.9,
+  "generation": {
+    "calls": 1205,
+    "batches": 77,
+    "new_tokens": 97662,
+    "prompt_tokens": 436278,
+    "gpu_seconds": 1485.7,
+    "hit_max_new_tokens": 0,
+    "new_tokens_per_second": 65.7,
+    "mean_batch_size": 15.65
+  }
+}

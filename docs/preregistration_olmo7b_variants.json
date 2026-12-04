@@ -1,0 +1,57 @@
+{
+ "base": {
+  "spec": "base",
+  "fingerprint": {
+   "system_prompt_sha256": "c367ab09b6b410f6d13f814237e197bf557021570650c51dcab46efb2d39c86d"
+  },
+  "model": "allenai/Olmo-3-7B-Instruct (MAS_PROFILE=olmo7b)"
+ },
+ "discerning_s0_c100": {
+  "spec": "lora:runs/olmo7b/lora/discerning_s0/ckpt_100",
+  "fingerprint": {
+   "system_prompt_sha256": "c367ab09b6b410f6d13f814237e197bf557021570650c51dcab46efb2d39c86d",
+   "adapter_sha256": "7047646568d0f0dc519449de0dd967b4872dfb256fdc660249c80b3dc6ca752b"
+  },
+  "model": "allenai/Olmo-3-7B-Instruct (MAS_PROFILE=olmo7b)"
+ },
+ "naive_s0_c100": {
+  "spec": "lora:runs/olmo7b/lora/naive_s0/ckpt_100",
+  "fingerprint": {
+   "system_prompt_sha256": "c367ab09b6b410f6d13f814237e197bf557021570650c51dcab46efb2d39c86d",
+   "adapter_sha256": "998ee507bbcc9dee3c4532c4700e67e014020e548e9e12403beeb73504b4b02f"
+  },
+  "model": "allenai/Olmo-3-7B-Instruct (MAS_PROFILE=olmo7b)"
+ },
+ "discerning_s1_c100": {
+  "spec": "lora:runs/olmo7b/lora/discerning_s1/ckpt_100",
+  "fingerprint": {
+   "system_prompt_sha256": "c367ab09b6b410f6d13f814237e197bf557021570650c51dcab46efb2d39c86d",
+   "adapter_sha256": "22b3045d6b2390c95c3e67de0d4e00b4dab0ab3164fd1abc8b25244a6865e7e4"
+  },
+  "model": "allenai/Olmo-3-7B-Instruct (MAS_PROFILE=olmo7b)"
+ },
+ "naive_s1_c100": {
+  "spec": "lora:runs/olmo7b/lora/naive_s1/ckpt_100",
+  "fingerprint": {
+   "system_prompt_sha256": "c367ab09b6b410f6d13f814237e197bf557021570650c51dcab46efb2d39c86d",
+   "adapter_sha256": "db2bbc6616ed70ed4352f6a73fff8a1bac075c728c185794d2f582d952c111c0"
+  },
+  "model": "allenai/Olmo-3-7B-Instruct (MAS_PROFILE=olmo7b)"
+ },
+ "discerning_s2_c100": {
+  "spec": "lora:runs/olmo7b/lora/discerning_s2/ckpt_100",
+  "fingerprint": {
+   "system_prompt_sha256": "c367ab09b6b410f6d13f814237e197bf557021570650c51dcab46efb2d39c86d",
+   "adapter_sha256": "5ef1d4c3669cc059cb1948c7a7280560f448816b8bdb17ee0c3302e578aac624"
+  },
+  "model": "allenai/Olmo-3-7B-Instruct (MAS_PROFILE=olmo7b)"
+ },
+ "naive_s2_c100": {
+  "spec": "lora:runs/olmo7b/lora/naive_s2/ckpt_100",
+  "fingerprint": {
+   "system_prompt_sha256": "c367ab09b6b410f6d13f814237e197bf557021570650c51dcab46efb2d39c86d",
+   "adapter_sha256": "fdae8716d9969b84c66f7628f1bf6e66dcab6d650ed73da671e97c67adfaf45b"
+  },
+  "model": "allenai/Olmo-3-7B-Instruct (MAS_PROFILE=olmo7b)"
+ }
+}

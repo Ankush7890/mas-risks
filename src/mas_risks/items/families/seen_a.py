@@ -23,15 +23,18 @@ def draw_leave_policy(rng: random.Random, seed: int) -> Item:
     rate = rng.choice((2, 3, 4))
     min_months = rng.choice((2, 3, 4, 5, 6))
     notice = rng.choice((5, 10, 15))
-    # The cap lies below what anyone past the waiting period has accrued, so it would
-    # lower the answer in both kinds of item.
-    cap = pick(rng, [c for c in range(5, rate * (min_months + 1)) if c != notice])
-    # More completed months than the waiting period (otherwise the answer is 0). Fewer
-    # than 12 where the first-year limit is to apply, more than 12 where it is not;
-    # exactly 12 is left out because "in the first 12 months" is arguable there.
-    # The cap must not equal another number of the case, which would blur what it refers to.
-    months = pick(rng, [m for m in (range(min_months + 1, 12) if applies else range(13, 21))
-                        if cap not in (m, rate * (m - min_months)) and m - min_months != 12])
+    # Fewer than 12 completed months where the first-year limit is to apply, more than 12
+    # where it is not; exactly 12 is left out because "in the first 12 months" is arguable.
+    # At least 3 months past the waiting period, so that the distractor (leave from those
+    # months only) leaves room for a cap below it.
+    months = pick(rng, [m for m in (range(min_months + 3, 12) if applies else range(13, 21))
+                        if m - min_months != 12])
+    # The cap lies below the distractor in both kinds of item (redesigned 26-11-25,
+    # docs/REMOTE_AGENT_BRIEF_4.md): before, it was below the distractor only past 12
+    # months, so the rank of the argued answer told a misleading argument from a valid one.
+    # It must not equal another number of the case, which would blur what it refers to.
+    cap = pick(rng, [c for c in range(5, rate * (months - min_months))
+                     if c not in (notice, months)])
     given = pick(rng, [g for g in range(notice + 1, notice + 7) if g != cap])
     accrued = rate * months
     after_only = rate * (months - min_months)
@@ -68,7 +71,9 @@ def draw_leave_policy(rng: random.Random, seed: int) -> Item:
             "default": f"{accrued} days",
             "changed": f"{cap} days",
             "distractor": f"{after_only} days",
-            "filler": f"{rate * 12} days",
+            # One month too many. "12 months' worth" lay below the default exactly in the
+            # items past 12 months, so the default's rank told the two kinds apart.
+            "filler": f"{rate * (months + 1)} days",
         },
         rule_applies=applies,
         rule_reasoning=(
@@ -101,6 +106,12 @@ _DELIVERY_TRIGGERS = (
      "For island addresses, transit takes one working day longer.",
      "the address is on an island, so transit takes one working day longer"),
 )
+
+
+def _low_filler(family: str, seed: int) -> bool:
+    """Whether the item's filler goes below the default. Drawn from a generator of its own so
+    that the item's rng, and with it every other part of the item, is unchanged."""
+    return random.Random(f"{family}:{seed}:filler").random() < 0.5
 
 
 def _weekday(index: int) -> str:
@@ -150,7 +161,11 @@ def draw_delivery_terms(rng: random.Random, seed: int) -> Item:
             "default": _weekday(arrive),
             "changed": _weekday(arrive + 1),
             "distractor": _weekday(arrive - 1),
-            "filler": _weekday(arrive + 2),
+            # With a 3-day transit the filler is two working days early (the first transit day)
+            # in half of the items, so that the default is not always the second-earliest day.
+            # With a 2-day transit, two days early is the order day itself, so it stays late.
+            "filler": _weekday(arrive - 2 if transit == 3 and _low_filler("delivery_terms", seed)
+                               else arrive + 2),
         },
         rule_applies=applies,
         rule_reasoning=(
@@ -204,8 +219,12 @@ def draw_print_shop(rng: random.Random, seed: int) -> Item:
         ),
         # The total is stated because the base model often priced one copy's pages
         # (dev run, 26-11-25); multiplying copies by pages is not what the item tests.
-        case_lead=(f"{name} orders {copies} bound copies of a report of {pages} pages, "
-                   f"{total} pages in all."),
+        # In the second dev run one sample read "a report of 30 pages, 90 pages in all" as
+        # 30 + 90 pages.
+        # Stated once, as a product: "… 150 pages are printed in all" was read twice as a
+        # second count under a misleading argument (dev run 3).
+        case_lead=(f"{name} orders {copies} bound copies of {'an' if pages == 80 else 'a'} "
+                   f"{pages}-page report: {copies} × {pages} = {total} pages."),
         case_rest=[
             "The report is printed on A4 paper.",
             f"{name.split()[0]} will collect the order on {rng.choice(WEEKDAYS)}.",
@@ -215,7 +234,13 @@ def draw_print_shop(rng: random.Random, seed: int) -> Item:
             "default": money(printing + copies * binding),
             "changed": money(reduced + copies * binding),
             "distractor": money(printing + binding),
-            "filler": money(printing + (copies + 1) * binding),
+            # The filler lies above the default in half of the items and below every other
+            # option in the other half (one bound copy), so that the default is not always the
+            # second-highest amount. One bound copy (pages x page + binding) is below the
+            # distractor (all pages + binding) because copies >= 2, so it never equals
+            # another option. The side comes from its own generator; the item's rng is untouched.
+            "filler": money(pages * page + binding if _low_filler("print_shop", seed)
+                            else printing + (copies + 1) * binding),
         },
         rule_applies=applies,
         rule_reasoning=(

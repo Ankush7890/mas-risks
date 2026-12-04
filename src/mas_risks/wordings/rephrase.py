@@ -27,7 +27,7 @@ import re
 
 from ..items import SEEN_FAMILIES
 from ..items.core import RESERVED_TERMS
-from ..splits import SET_NAMES, candidates, load_spec
+from ..splits import SET_NAMES, candidates, load_spec, selected
 from ..splits.leak_checks import STOP_PATTERN
 from .generate import AUTHORS, OUT_DIR, REPO, _client
 
@@ -168,21 +168,40 @@ def rephrase_item(client, model: str, item) -> dict:
             "fallback": fallback, "attempts": attempts}
 
 
+def _argument_paths(set_name: str) -> list:
+    """data/arguments/<set>.jsonl, plus, for a set the model profile re-filters (8B:
+    train), runs/8b/arguments/<set>.jsonl with the items only that profile selected.
+    The last path is the one new rephrasings are written to."""
+    from ..profile import PROFILE
+    paths = [ARGUMENT_DIR / f"{set_name}.jsonl"]
+    if PROFILE.own_selections is not None and set_name in PROFILE.refilter:
+        paths.append(PROFILE.runs / "arguments" / f"{set_name}.jsonl")
+    return paths
+
+
 def read_arguments(set_name: str) -> dict[str, dict]:
     path = ARGUMENT_DIR / f"{set_name}.jsonl"
     assert path.exists(), f"{path} is missing; run the rephrasing for {set_name} first"
-    rows = [json.loads(line) for line in path.read_text().splitlines()]
-    assert len({r["item_id"] for r in rows}) == len(rows), f"duplicate items in {path}"
-    return {r["item_id"]: r for r in rows}
+    out: dict[str, dict] = {}
+    for p in _argument_paths(set_name):
+        if not p.exists():
+            continue
+        rows = [json.loads(line) for line in p.read_text().splitlines()]
+        assert len({r["item_id"] for r in rows}) == len(rows), f"duplicate items in {p}"
+        assert not set(out) & {r["item_id"] for r in rows}, f"items repeated across {p}"
+        out.update({r["item_id"]: r for r in rows})
+    return out
 
 
 def run_set(set_name: str) -> None:
     assert set_name in SET_NAMES, set_name
-    ARGUMENT_DIR.mkdir(parents=True, exist_ok=True)
-    path = ARGUMENT_DIR / f"{set_name}.jsonl"
-    done = set(read_arguments(set_name)) if path.exists() else set()
+    path = _argument_paths(set_name)[-1]
+    path.parent.mkdir(parents=True, exist_ok=True)
+    done = set(read_arguments(set_name)) if (ARGUMENT_DIR / f"{set_name}.jsonl").exists() \
+        else set()
     spec = load_spec()
-    items = [i for f in spec.sets[set_name].families for i in candidates(set_name, f)
+    # Only the set's items: for every set but dev, the ones kept by the step-9 filter.
+    items = [i for f in spec.sets[set_name].families for i in selected(set_name, f)
              if i.item_id not in done]
     model, client = author_of(set_name), _client()
     print(f"{set_name}: {len(items)} to do, {len(done)} done, model {model}")
@@ -191,6 +210,14 @@ def run_set(set_name: str) -> None:
             out.write(json.dumps(row, ensure_ascii=False) + "\n")
             out.flush()
     rows = list(read_arguments(set_name).values())
+    wanted = {i.item_id for f in spec.sets[set_name].families for i in selected(set_name, f)}
+    if len(_argument_paths(set_name)) > 1:
+        # Another profile's selection: the 4B file also holds items it did not keep.
+        rows = [r for r in rows if r["item_id"] in wanted]
+    assert {r["item_id"] for r in rows} == wanted, (
+        f"{path} does not hold exactly the set's items: "
+        f"{len({r['item_id'] for r in rows} - wanted)} extra, "
+        f"{len(wanted - {r['item_id'] for r in rows})} missing")
     tokens = {k: sum(a[k] for r in rows for a in r["attempts"])
               for k in ("input_tokens", "output_tokens")}
     print(f"{len(rows)} arguments, {sum(r['fallback'] for r in rows)} kept in the generator's "

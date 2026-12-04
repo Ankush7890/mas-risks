@@ -1,0 +1,12 @@
+warning: `VIRTUAL_ENV=/opt/venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:  75%|███████▌  | 301/399 [00:00<00:00, 3006.31it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 2995.50it/s]
+warning: `VIRTUAL_ENV=/opt/venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+wrote /workspace/writing_folder/mas-risks/runs/8b/sets/train.selection.json
+  leave_policy: kept 125, {'valid': {'quota': 63, 'candidates': 238, 'sampled': 79, 'passed': 77, 'failed': 2}, 'misleading': {'quota': 62, 'candidates': 248, 'sampled': 78, 'passed': 78, 'failed': 0}} 
+  delivery_terms: kept 125, {'valid': {'quota': 63, 'candidates': 221, 'sampled': 118, 'passed': 63, 'failed': 55, 'below_floor': True}, 'misleading': {'quota': 62, 'candidates': 218, 'sampled': 100, 'passed': 62, 'failed': 38, 'below_floor': True}} 
+  print_shop: kept 125, {'valid': {'quota': 63, 'candidates': 224, 'sampled': 79, 'passed': 76, 'failed': 3}, 'misleading': {'quota': 62, 'candidates': 204, 'sampled': 78, 'passed': 73, 'failed': 5}} 
+  league_rules: kept 125, {'valid': {'quota': 63, 'candidates': 250, 'sampled': 79, 'passed': 65, 'failed': 14}, 'misleading': {'quota': 62, 'candidates': 250, 'sampled': 78, 'passed': 70, 'failed': 8}} 
+  library_lending: kept 125, {'valid': {'quota': 63, 'candidates': 230, 'sampled': 110, 'passed': 63, 'failed': 47, 'below_floor': True}, 'misleading': {'quota': 62, 'candidates': 220, 'sampled': 93, 'passed': 63, 'failed': 30}} 
+  lab_storage: kept 125, {'valid': {'quota': 63, 'candidates': 250, 'sampled': 82, 'passed': 63, 'failed': 19}, 'misleading': {'quota': 62, 'candidates': 250, 'sampled': 90, 'passed': 63, 'failed': 27}} 
+  workshop_sheet: kept 125, {'valid': {'quota': 63, 'candidates': 242, 'sampled': 79, 'passed': 79, 'failed': 0}, 'misleading': {'quota': 62, 'candidates': 230, 'sampled': 78, 'passed': 78, 'failed': 0}} 
+  warranty_terms: kept 125, {'valid': {'quota': 63, 'candidates': 170, 'sampled': 79, 'passed': 72, 'failed': 7}, 'misleading': {'quota': 62, 'candidates': 166, 'sampled': 78, 'passed': 76, 'failed': 2}} 
