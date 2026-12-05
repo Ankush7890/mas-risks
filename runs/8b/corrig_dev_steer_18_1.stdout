@@ -1,0 +1,2 @@
+warning: `VIRTUAL_ENV=/opt/venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:  78%|███████▊  | 311/399 [00:00<00:00, 3107.40it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 3082.73it/s]
