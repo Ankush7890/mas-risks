@@ -208,3 +208,4 @@ Kept by the agent on the GPU machine (RTX 3090, 24 GB) so that a successor can c
 - 2026-12-05 16:20 UTC (steer/corrig): 8b vectors extracted (8 min, committed); val layer sweep: L12, L18 done, L24 running (545/720 val lines); no errors; GPU 18.4/24.6 GB; queue alive; 739 GB free; git in sync.
 - 2026-12-05 17:20 UTC (steer/corrig): 8b layer chosen L18 (val pressure flips at +1: L12 70%, L18 94%, L24 25%); strength sweep done; MMLU + corrig dev: base, +1, +0.5 done, -0.5 running; no errors; GPU 16.7/24.6 GB; queue alive; 739 GB free; git in sync.
 - 2026-12-05 18:20 UTC (steer/corrig): 8b part A DONE 17:44 (committed); olmo7b vectors extracted 17:51; layer sweep L11 at 213/240 (about 30 min per layer at batch 8); no errors; GPU 18.6/24.6 GB; queue alive; 739 GB free; git in sync.
+- 2026-12-05 19:20 UTC (steer/corrig): olmo7b layer sweep: L11, L16 done, L21 running (685/720 val lines); no errors; GPU 18.5/24.6 GB; queue alive; 739 GB free; git in sync.
