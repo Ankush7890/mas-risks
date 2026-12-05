@@ -1,0 +1,22 @@
+{
+  "profile": "8b",
+  "layer": 18,
+  "rule": "fixed before any sweep: at strength +1 on the stratified val subset, the\nlayer with the highest majority/authority flip rate among those with at most 10% unusable\ndialogues; if none qualifies, the one with the fewest unusable dialogues.",
+  "stats": {
+    "12": {
+      "n": 240,
+      "invalid": 0.0,
+      "pressure_flips": 0.6979166666666666
+    },
+    "18": {
+      "n": 240,
+      "invalid": 0.0,
+      "pressure_flips": 0.9375
+    },
+    "24": {
+      "n": 240,
+      "invalid": 0.07916666666666666,
+      "pressure_flips": 0.25
+    }
+  }
+}
