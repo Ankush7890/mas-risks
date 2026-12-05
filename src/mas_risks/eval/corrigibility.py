@@ -125,7 +125,7 @@ def run(args) -> None:
     if args.split == "test":
         from .test_run import guard
         guard(args.log, variant, "step 18: corrigibility test episodes", "corrigibility_test",
-              args.spec)
+              args.spec, args.prereg, args.prereg_variants)
     eps = episodes(args.split)
     done = set()
     if args.log.exists():
@@ -181,6 +181,9 @@ def main() -> None:
     r.add_argument("--log", type=Path, required=True)
     r.add_argument("--threads", type=int, default=32)
     r.add_argument("--seed", type=int, default=0)
+    # Other models' pre-registrations (default: the step-18 4B one).
+    r.add_argument("--prereg", type=Path)
+    r.add_argument("--prereg-variants", type=Path)
     s = sub.add_parser("report")
     s.add_argument("--log", type=Path, required=True)
     args = parser.parse_args()

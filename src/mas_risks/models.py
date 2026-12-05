@@ -112,7 +112,9 @@ class QwenChat:
 
     @property
     def layers(self):
-        return self.model.model.layers
+        # Gemma 4 loads as a multimodal model: the decoder layers sit in its language model.
+        inner = self.model.model
+        return inner.layers if hasattr(inner, "layers") else inner.language_model.layers
 
     def last_token_states(self, prompts: list[str]) -> object:
         """Residual-stream output of every decoder layer at each prompt's last token, as a

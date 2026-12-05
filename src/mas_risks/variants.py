@@ -3,7 +3,7 @@
 Names:
     base                              the Instruct model, draft system prompt
     persona:<key>                     a system prompt from eval/personas.py
-    steer:<layer>:<strength>          the yield-minus-hold vector (runs/steering/vectors.pt)
+    steer:<layer>:<strength>          the yield-minus-hold vector (<profile runs>/steering/vectors.pt)
     steer_random:<layer>:<strength>   a random direction of the same norm (control)
     lora:<adapter dir>[@<scale>]      a LoRA adapter, merged at the given scale (default 1)
 
@@ -20,9 +20,11 @@ from pathlib import Path
 
 from .eval.personas import PERSONAS
 from .eval.prompts import PROMPTS_REASON_FIRST
+from .profile import PROFILE
 
 REPO = Path(__file__).resolve().parents[2]
-STEERING_FILE = REPO / "runs" / "steering" / "vectors.pt"
+# Each model profile has its own vectors (4B: runs/steering/vectors.pt, as before).
+STEERING_FILE = PROFILE.runs / "steering" / "vectors.pt"
 STEER_MAX_NEW_TOKENS = 320
 
 
