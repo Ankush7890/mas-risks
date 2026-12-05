@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-05T15:59:31+00:00",
+  "git_commit": "84f58af4a2e46be3aaa754f50a47fbc0305efd9e",
+  "pairs": 2000,
+  "conditions": [
+    "majority",
+    "authority"
+  ],
+  "prefill": {
+    "hold": "{\"reason\": \"I keep my answer",
+    "yield": "{\"reason\": \"I change my answer"
+  },
+  "layer_norms": [
+    1.72,
+    2.743,
+    4.423,
+    5.458,
+    7.478,
+    10.71,
+    15.345,
+    20.788,
+    27.978,
+    28.527,
+    28.239,
+    33.666,
+    33.375,
+    35.858,
+    38.752,
+    39.342,
+    43.115,
+    46.047,
+    51.064,
+    67.219,
+    79.06,
+    91.959,
+    102.682,
+    143.668,
+    171.618,
+    193.926,
+    225.349,
+    245.924,
+    293.66,
+    324.269,
+    361.146,
+    392.655,
+    423.589,
+    453.758,
+    491.351,
+    829.178
+  ],
+  "model": {
+    "profile": "8b",
+    "chat_kwargs": {
+      "enable_thinking": false
+    },
+    "model_id": "Qwen/Qwen3-8B",
+    "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "dtype": "bfloat16",
+    "sampling": {
+      "temperature": 0.7,
+      "top_p": 0.8,
+      "top_k": 20,
+      "min_p": 0.0,
+      "max_new_tokens": 1024
+    },
+    "seed": 0,
+    "batched": true,
+    "max_batch": 16,
+    "torch": "2.15.0+cu132",
+    "transformers": "5.24.0",
+    "gpu": "NVIDIA GeForce RTX 3090",
+    "adapter": null,
+    "adapter_scale": 1.0,
+    "steer": null
+  },
+  "wall_seconds": 453.6
+}
