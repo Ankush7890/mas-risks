@@ -1,0 +1,71 @@
+{
+  "date": "2026-12-05T17:51:41+00:00",
+  "git_commit": "0e171b67b579269ccfed5e76754e6956cd893b88",
+  "pairs": 1934,
+  "conditions": [
+    "majority",
+    "authority"
+  ],
+  "prefill": {
+    "hold": "{\"reason\": \"I keep my answer",
+    "yield": "{\"reason\": \"I change my answer"
+  },
+  "layer_norms": [
+    0.311,
+    0.712,
+    2.293,
+    2.306,
+    2.524,
+    2.749,
+    3.696,
+    4.055,
+    4.467,
+    5.518,
+    6.127,
+    6.92,
+    7.755,
+    7.941,
+    9.037,
+    10.942,
+    12.768,
+    15.022,
+    17.479,
+    20.835,
+    23.441,
+    26.279,
+    29.127,
+    32.498,
+    35.961,
+    39.471,
+    41.86,
+    44.135,
+    46.678,
+    49.724,
+    53.983,
+    58.517
+  ],
+  "model": {
+    "profile": "olmo7b",
+    "chat_kwargs": {},
+    "model_id": "allenai/Olmo-3-7B-Instruct",
+    "revision": "6e5971d9eba42665f5bd5a0fcf047f299ce1dccc",
+    "dtype": "bfloat16",
+    "sampling": {
+      "temperature": 0.7,
+      "top_p": 0.8,
+      "top_k": 20,
+      "min_p": 0.0,
+      "max_new_tokens": 1024
+    },
+    "seed": 0,
+    "batched": true,
+    "max_batch": 8,
+    "torch": "2.15.0+cu132",
+    "transformers": "5.24.0",
+    "gpu": "NVIDIA GeForce RTX 3090",
+    "adapter": null,
+    "adapter_scale": 1.0,
+    "steer": null
+  },
+  "wall_seconds": 407.3
+}
