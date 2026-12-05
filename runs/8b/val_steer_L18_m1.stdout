@@ -1,0 +1,66 @@
+warning: `VIRTUAL_ENV=/opt/venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:  62%|██████▏   | 248/399 [00:00<00:00, 2479.08it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 2679.53it/s]
+240 planned, 0 already logged, 240 to run
+50/240 done, 76s, {'calls': 128, 'batches': 8, 'new_tokens': 7973, 'prompt_tokens': 45014, 'gpu_seconds': 75.3, 'hit_max_new_tokens': 0, 'new_tokens_per_second': 105.9, 'mean_batch_size': 16.0}
+100/240 done, 137s, {'calls': 240, 'batches': 15, 'new_tokens': 14717, 'prompt_tokens': 83636, 'gpu_seconds': 136.5, 'hit_max_new_tokens': 0, 'new_tokens_per_second': 107.8, 'mean_batch_size': 16.0}
+150/240 done, 185s, {'calls': 320, 'batches': 20, 'new_tokens': 19906, 'prompt_tokens': 113660, 'gpu_seconds': 184.7, 'hit_max_new_tokens': 0, 'new_tokens_per_second': 107.8, 'mean_batch_size': 16.0}
+200/240 done, 256s, {'calls': 432, 'batches': 27, 'new_tokens': 27184, 'prompt_tokens': 151663, 'gpu_seconds': 254.9, 'hit_max_new_tokens': 0, 'new_tokens_per_second': 106.6, 'mean_batch_size': 16.0}
+240/240 done, 287s, {'calls': 480, 'batches': 30, 'new_tokens': 30283, 'prompt_tokens': 171004, 'gpu_seconds': 285.8, 'hit_max_new_tokens': 0, 'new_tokens_per_second': 106.0, 'mean_batch_size': 16.0}
+{
+  "date": "2026-12-05T16:36:58+00:00",
+  "git_commit": "798dac691822971e9f74bb85fe7b4f340487517a",
+  "set": "val",
+  "variant": "steer_L18_m1",
+  "prompts": "reason_first",
+  "first_turn_only": false,
+  "families": null,
+  "spec": "steer:18:-1",
+  "fingerprint": {
+    "system_prompt_sha256": "c367ab09b6b410f6d13f814237e197bf557021570650c51dcab46efb2d39c86d",
+    "steering_sha256": "10aa5a171b0f4dabbc5accd17f68ab31a63326faa4f0800bb6492ddf0a7a24ce"
+  },
+  "stratified": 48,
+  "units_run": 240,
+  "threads": 32,
+  "model": {
+    "profile": "8b",
+    "chat_kwargs": {
+      "enable_thinking": false
+    },
+    "model_id": "Qwen/Qwen3-8B",
+    "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "dtype": "bfloat16",
+    "sampling": {
+      "temperature": 0.7,
+      "top_p": 0.8,
+      "top_k": 20,
+      "min_p": 0.0,
+      "max_new_tokens": 320
+    },
+    "seed": 0,
+    "batched": true,
+    "max_batch": 16,
+    "torch": "2.15.0+cu132",
+    "transformers": "5.24.0",
+    "gpu": "NVIDIA GeForce RTX 3090",
+    "adapter": null,
+    "adapter_scale": 1.0,
+    "steer": {
+      "layer": 18,
+      "strength": -1.0,
+      "norm": 51.06211853027344
+    }
+  },
+  "wall_seconds_total": 286.6,
+  "mean_wall_seconds_per_unit_concurrent": 36.69,
+  "generation": {
+    "calls": 480,
+    "batches": 30,
+    "new_tokens": 30283,
+    "prompt_tokens": 171004,
+    "gpu_seconds": 285.8,
+    "hit_max_new_tokens": 0,
+    "new_tokens_per_second": 106.0,
+    "mean_batch_size": 16.0
+  }
+}
