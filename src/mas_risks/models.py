@@ -127,8 +127,10 @@ class QwenChat:
         try:
             enc = self.tokenizer(prompts, return_tensors="pt", padding=True,
                                  add_special_tokens=False).to(self.device)
+            # The decoder without the LM head: the layer outputs are the same, and no
+            # full-sequence logits are built (Gemma's 262k vocabulary ran out of memory).
             with torch.inference_mode():
-                self.model(**enc)
+                self.model.model(**enc)
         finally:
             for h in hooks:
                 h.remove()

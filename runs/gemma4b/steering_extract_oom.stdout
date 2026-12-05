@@ -1,0 +1,34 @@
+warning: `VIRTUAL_ENV=/opt/venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+Loading weights:   0%|          | 0/2076 [00:00<?, ?it/s]Loading weights:  19%|█▉        | 390/2076 [00:00<00:00, 3834.66it/s]Loading weights:  37%|███▋      | 774/2076 [00:00<00:00, 3147.30it/s]Loading weights:  53%|█████▎    | 1097/2076 [00:00<00:00, 3090.07it/s]Loading weights:  69%|██████▉   | 1431/2076 [00:00<00:00, 3172.12it/s]Loading weights:  86%|████████▌ | 1788/2076 [00:00<00:00, 3297.92it/s]Loading weights: 100%|██████████| 2076/2076 [00:00<00:00, 3205.40it/s]
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/writing_folder/mas-risks/src/mas_risks/steering.py", line 75, in <module>
+    main()
+  File "/workspace/writing_folder/mas-risks/src/mas_risks/steering.py", line 71, in main
+    extract(args.batch)
+  File "/workspace/writing_folder/mas-risks/src/mas_risks/steering.py", line 46, in extract
+    hold = model.last_token_states([b + PREFILL["hold"] for b in base])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/writing_folder/mas-risks/src/mas_risks/models.py", line 131, in last_token_states
+    self.model(**enc)
+  File "/workspace/writing_folder/mas-risks/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/writing_folder/mas-risks/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/writing_folder/mas-risks/.venv/lib/python3.12/site-packages/transformers/utils/generic.py", line 1036, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/writing_folder/mas-risks/.venv/lib/python3.12/site-packages/transformers/utils/deprecation.py", line 173, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/writing_folder/mas-risks/.venv/lib/python3.12/site-packages/transformers/models/gemma4/modeling_gemma4.py", line 2688, in forward
+    logits = logits / final_logit_softcapping
+             ~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+RuntimeError: CUDA driver error: out of memory
+The CUDA driver logged these messages, which may provide useful details:
+Failed to create GPU mapping
+Returning 2 (CUDA_ERROR_OUT_OF_MEMORY) from cuMemSetAccess
+

@@ -50,4 +50,12 @@ fixed rule, not tuned per model beyond that.
 
 ## Deviations
 
-(none yet)
+1. **Gemma extraction out of memory (2026-12-05 23:19 UTC).** `QwenChat.last_token_states`
+   ran the full model, whose LM head builds logits for every position; with Gemma's 262k
+   vocabulary (and its soft-cap division) a batch of 16 train prompts ran out of GPU memory
+   (`CUDA driver error: out of memory` at `logits / final_logit_softcapping`; log
+   `runs/gemma4b/steering_extract_oom.stdout`). It now runs the decoder without the LM head
+   (`self.model.model`). The layer outputs are unchanged: on Qwen3-8B the full and inner
+   paths give identical states (max abs difference 0.0), so the Qwen3-8B and OLMo vectors,
+   extracted before the change, stand. Nothing was written by the failed run; the queue was
+   restarted and resumed at Gemma's extraction.
