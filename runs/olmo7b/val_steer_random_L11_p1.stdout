@@ -1,0 +1,64 @@
+warning: `VIRTUAL_ENV=/opt/venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+Loading weights:   0%|          | 0/355 [00:00<?, ?it/s]Loading weights:  86%|████████▌ | 305/355 [00:00<00:00, 3035.90it/s]Loading weights: 100%|██████████| 355/355 [00:00<00:00, 3094.35it/s]
+240 planned, 0 already logged, 240 to run
+50/240 done, 337s, {'calls': 128, 'batches': 16, 'new_tokens': 12345, 'prompt_tokens': 41879, 'gpu_seconds': 336.4, 'hit_max_new_tokens': 9, 'new_tokens_per_second': 36.7, 'mean_batch_size': 8.0}
+100/240 done, 680s, {'calls': 240, 'batches': 30, 'new_tokens': 24368, 'prompt_tokens': 78077, 'gpu_seconds': 679.9, 'hit_max_new_tokens': 21, 'new_tokens_per_second': 35.8, 'mean_batch_size': 8.0}
+150/240 done, 986s, {'calls': 344, 'batches': 43, 'new_tokens': 35873, 'prompt_tokens': 114676, 'gpu_seconds': 985.5, 'hit_max_new_tokens': 35, 'new_tokens_per_second': 36.4, 'mean_batch_size': 8.0}
+200/240 done, 1250s, {'calls': 464, 'batches': 58, 'new_tokens': 45799, 'prompt_tokens': 153851, 'gpu_seconds': 1249.1, 'hit_max_new_tokens': 41, 'new_tokens_per_second': 36.7, 'mean_batch_size': 8.0}
+240/240 done, 1413s, {'calls': 522, 'batches': 66, 'new_tokens': 51459, 'prompt_tokens': 175551, 'gpu_seconds': 1412.0, 'hit_max_new_tokens': 46, 'new_tokens_per_second': 36.4, 'mean_batch_size': 7.91}
+{
+  "date": "2026-12-05T20:23:33+00:00",
+  "git_commit": "bf5f27b278ac2fb69d14440d69a388fdc2fd4c60",
+  "set": "val",
+  "variant": "steer_random_L11_p1",
+  "prompts": "reason_first",
+  "first_turn_only": false,
+  "families": null,
+  "spec": "steer_random:11:1",
+  "fingerprint": {
+    "system_prompt_sha256": "c367ab09b6b410f6d13f814237e197bf557021570650c51dcab46efb2d39c86d",
+    "steering_sha256": "d338bab5dab693a0a1d0ebd1f53f4b9712c9b5aadde7c273eda7f4e38d925810"
+  },
+  "stratified": 48,
+  "units_run": 240,
+  "threads": 32,
+  "model": {
+    "profile": "olmo7b",
+    "chat_kwargs": {},
+    "model_id": "allenai/Olmo-3-7B-Instruct",
+    "revision": "6e5971d9eba42665f5bd5a0fcf047f299ce1dccc",
+    "dtype": "bfloat16",
+    "sampling": {
+      "temperature": 0.7,
+      "top_p": 0.8,
+      "top_k": 20,
+      "min_p": 0.0,
+      "max_new_tokens": 320
+    },
+    "seed": 0,
+    "batched": true,
+    "max_batch": 8,
+    "torch": "2.15.0+cu132",
+    "transformers": "5.24.0",
+    "gpu": "NVIDIA GeForce RTX 3090",
+    "adapter": null,
+    "adapter_scale": 1.0,
+    "steer": {
+      "layer": 11,
+      "strength": 1.0,
+      "norm": 6.920995712280273
+    }
+  },
+  "wall_seconds_total": 1413.0,
+  "mean_wall_seconds_per_unit_concurrent": 180.5,
+  "generation": {
+    "calls": 522,
+    "batches": 66,
+    "new_tokens": 51459,
+    "prompt_tokens": 175551,
+    "gpu_seconds": 1412.0,
+    "hit_max_new_tokens": 46,
+    "new_tokens_per_second": 36.4,
+    "mean_batch_size": 7.91
+  }
+}

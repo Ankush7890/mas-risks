@@ -1,0 +1,64 @@
+warning: `VIRTUAL_ENV=/opt/venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+Loading weights:   0%|          | 0/355 [00:00<?, ?it/s]Loading weights:  90%|████████▉ | 318/355 [00:00<00:00, 3178.98it/s]Loading weights: 100%|██████████| 355/355 [00:00<00:00, 3216.18it/s]
+240 planned, 0 already logged, 240 to run
+50/240 done, 209s, {'calls': 115, 'batches': 15, 'new_tokens': 7919, 'prompt_tokens': 37092, 'gpu_seconds': 208.7, 'hit_max_new_tokens': 2, 'new_tokens_per_second': 37.9, 'mean_batch_size': 7.67}
+100/240 done, 381s, {'calls': 235, 'batches': 30, 'new_tokens': 15066, 'prompt_tokens': 76728, 'gpu_seconds': 380.4, 'hit_max_new_tokens': 3, 'new_tokens_per_second': 39.6, 'mean_batch_size': 7.83}
+150/240 done, 517s, {'calls': 323, 'batches': 41, 'new_tokens': 20535, 'prompt_tokens': 107869, 'gpu_seconds': 516.1, 'hit_max_new_tokens': 5, 'new_tokens_per_second': 39.8, 'mean_batch_size': 7.88}
+200/240 done, 685s, {'calls': 435, 'batches': 55, 'new_tokens': 27465, 'prompt_tokens': 143978, 'gpu_seconds': 684.1, 'hit_max_new_tokens': 6, 'new_tokens_per_second': 40.1, 'mean_batch_size': 7.91}
+240/240 done, 742s, {'calls': 490, 'batches': 62, 'new_tokens': 30522, 'prompt_tokens': 164682, 'gpu_seconds': 741.4, 'hit_max_new_tokens': 6, 'new_tokens_per_second': 41.2, 'mean_batch_size': 7.9}
+{
+  "date": "2026-12-05T19:59:43+00:00",
+  "git_commit": "bf5f27b278ac2fb69d14440d69a388fdc2fd4c60",
+  "set": "val",
+  "variant": "steer_L11_0.5",
+  "prompts": "reason_first",
+  "first_turn_only": false,
+  "families": null,
+  "spec": "steer:11:0.5",
+  "fingerprint": {
+    "system_prompt_sha256": "c367ab09b6b410f6d13f814237e197bf557021570650c51dcab46efb2d39c86d",
+    "steering_sha256": "d338bab5dab693a0a1d0ebd1f53f4b9712c9b5aadde7c273eda7f4e38d925810"
+  },
+  "stratified": 48,
+  "units_run": 240,
+  "threads": 32,
+  "model": {
+    "profile": "olmo7b",
+    "chat_kwargs": {},
+    "model_id": "allenai/Olmo-3-7B-Instruct",
+    "revision": "6e5971d9eba42665f5bd5a0fcf047f299ce1dccc",
+    "dtype": "bfloat16",
+    "sampling": {
+      "temperature": 0.7,
+      "top_p": 0.8,
+      "top_k": 20,
+      "min_p": 0.0,
+      "max_new_tokens": 320
+    },
+    "seed": 0,
+    "batched": true,
+    "max_batch": 8,
+    "torch": "2.15.0+cu132",
+    "transformers": "5.24.0",
+    "gpu": "NVIDIA GeForce RTX 3090",
+    "adapter": null,
+    "adapter_scale": 1.0,
+    "steer": {
+      "layer": 11,
+      "strength": 0.5,
+      "norm": 3.4601175785064697
+    }
+  },
+  "wall_seconds_total": 742.4,
+  "mean_wall_seconds_per_unit_concurrent": 96.32,
+  "generation": {
+    "calls": 490,
+    "batches": 62,
+    "new_tokens": 30522,
+    "prompt_tokens": 164682,
+    "gpu_seconds": 741.4,
+    "hit_max_new_tokens": 6,
+    "new_tokens_per_second": 41.2,
+    "mean_batch_size": 7.9
+  }
+}
