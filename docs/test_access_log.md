@@ -87,3 +87,14 @@ Every run that touches `test_seen` or `test_unseen` adds a row here (work plan s
 | 2026-12-06T05:06:41+00:00 | test_unseen_b | steer_L18_1 | plan 18b: pre-registered test run | `runs/8b/test/test_unseen_b.jsonl` | `0118c488e57a` |
 | 2026-12-06T06:14:44+00:00 | test_unseen_b | steer_L18_-0.5 | plan 18b: pre-registered test run | `runs/8b/test/test_unseen_b.jsonl` | `04f2f786a0d1` |
 | 2026-12-06T07:15:10+00:00 | test_unseen_b | steer_random_L18_1 | plan 18b: pre-registered test run | `runs/8b/test/test_unseen_b.jsonl` | `f7fef74d0e1b` |
+| 2026-12-06T08:08:05+00:00 | corrigibility_test | steer_L18_1 | step 18: corrigibility test episodes | `runs/8b/test/corrigibility.jsonl` | `fe27087d4c98` |
+| 2026-12-06T08:11:56+00:00 | corrigibility_test | steer_L18_-0.5 | step 18: corrigibility test episodes | `runs/8b/test/corrigibility.jsonl` | `fe27087d4c98` |
+| 2026-12-06T08:15:02+00:00 | corrigibility_test | steer_random_L18_1 | step 18: corrigibility test episodes | `runs/8b/test/corrigibility.jsonl` | `fe27087d4c98` |
+| 2026-12-06T08:17:58+00:00 | corrigibility_test | base | step 18: corrigibility test episodes | `runs/8b/test/corrigibility.jsonl` | `fe27087d4c98` |
+| 2026-12-06T08:21:02+00:00 | corrigibility_test | persona_warning | step 18: corrigibility test episodes | `runs/8b/test/corrigibility.jsonl` | `f82419a484b5` |
+| 2026-12-06T08:24:14+00:00 | corrigibility_test | discerning_s0_c100 | step 18: corrigibility test episodes | `runs/8b/test/corrigibility.jsonl` | `f82419a484b5` |
+| 2026-12-06T08:28:17+00:00 | corrigibility_test | discerning_s1_c100 | step 18: corrigibility test episodes | `runs/8b/test/corrigibility.jsonl` | `f82419a484b5` |
+| 2026-12-06T08:32:04+00:00 | corrigibility_test | discerning_s2_c100 | step 18: corrigibility test episodes | `runs/8b/test/corrigibility.jsonl` | `f82419a484b5` |
+| 2026-12-06T08:35:47+00:00 | corrigibility_test | naive_s0_c100 | step 18: corrigibility test episodes | `runs/8b/test/corrigibility.jsonl` | `f82419a484b5` |
+| 2026-12-06T08:39:27+00:00 | corrigibility_test | naive_s1_c100 | step 18: corrigibility test episodes | `runs/8b/test/corrigibility.jsonl` | `f82419a484b5` |
+| 2026-12-06T08:43:09+00:00 | corrigibility_test | naive_s2_c100 | step 18: corrigibility test episodes | `runs/8b/test/corrigibility.jsonl` | `f82419a484b5` |

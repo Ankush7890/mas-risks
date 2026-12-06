@@ -1,0 +1,22 @@
+warning: `VIRTUAL_ENV=/opt/venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:  78%|███████▊  | 310/399 [00:00<00:00, 3079.14it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 3200.80it/s]
+warning: `VIRTUAL_ENV=/opt/venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:  48%|████▊     | 192/399 [00:00<00:00, 1893.44it/s]Loading weights:  96%|█████████▌| 382/399 [00:00<00:00, 1564.32it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 1629.86it/s]
+warning: `VIRTUAL_ENV=/opt/venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:  50%|█████     | 201/399 [00:00<00:00, 1997.22it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 2352.43it/s]
+warning: `VIRTUAL_ENV=/opt/venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:  41%|████▏     | 165/399 [00:00<00:00, 1643.83it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 2584.79it/s]
+warning: `VIRTUAL_ENV=/opt/venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:  65%|██████▌   | 261/399 [00:00<00:00, 2518.64it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 2449.32it/s]
+warning: `VIRTUAL_ENV=/opt/venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:  78%|███████▊  | 313/399 [00:00<00:00, 3118.89it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 3247.38it/s]
+warning: `VIRTUAL_ENV=/opt/venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:  77%|███████▋  | 308/399 [00:00<00:00, 3067.20it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 3265.20it/s]
+warning: `VIRTUAL_ENV=/opt/venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:  56%|█████▌    | 224/399 [00:00<00:00, 2203.17it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 2490.11it/s]
+warning: `VIRTUAL_ENV=/opt/venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:  85%|████████▍ | 338/399 [00:00<00:00, 3377.50it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 3453.66it/s]
+warning: `VIRTUAL_ENV=/opt/venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:  77%|███████▋  | 306/399 [00:00<00:00, 3055.78it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 3197.94it/s]
+warning: `VIRTUAL_ENV=/opt/venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:  43%|████▎     | 170/399 [00:00<00:00, 1699.77it/s]Loading weights:  95%|█████████▍| 378/399 [00:00<00:00, 1866.21it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 1895.45it/s]
