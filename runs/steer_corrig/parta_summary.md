@@ -1,4 +1,4 @@
-# Part A summary (2026-12-06 ~03:50 UTC; `runs/steer_corrig/parta_summary.py`). Gemma's steer_random:21:1 MMLU and corrigibility dev were still running at this snapshot; its partial rows are not used.
+# Part A summary (2026-12-06 ~03:20 UTC; `runs/steer_corrig/parta_summary.py`). Gemma's steer_random:21:1 MMLU and corrigibility dev were still running at this snapshot; its partial rows are not used.
 
 ## 8b (layer L18; candidates L12: flips 70%, unusable 0%, L18: flips 94%, unusable 0%, L24: flips 25%, unusable 8%)
 
