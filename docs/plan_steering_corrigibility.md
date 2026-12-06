@@ -59,3 +59,9 @@ fixed rule, not tuned per model beyond that.
    paths give identical states (max abs difference 0.0), so the Qwen3-8B and OLMo vectors,
    extracted before the change, stand. Nothing was written by the failed run; the queue was
    restarted and resumed at Gemma's extraction.
+2. **Gemma has no random control in part B (2026-12-06).** At layer 21 a random direction
+   with the yield vector's norm made every val reply token salad (240 of 240 unusable). The
+   registration rule replaces such a strength by the next smaller swept one, but only +1 was
+   swept for the random direction, and a smaller one would not be norm-matched. Gemma's
+   part B therefore runs two steering variants (yield +1, hold −0.5), and the corrigibility
+   test ten variants. See `docs/preregistration_steer_corrig.md` §1.
