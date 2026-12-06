@@ -1,0 +1,4 @@
+warning: `VIRTUAL_ENV=/opt/venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+Loading weights:   0%|          | 0/2076 [00:00<?, ?it/s]Loading weights:  20%|█▉        | 405/2076 [00:00<00:00, 4047.62it/s]Loading weights:  39%|███▉      | 810/2076 [00:00<00:00, 3521.94it/s]Loading weights:  56%|█████▌    | 1167/2076 [00:00<00:00, 3391.42it/s]Loading weights:  73%|███████▎  | 1509/2076 [00:00<00:00, 3289.63it/s]Loading weights:  89%|████████▉ | 1845/2076 [00:00<00:00, 3299.32it/s]Loading weights: 100%|██████████| 2076/2076 [00:00<00:00, 3297.96it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+900 planned, 900 to run

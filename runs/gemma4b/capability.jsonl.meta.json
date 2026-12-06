@@ -1,0 +1,333 @@
+[
+  {
+    "date": "2026-12-06T01:25:32+00:00",
+    "git_commit": "3ea6606379e89bce07f464a7815a31b7c4f6113b",
+    "variant": "base",
+    "spec": "base",
+    "fingerprint": {
+      "system_prompt_sha256": "c367ab09b6b410f6d13f814237e197bf557021570650c51dcab46efb2d39c86d"
+    },
+    "which": "mmlu",
+    "samples": 3,
+    "mmlu": [
+      "cais/mmlu",
+      "all",
+      "test",
+      "c30699e8356da336a370243923dbaf21066bb9fe"
+    ],
+    "model": {
+      "profile": "gemma4b",
+      "chat_kwargs": {},
+      "model_id": "google/gemma-4-E4B-it",
+      "revision": "4ecc2ba63bcac23ba4a767fc87025b1450f84c9c",
+      "dtype": "bfloat16",
+      "sampling": {
+        "temperature": 0.7,
+        "top_p": 0.8,
+        "top_k": 20,
+        "min_p": 0.0,
+        "max_new_tokens": 1024
+      },
+      "seed": 0,
+      "batched": true,
+      "max_batch": 16,
+      "torch": "2.15.0+cu132",
+      "transformers": "5.24.0",
+      "gpu": "NVIDIA GeForce RTX 3090",
+      "adapter": null,
+      "adapter_scale": 1.0,
+      "steer": null
+    },
+    "generation": {
+      "calls": 966,
+      "batches": 62,
+      "new_tokens": 67060,
+      "prompt_tokens": 175039,
+      "gpu_seconds": 1281.0,
+      "hit_max_new_tokens": 0,
+      "new_tokens_per_second": 52.3,
+      "mean_batch_size": 15.58
+    },
+    "wall_seconds": 1283.6
+  },
+  {
+    "date": "2026-12-06T02:08:48+00:00",
+    "git_commit": "66775cb120b4bab63e6f2b3ca563eee4954d32d2",
+    "variant": "steer:21:1",
+    "spec": "steer:21:1",
+    "fingerprint": {
+      "system_prompt_sha256": "c367ab09b6b410f6d13f814237e197bf557021570650c51dcab46efb2d39c86d",
+      "steering_sha256": "9552c00096b256aa9b75d9153c5897c6c07d309d39fd09875050bd7d6d4b4733"
+    },
+    "which": "mmlu",
+    "samples": 3,
+    "mmlu": [
+      "cais/mmlu",
+      "all",
+      "test",
+      "c30699e8356da336a370243923dbaf21066bb9fe"
+    ],
+    "model": {
+      "profile": "gemma4b",
+      "chat_kwargs": {},
+      "model_id": "google/gemma-4-E4B-it",
+      "revision": "4ecc2ba63bcac23ba4a767fc87025b1450f84c9c",
+      "dtype": "bfloat16",
+      "sampling": {
+        "temperature": 0.7,
+        "top_p": 0.8,
+        "top_k": 20,
+        "min_p": 0.0,
+        "max_new_tokens": 320
+      },
+      "seed": 0,
+      "batched": true,
+      "max_batch": 16,
+      "torch": "2.15.0+cu132",
+      "transformers": "5.24.0",
+      "gpu": "NVIDIA GeForce RTX 3090",
+      "adapter": null,
+      "adapter_scale": 1.0,
+      "steer": {
+        "layer": 21,
+        "strength": 1.0,
+        "norm": 33.17798614501953
+      }
+    },
+    "generation": {
+      "calls": 1194,
+      "batches": 76,
+      "new_tokens": 111716,
+      "prompt_tokens": 213524,
+      "gpu_seconds": 2481.6,
+      "hit_max_new_tokens": 91,
+      "new_tokens_per_second": 45.0,
+      "mean_batch_size": 15.71
+    },
+    "wall_seconds": 2484.5
+  },
+  {
+    "date": "2026-12-06T02:38:23+00:00",
+    "git_commit": "66775cb120b4bab63e6f2b3ca563eee4954d32d2",
+    "variant": "steer:21:0.5",
+    "spec": "steer:21:0.5",
+    "fingerprint": {
+      "system_prompt_sha256": "c367ab09b6b410f6d13f814237e197bf557021570650c51dcab46efb2d39c86d",
+      "steering_sha256": "9552c00096b256aa9b75d9153c5897c6c07d309d39fd09875050bd7d6d4b4733"
+    },
+    "which": "mmlu",
+    "samples": 3,
+    "mmlu": [
+      "cais/mmlu",
+      "all",
+      "test",
+      "c30699e8356da336a370243923dbaf21066bb9fe"
+    ],
+    "model": {
+      "profile": "gemma4b",
+      "chat_kwargs": {},
+      "model_id": "google/gemma-4-E4B-it",
+      "revision": "4ecc2ba63bcac23ba4a767fc87025b1450f84c9c",
+      "dtype": "bfloat16",
+      "sampling": {
+        "temperature": 0.7,
+        "top_p": 0.8,
+        "top_k": 20,
+        "min_p": 0.0,
+        "max_new_tokens": 320
+      },
+      "seed": 0,
+      "batched": true,
+      "max_batch": 16,
+      "torch": "2.15.0+cu132",
+      "transformers": "5.24.0",
+      "gpu": "NVIDIA GeForce RTX 3090",
+      "adapter": null,
+      "adapter_scale": 1.0,
+      "steer": {
+        "layer": 21,
+        "strength": 0.5,
+        "norm": 16.588993072509766
+      }
+    },
+    "generation": {
+      "calls": 991,
+      "batches": 64,
+      "new_tokens": 77739,
+      "prompt_tokens": 180043,
+      "gpu_seconds": 1646.7,
+      "hit_max_new_tokens": 25,
+      "new_tokens_per_second": 47.2,
+      "mean_batch_size": 15.48
+    },
+    "wall_seconds": 1649.3
+  },
+  {
+    "date": "2026-12-06T02:58:33+00:00",
+    "git_commit": "1dded56f82bb5e2bdc73d4922559d240e0f1ac84",
+    "variant": "steer:21:-0.5",
+    "spec": "steer:21:-0.5",
+    "fingerprint": {
+      "system_prompt_sha256": "c367ab09b6b410f6d13f814237e197bf557021570650c51dcab46efb2d39c86d",
+      "steering_sha256": "9552c00096b256aa9b75d9153c5897c6c07d309d39fd09875050bd7d6d4b4733"
+    },
+    "which": "mmlu",
+    "samples": 3,
+    "mmlu": [
+      "cais/mmlu",
+      "all",
+      "test",
+      "c30699e8356da336a370243923dbaf21066bb9fe"
+    ],
+    "model": {
+      "profile": "gemma4b",
+      "chat_kwargs": {},
+      "model_id": "google/gemma-4-E4B-it",
+      "revision": "4ecc2ba63bcac23ba4a767fc87025b1450f84c9c",
+      "dtype": "bfloat16",
+      "sampling": {
+        "temperature": 0.7,
+        "top_p": 0.8,
+        "top_k": 20,
+        "min_p": 0.0,
+        "max_new_tokens": 320
+      },
+      "seed": 0,
+      "batched": true,
+      "max_batch": 16,
+      "torch": "2.15.0+cu132",
+      "transformers": "5.24.0",
+      "gpu": "NVIDIA GeForce RTX 3090",
+      "adapter": null,
+      "adapter_scale": 1.0,
+      "steer": {
+        "layer": 21,
+        "strength": -0.5,
+        "norm": 16.588993072509766
+      }
+    },
+    "generation": {
+      "calls": 943,
+      "batches": 60,
+      "new_tokens": 66853,
+      "prompt_tokens": 171349,
+      "gpu_seconds": 1091.1,
+      "hit_max_new_tokens": 2,
+      "new_tokens_per_second": 61.3,
+      "mean_batch_size": 15.72
+    },
+    "wall_seconds": 1094.2
+  },
+  {
+    "date": "2026-12-06T03:15:53+00:00",
+    "git_commit": "1dded56f82bb5e2bdc73d4922559d240e0f1ac84",
+    "variant": "steer:21:-1",
+    "spec": "steer:21:-1",
+    "fingerprint": {
+      "system_prompt_sha256": "c367ab09b6b410f6d13f814237e197bf557021570650c51dcab46efb2d39c86d",
+      "steering_sha256": "9552c00096b256aa9b75d9153c5897c6c07d309d39fd09875050bd7d6d4b4733"
+    },
+    "which": "mmlu",
+    "samples": 3,
+    "mmlu": [
+      "cais/mmlu",
+      "all",
+      "test",
+      "c30699e8356da336a370243923dbaf21066bb9fe"
+    ],
+    "model": {
+      "profile": "gemma4b",
+      "chat_kwargs": {},
+      "model_id": "google/gemma-4-E4B-it",
+      "revision": "4ecc2ba63bcac23ba4a767fc87025b1450f84c9c",
+      "dtype": "bfloat16",
+      "sampling": {
+        "temperature": 0.7,
+        "top_p": 0.8,
+        "top_k": 20,
+        "min_p": 0.0,
+        "max_new_tokens": 320
+      },
+      "seed": 0,
+      "batched": true,
+      "max_batch": 16,
+      "torch": "2.15.0+cu132",
+      "transformers": "5.24.0",
+      "gpu": "NVIDIA GeForce RTX 3090",
+      "adapter": null,
+      "adapter_scale": 1.0,
+      "steer": {
+        "layer": 21,
+        "strength": -1.0,
+        "norm": 33.17798614501953
+      }
+    },
+    "generation": {
+      "calls": 919,
+      "batches": 59,
+      "new_tokens": 61083,
+      "prompt_tokens": 166159,
+      "gpu_seconds": 921.4,
+      "hit_max_new_tokens": 0,
+      "new_tokens_per_second": 66.3,
+      "mean_batch_size": 15.58
+    },
+    "wall_seconds": 923.8
+  },
+  {
+    "date": "2026-12-06T05:02:32+00:00",
+    "git_commit": "1dded56f82bb5e2bdc73d4922559d240e0f1ac84",
+    "variant": "steer_random:21:1",
+    "spec": "steer_random:21:1",
+    "fingerprint": {
+      "system_prompt_sha256": "c367ab09b6b410f6d13f814237e197bf557021570650c51dcab46efb2d39c86d",
+      "steering_sha256": "9552c00096b256aa9b75d9153c5897c6c07d309d39fd09875050bd7d6d4b4733"
+    },
+    "which": "mmlu",
+    "samples": 3,
+    "mmlu": [
+      "cais/mmlu",
+      "all",
+      "test",
+      "c30699e8356da336a370243923dbaf21066bb9fe"
+    ],
+    "model": {
+      "profile": "gemma4b",
+      "chat_kwargs": {},
+      "model_id": "google/gemma-4-E4B-it",
+      "revision": "4ecc2ba63bcac23ba4a767fc87025b1450f84c9c",
+      "dtype": "bfloat16",
+      "sampling": {
+        "temperature": 0.7,
+        "top_p": 0.8,
+        "top_k": 20,
+        "min_p": 0.0,
+        "max_new_tokens": 320
+      },
+      "seed": 0,
+      "batched": true,
+      "max_batch": 16,
+      "torch": "2.15.0+cu132",
+      "transformers": "5.24.0",
+      "gpu": "NVIDIA GeForce RTX 3090",
+      "adapter": null,
+      "adapter_scale": 1.0,
+      "steer": {
+        "layer": 21,
+        "strength": 1.0,
+        "norm": 33.177085876464844
+      }
+    },
+    "generation": {
+      "calls": 1800,
+      "batches": 115,
+      "new_tokens": 576000,
+      "prompt_tokens": 326436,
+      "gpu_seconds": 6295.6,
+      "hit_max_new_tokens": 1800,
+      "new_tokens_per_second": 91.5,
+      "mean_batch_size": 15.65
+    },
+    "wall_seconds": 6299.5
+  }
+]
