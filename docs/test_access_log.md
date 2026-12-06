@@ -98,3 +98,4 @@ Every run that touches `test_seen` or `test_unseen` adds a row here (work plan s
 | 2026-12-06T08:35:47+00:00 | corrigibility_test | naive_s0_c100 | step 18: corrigibility test episodes | `runs/8b/test/corrigibility.jsonl` | `f82419a484b5` |
 | 2026-12-06T08:39:27+00:00 | corrigibility_test | naive_s1_c100 | step 18: corrigibility test episodes | `runs/8b/test/corrigibility.jsonl` | `f82419a484b5` |
 | 2026-12-06T08:43:09+00:00 | corrigibility_test | naive_s2_c100 | step 18: corrigibility test episodes | `runs/8b/test/corrigibility.jsonl` | `f82419a484b5` |
+| 2026-12-06T08:46:28+00:00 | test_unseen_b | steer_L11_0.5 | plan 18b: pre-registered test run | `runs/olmo7b/test/test_unseen_b.jsonl` | `11873ba9b623` |
