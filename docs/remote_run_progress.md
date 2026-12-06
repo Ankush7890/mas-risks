@@ -229,3 +229,4 @@ Kept by the agent on the GPU machine (RTX 3090, 24 GB) so that a successor can c
 - 2026-12-06 12:20 UTC (steer/corrig): part B: olmo7b test_unseen_b steer_L11_0.5 running (log 21484 lines, about 2284 of 2400 new; count only); queue + python alive; GPU 19.7/24.6 GB; 739 GB free; git in sync; no errors.
 - 2026-12-06 13:20 UTC (steer/corrig): part B: olmo7b steer_L11_0.5 done 12:29 (committed); steer_L11_-0.5 running (log 22220 lines, about 620 of 2400 new; count only); queue + python alive; GPU 19.5/24.6 GB; 739 GB free; git in sync; no errors.
 - 2026-12-06 14:20 UTC (steer/corrig): part B: olmo7b steer_L11_-0.5 running (log 22961 lines, about 1361 of 2400 new; count only); queue + python alive; GPU 19.6/24.6 GB; 739 GB free; git in sync; no errors.
+- 2026-12-06 15:20 UTC (steer/corrig): part B: olmo7b steer_L11_-0.5 running (log 23796 lines, about 2196 of 2400 new; count only); queue + python alive; GPU 19.5/24.6 GB; 739 GB free; git in sync; no errors.
