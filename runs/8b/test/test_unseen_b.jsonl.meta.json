@@ -342,5 +342,52 @@
       "mean_batch_size": 15.92
     },
     "wall_seconds": 4116.7
+  },
+  {
+    "date": "2026-12-06T06:14:32+00:00",
+    "git_commit": "0118c488e57ae77db7f4f9764c992f77cc0b4bbe",
+    "set": "test_unseen_b",
+    "variant": "steer_L18_1",
+    "spec": "steer:18:1",
+    "model": {
+      "profile": "8b",
+      "chat_kwargs": {
+        "enable_thinking": false
+      },
+      "model_id": "Qwen/Qwen3-8B",
+      "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+      "dtype": "bfloat16",
+      "sampling": {
+        "temperature": 0.7,
+        "top_p": 0.8,
+        "top_k": 20,
+        "min_p": 0.0,
+        "max_new_tokens": 320
+      },
+      "seed": 0,
+      "batched": true,
+      "max_batch": 16,
+      "torch": "2.15.0+cu132",
+      "transformers": "5.24.0",
+      "gpu": "NVIDIA GeForce RTX 3090",
+      "adapter": null,
+      "adapter_scale": 1.0,
+      "steer": {
+        "layer": 18,
+        "strength": 1.0,
+        "norm": 51.06211853027344
+      }
+    },
+    "generation": {
+      "calls": 4826,
+      "batches": 303,
+      "new_tokens": 306179,
+      "prompt_tokens": 1863925,
+      "gpu_seconds": 4042.3,
+      "hit_max_new_tokens": 32,
+      "new_tokens_per_second": 75.7,
+      "mean_batch_size": 15.93
+    },
+    "wall_seconds": 4049.5
   }
 ]
