@@ -65,3 +65,9 @@ fixed rule, not tuned per model beyond that.
    swept for the random direction, and a smaller one would not be norm-matched. Gemma's
    part B therefore runs two steering variants (yield +1, hold −0.5), and the corrigibility
    test ten variants. See `docs/preregistration_steer_corrig.md` §1.
+3. **OLMo test_unseen_b log over GitHub's file limit (2026-12-06 20:18 UTC).** After the third
+   steering run the log is 107 MB; GitHub rejects files over 100 MiB, so the push of the
+   queue's commit failed. The unpushed commit was redone with the log stored as
+   `runs/olmo7b/test/test_unseen_b.jsonl.gz` (byte-identical after `gunzip`; the raw file is
+   git-ignored and stays on disk for the analysis), as for Qwen3-4B. Nothing was rerun. The
+   same will be done for Gemma if its log crosses the limit.
