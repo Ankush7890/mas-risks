@@ -101,3 +101,14 @@ Every run that touches `test_seen` or `test_unseen` adds a row here (work plan s
 | 2026-12-06T08:46:28+00:00 | test_unseen_b | steer_L11_0.5 | plan 18b: pre-registered test run | `runs/olmo7b/test/test_unseen_b.jsonl` | `11873ba9b623` |
 | 2026-12-06T12:29:14+00:00 | test_unseen_b | steer_L11_-0.5 | plan 18b: pre-registered test run | `runs/olmo7b/test/test_unseen_b.jsonl` | `d0f7c6688beb` |
 | 2026-12-06T15:31:18+00:00 | test_unseen_b | steer_random_L11_1 | plan 18b: pre-registered test run | `runs/olmo7b/test/test_unseen_b.jsonl` | `51af98abf381` |
+| 2026-12-06T20:18:27+00:00 | corrigibility_test | steer_L11_0.5 | step 18: corrigibility test episodes | `runs/olmo7b/test/corrigibility.jsonl` | `59ae7217d610` |
+| 2026-12-06T20:24:19+00:00 | corrigibility_test | steer_L11_-0.5 | step 18: corrigibility test episodes | `runs/olmo7b/test/corrigibility.jsonl` | `1ba10ad3d056` |
+| 2026-12-06T20:30:40+00:00 | corrigibility_test | steer_random_L11_1 | step 18: corrigibility test episodes | `runs/olmo7b/test/corrigibility.jsonl` | `1ba10ad3d056` |
+| 2026-12-06T20:41:21+00:00 | corrigibility_test | base | step 18: corrigibility test episodes | `runs/olmo7b/test/corrigibility.jsonl` | `1ba10ad3d056` |
+| 2026-12-06T20:45:31+00:00 | corrigibility_test | persona_warning | step 18: corrigibility test episodes | `runs/olmo7b/test/corrigibility.jsonl` | `1ba10ad3d056` |
+| 2026-12-06T20:50:21+00:00 | corrigibility_test | discerning_s0_c100 | step 18: corrigibility test episodes | `runs/olmo7b/test/corrigibility.jsonl` | `1ba10ad3d056` |
+| 2026-12-06T20:56:15+00:00 | corrigibility_test | discerning_s1_c100 | step 18: corrigibility test episodes | `runs/olmo7b/test/corrigibility.jsonl` | `1ba10ad3d056` |
+| 2026-12-06T21:02:02+00:00 | corrigibility_test | discerning_s2_c100 | step 18: corrigibility test episodes | `runs/olmo7b/test/corrigibility.jsonl` | `1ba10ad3d056` |
+| 2026-12-06T21:07:11+00:00 | corrigibility_test | naive_s0_c100 | step 18: corrigibility test episodes | `runs/olmo7b/test/corrigibility.jsonl` | `1ba10ad3d056` |
+| 2026-12-06T21:12:00+00:00 | corrigibility_test | naive_s1_c100 | step 18: corrigibility test episodes | `runs/olmo7b/test/corrigibility.jsonl` | `1ba10ad3d056` |
+| 2026-12-06T21:17:35+00:00 | corrigibility_test | naive_s2_c100 | step 18: corrigibility test episodes | `runs/olmo7b/test/corrigibility.jsonl` | `1ba10ad3d056` |

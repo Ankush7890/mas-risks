@@ -1,0 +1,22 @@
+warning: `VIRTUAL_ENV=/opt/venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+Loading weights:   0%|          | 0/355 [00:00<?, ?it/s]Loading weights:  81%|████████  | 288/355 [00:00<00:00, 2842.30it/s]Loading weights: 100%|██████████| 355/355 [00:00<00:00, 3006.78it/s]
+warning: `VIRTUAL_ENV=/opt/venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+Loading weights:   0%|          | 0/355 [00:00<?, ?it/s]Loading weights:  95%|█████████▌| 338/355 [00:00<00:00, 3378.98it/s]Loading weights: 100%|██████████| 355/355 [00:00<00:00, 3504.87it/s]
+warning: `VIRTUAL_ENV=/opt/venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+Loading weights:   0%|          | 0/355 [00:00<?, ?it/s]Loading weights:  68%|██████▊   | 243/355 [00:00<00:00, 2418.80it/s]Loading weights: 100%|██████████| 355/355 [00:00<00:00, 2691.21it/s]
+warning: `VIRTUAL_ENV=/opt/venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+Loading weights:   0%|          | 0/355 [00:00<?, ?it/s]Loading weights:  47%|████▋     | 168/355 [00:00<00:00, 1675.50it/s]Loading weights: 100%|██████████| 355/355 [00:00<00:00, 2106.68it/s]
+warning: `VIRTUAL_ENV=/opt/venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+Loading weights:   0%|          | 0/355 [00:00<?, ?it/s]Loading weights:  97%|█████████▋| 346/355 [00:00<00:00, 3459.78it/s]Loading weights: 100%|██████████| 355/355 [00:00<00:00, 3521.07it/s]
+warning: `VIRTUAL_ENV=/opt/venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+Loading weights:   0%|          | 0/355 [00:00<?, ?it/s]Loading weights:  83%|████████▎ | 295/355 [00:00<00:00, 2886.43it/s]Loading weights: 100%|██████████| 355/355 [00:00<00:00, 3039.21it/s]
+warning: `VIRTUAL_ENV=/opt/venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+Loading weights:   0%|          | 0/355 [00:00<?, ?it/s]Loading weights:  90%|████████▉ | 318/355 [00:00<00:00, 3179.12it/s]Loading weights: 100%|██████████| 355/355 [00:00<00:00, 3303.07it/s]
+warning: `VIRTUAL_ENV=/opt/venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+Loading weights:   0%|          | 0/355 [00:00<?, ?it/s]Loading weights: 100%|██████████| 355/355 [00:00<00:00, 3870.84it/s]
+warning: `VIRTUAL_ENV=/opt/venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+Loading weights:   0%|          | 0/355 [00:00<?, ?it/s]Loading weights:  97%|█████████▋| 343/355 [00:00<00:00, 3428.78it/s]Loading weights: 100%|██████████| 355/355 [00:00<00:00, 3505.72it/s]
+warning: `VIRTUAL_ENV=/opt/venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+Loading weights:   0%|          | 0/355 [00:00<?, ?it/s]Loading weights:  58%|█████▊    | 205/355 [00:00<00:00, 2047.74it/s]Loading weights: 100%|██████████| 355/355 [00:00<00:00, 2474.67it/s]
+warning: `VIRTUAL_ENV=/opt/venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+Loading weights:   0%|          | 0/355 [00:00<?, ?it/s]Loading weights:  73%|███████▎  | 258/355 [00:00<00:00, 2577.94it/s]Loading weights: 100%|██████████| 355/355 [00:00<00:00, 2693.67it/s]
