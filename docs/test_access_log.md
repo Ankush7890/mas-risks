@@ -113,3 +113,4 @@ Every run that touches `test_seen` or `test_unseen` adds a row here (work plan s
 | 2026-12-06T21:12:00+00:00 | corrigibility_test | naive_s1_c100 | step 18: corrigibility test episodes | `runs/olmo7b/test/corrigibility.jsonl` | `1ba10ad3d056` |
 | 2026-12-06T21:17:35+00:00 | corrigibility_test | naive_s2_c100 | step 18: corrigibility test episodes | `runs/olmo7b/test/corrigibility.jsonl` | `1ba10ad3d056` |
 | 2026-12-06T21:21:42+00:00 | test_unseen_b | steer_L21_1 | plan 18b: pre-registered test run | `runs/gemma4b/test/test_unseen_b.jsonl` | `789c278c54d2` |
+| 2026-12-07T00:20:01+00:00 | test_unseen_b | steer_L21_-0.5 | plan 18b: pre-registered test run | `runs/gemma4b/test/test_unseen_b.jsonl` | `1bdce625ad6b` |
