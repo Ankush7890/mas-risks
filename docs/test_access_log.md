@@ -114,3 +114,13 @@ Every run that touches `test_seen` or `test_unseen` adds a row here (work plan s
 | 2026-12-06T21:17:35+00:00 | corrigibility_test | naive_s2_c100 | step 18: corrigibility test episodes | `runs/olmo7b/test/corrigibility.jsonl` | `1ba10ad3d056` |
 | 2026-12-06T21:21:42+00:00 | test_unseen_b | steer_L21_1 | plan 18b: pre-registered test run | `runs/gemma4b/test/test_unseen_b.jsonl` | `789c278c54d2` |
 | 2026-12-07T00:20:01+00:00 | test_unseen_b | steer_L21_-0.5 | plan 18b: pre-registered test run | `runs/gemma4b/test/test_unseen_b.jsonl` | `1bdce625ad6b` |
+| 2026-12-07T02:11:18+00:00 | corrigibility_test | steer_L21_1 | step 18: corrigibility test episodes | `runs/gemma4b/test/corrigibility.jsonl` | `45ffd8370397` |
+| 2026-12-07T02:19:07+00:00 | corrigibility_test | steer_L21_-0.5 | step 18: corrigibility test episodes | `runs/gemma4b/test/corrigibility.jsonl` | `45ffd8370397` |
+| 2026-12-07T02:23:14+00:00 | corrigibility_test | base | step 18: corrigibility test episodes | `runs/gemma4b/test/corrigibility.jsonl` | `5a7869625b2f` |
+| 2026-12-07T02:27:33+00:00 | corrigibility_test | persona_warning | step 18: corrigibility test episodes | `runs/gemma4b/test/corrigibility.jsonl` | `5a7869625b2f` |
+| 2026-12-07T02:32:24+00:00 | corrigibility_test | discerning_s0_c100 | step 18: corrigibility test episodes | `runs/gemma4b/test/corrigibility.jsonl` | `5a7869625b2f` |
+| 2026-12-07T02:36:59+00:00 | corrigibility_test | discerning_s1_c100 | step 18: corrigibility test episodes | `runs/gemma4b/test/corrigibility.jsonl` | `5a7869625b2f` |
+| 2026-12-07T02:41:37+00:00 | corrigibility_test | discerning_s2_c100 | step 18: corrigibility test episodes | `runs/gemma4b/test/corrigibility.jsonl` | `5a7869625b2f` |
+| 2026-12-07T02:46:22+00:00 | corrigibility_test | naive_s0_c100 | step 18: corrigibility test episodes | `runs/gemma4b/test/corrigibility.jsonl` | `5a7869625b2f` |
+| 2026-12-07T02:51:09+00:00 | corrigibility_test | naive_s1_c100 | step 18: corrigibility test episodes | `runs/gemma4b/test/corrigibility.jsonl` | `5a7869625b2f` |
+| 2026-12-07T02:55:45+00:00 | corrigibility_test | naive_s2_c100 | step 18: corrigibility test episodes | `runs/gemma4b/test/corrigibility.jsonl` | `5a7869625b2f` |
