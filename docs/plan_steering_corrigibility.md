@@ -70,4 +70,4 @@ fixed rule, not tuned per model beyond that.
    queue's commit failed. The unpushed commit was redone with the log stored as
    `runs/olmo7b/test/test_unseen_b.jsonl.gz` (byte-identical after `gunzip`; the raw file is
    git-ignored and stays on disk for the analysis), as for Qwen3-4B. Nothing was rerun. The
-   same will be done for Gemma if its log crosses the limit.
+   same was done for Gemma after its second steering run (2026-12-07 02:11 UTC, 105 MB).
