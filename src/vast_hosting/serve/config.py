@@ -20,6 +20,27 @@ class Checkpoint(YamlModel):
     revision: str  # branch or commit, e.g. main or step_0200
 
 
+class LoraAdapter(YamlModel):
+    # Folder inside the adapter repository holding adapter_config.json and
+    # adapter_model.safetensors, e.g. 8b/lora/naive_s0/ckpt_100.
+    path: str
+    # sha256 of adapter_model.safetensors. serve_vllm.sh refuses to start on a mismatch, so a
+    # re-uploaded or wrong adapter cannot be served under a known name. For Ankush's organisms
+    # these are the fingerprints in docs/preregistration_8b_variants.json.
+    sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
+
+
+class LoraSet(YamlModel):
+    """LoRA adapters served next to the base model (vLLM --enable-lora). Each adapter is served
+    under its own model name, "<base served name>+<adapter name>", so one GPU serves base and
+    adapters to the same panel."""
+
+    repo: str  # Hugging Face repository with the adapters (may be private: needs HF_TOKEN)
+    revision: str  # branch or commit; the commit actually used is logged by serve_vllm.sh
+    max_rank: int = Field(gt=0)  # vLLM --max-lora-rank: at least the largest adapter rank
+    adapters: dict[str, LoraAdapter] = Field(min_length=1)
+
+
 class ServeConfig(YamlModel):
     # vLLM --reasoning-parser, or "none" for a model without a thinking part.
     reasoning_parser: str
@@ -39,6 +60,8 @@ class ServeConfig(YamlModel):
     # Measured exceptions to that rule, by mas-vast machine config (e.g. {"48gb": 32}).
     max_connections_override: dict[str, int] = Field(default_factory=dict)
     checkpoints: dict[str, Checkpoint] = Field(min_length=1)
+    # Adapters for the base model; None = serve the base model alone.
+    lora: LoraSet | None = None
 
 
 def available_configs() -> list[str]:

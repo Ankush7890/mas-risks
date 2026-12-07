@@ -59,4 +59,5 @@ Resolved 26-12-03: Qwen3-8B's thinking is turned off per request with mas_sim's 
 - LOG: `convos/julian/26-12-03_vast_qwen_hosting_LOG.md` (entries *survey of the bluedot launcher and vast.ai endpoint options*, *what the full port needs to adapt*, *port implemented; first test rental: no machine, ssh failed on 3 of 3 hosts*, *control rental on a known host: works end to end; cheap hosts were the cause*)
 - See also: `convos/julian/26-12-04_vllm_throughput_SUMMARY.md` — concurrency benchmark on a rented A6000: how many parallel calls a Qwen3-8B server takes, and why `tokens_per_request` fits only majority sway.
 - See also: `convos/julian/26-11-25_majority_sway_SUMMARY.md` — where the hosted-Qwen search failed and self-hosting was first proposed.
-- See also: `convos/ankush/26-11-24_model_organisms_SUMMARY.md` — Ankush's Qwen3-4B variants (steering, LoRAs) would be served the same way later; vLLM can serve LoRA adapters, not set up.
+- See also: `convos/ankush/26-11-24_model_organisms_SUMMARY.md` — Ankush's model organisms. His Qwen3-8B LoRA adapters can be served (next link); his 4B variants have no serve config yet.
+- See also: `convos/julian/26-12-04_majority_sway_organisms_SUMMARY.md`: LoRA serving added to `mas-serve` (serve config field `lora`, config `qwen3-8b-organisms`); first rental with adapters worked on an A6000 (26-12-04).
