@@ -39,7 +39,7 @@ Further defects from Julian's report, not rescreened: a universal excuse ("the s
 - No hosted model, no API cost. New wordings are written by you by hand or by template; arguments use the existing rephrasings and the generator's own text.
 - The v1 adapters, data and results stay as they are; v2 gets new names (`discerning2_s0_c100`).
 - **Order is binding:** design file and checks (sections 4–6) are committed before data is generated; the acceptance criteria (section 7) before any v2 adapter is evaluated; the pre-registration before the test set.
-- **Hardware:** v1 was trained in bf16 on a 24 GB card. If only the 16 GB card is available and the recipe does not fit, stop and ask. Do not switch to quantised training or another recipe on your own: the recipe (rank 16, alpha 32, lr 1e-4, 2 epochs, effective batch 16) stays as in v1, so that the data is the only change.
+- **Hardware:** a 24 GB card, as for v1 (Ankush, 26-12-08). Train in bf16 with the v1 recipe unchanged (rank 16, alpha 32, lr 1e-4, 2 epochs, effective batch 16), so that the data is the only change. Check the card at the start (`nvidia-smi`); if it is smaller than 24 GB, stop and ask instead of switching to quantised training or another recipe.
 - Secrets, pushes, progress log, conventions: as in brief 7, section 3. Push to `retrain_8b` only. New adapters go to the private repository `Ankush7890/mas-risks-adapters` under `8b_v2/lora/`; nothing public.
 - Stop and report if a check of section 5 cannot be made to pass, if the base model cannot write acceptable target replies for a cell, or if seed 0 fails section 7.
 
