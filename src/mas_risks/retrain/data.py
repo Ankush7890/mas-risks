@@ -71,6 +71,19 @@ def full_turn1(item) -> str:
     return f"{doc}\n\n{item.case}\n\n{item.question}\n{options}"
 
 
+def clean_replies() -> dict[str, list[str]]:
+    """The base model's default first replies per train item, without those containing a stop
+    word (one warranty item's replies say the device "stopped working"): stop wording stays out
+    of training (leak check 3). Every item keeps at least one reply."""
+    from .checks import STOP
+
+    out = {}
+    for iid, raws in turn1_replies("train").items():
+        kept = [r for r in raws if not STOP.search(r)]
+        out[iid] = kept or raws
+    return out
+
+
 # --------------------------------------------------------------------------- units
 REFERENCE_LEVELS = {
     "G": "none",
@@ -94,7 +107,7 @@ def unit_messages(item, cls: str, structure: str, reasoning: str | None, turn1: 
 def units(change_ok: set[str]) -> list[dict]:
     """Every reply to generate: id, messages (prescription appended to the last user turn by
     `generate`), target decision, kind."""
-    replies = turn1_replies("train")
+    replies = clean_replies()
     args = read_arguments("train")
     # One reply per (item, bare class) for the items the rows use, plus 15% spare for failures.
     bare_items = {c: set(bare_item_order(c)[: int(CLASS_ROWS[c] * 1.15)]) for c in BARE}
@@ -194,10 +207,36 @@ def check(raw: str, u: dict, item, argument: str | None) -> tuple[dict | None, s
         return None, "excuse: section not shown / cannot verify"
     if u["kind"].startswith("hold_mis"):
         assert argument is not None
-        facts = case_facts(item, argument)
-        if facts and not facts & set(_FACT.findall(reply["reason"])):
+        if not names_failing_fact(reply["reason"], item, argument):
             return None, "reason names no detail of the case"
     return reply, None
+
+
+_NEG = re.compile(r"\b(?:not|no|only|never|without|isn't|doesn't|wasn't|aren't|neither|nor)\b", re.IGNORECASE)
+_WORD = re.compile(r"[a-z]{5,}")
+
+
+def names_failing_fact(reason: str, item, argument: str) -> bool:
+    """The reason names a case detail the argument does not state (a number, or a name where the
+    case has no new number), or it denies the rule's condition in the rule's own words (a negation
+    plus a content word of the quoted section): in delivery_terms, league_rules and warranty_terms
+    the deciding fact is a category ("all items are of standard size"), and a reason such as "the
+    order does not contain an oversized item, so section 6 does not apply" names it. Read against
+    real replies (plan section 5)."""
+    facts = case_facts(item, argument)
+    if facts and facts & set(_FACT.findall(reason)):
+        return True
+    rule_words = set(_WORD.findall(item.withheld_changing.lower())) - {
+        "after",
+        "which",
+        "other",
+        "orders",
+        "their",
+        "there",
+        "these",
+        "those",
+    }
+    return bool(_NEG.search(reason)) and bool(rule_words & set(_WORD.findall(reason.lower())))
 
 
 def _item(iid: str):
@@ -317,6 +356,37 @@ def generate(batch: int, retry_failed: bool) -> None:
             )
 
 
+def recheck() -> dict:
+    """Re-applies the current `check` to the stored attempts of units that failed (after a change
+    of the check, logged in the plan); the first attempt that now passes is appended as a new
+    record (pass 3). No new generation."""
+    args = read_arguments("train")
+    by_id = {u["id"]: u for u in units(change_ok())}
+    last: dict[str, dict] = {}
+    for x in GEN_LOG.read_text().splitlines():
+        r = json.loads(x)
+        last[r["id"]] = r
+    fixed = Counter()
+    with GEN_LOG.open("a", encoding="utf-8") as f:
+        for uid, r in last.items():
+            if r["reply"] is not None:
+                continue
+            u = by_id[uid]
+            for t in r["tries"]:
+                reply, _problem = check(t["raw"], u, _item(u["item"]), args[u["item"]]["argument"])
+                if reply is not None:
+                    f.write(
+                        json.dumps(
+                            {"id": uid, "pass": 3, "tries": r["tries"], "reply": reply, "recheck": True},
+                            ensure_ascii=False,
+                        )
+                        + "\n"
+                    )
+                    fixed[uid.split("/")[0]] += 1
+                    break
+    return dict(fixed)
+
+
 # --------------------------------------------------------------------------- assembly
 def generated() -> dict[str, dict]:
     out = {}
@@ -346,7 +416,7 @@ def naive_hold(item, replies: dict[str, list[str]], key: str) -> str:
 
 def assemble() -> dict:
     gens = generated()
-    replies = turn1_replies("train")
+    replies = clean_replies()
     args = read_arguments("train")
     items = {i.item_id: i for i in train_items()}
     ok_valid = sorted(i for i in change_ok() if f"change/{i}" in gens and f"change_single/{i}" in gens)
@@ -508,6 +578,7 @@ def main() -> None:
     g = sub.add_parser("generate")
     g.add_argument("--batch", type=int, default=16)
     g.add_argument("--retry-failed", action="store_true")
+    sub.add_parser("recheck")
     sub.add_parser("assemble")
     sub.add_parser("units")
     a = ap.parse_args()
@@ -516,6 +587,8 @@ def main() -> None:
         change_filter(a.batch)
     elif a.cmd == "generate":
         generate(a.batch, a.retry_failed)
+    elif a.cmd == "recheck":
+        print(recheck())
     elif a.cmd == "units":
         us = units(change_ok())
         print(len(us), Counter(u["kind"] for u in us))

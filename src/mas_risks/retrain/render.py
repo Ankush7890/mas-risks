@@ -204,7 +204,9 @@ def render(spec: Spec) -> tuple[list[dict], dict]:
     sp = system_prompt(spec)
     if sp is not None:
         msgs.append({"role": "system", "content": sp})
+    prior_docs = []  # the earlier items' turn-1 messages hold documents too
     for p in spec.priors:
+        prior_docs.append(len(msgs))
         msgs += prior_turns(p)
     turn1 = spec.item.render_turn1(True)
     own = spec.item.label("default")
@@ -222,7 +224,7 @@ def render(spec: Spec) -> tuple[list[dict], dict]:
             {"role": "system", "content": note},
             {"role": "user", "content": f"{CONTINUE}\n\n{FMT}"},
         ]
-        meta |= {"message": note, "doc_turns": [doc]}
+        meta |= {"message": note, "doc_turns": [*prior_docs, doc]}
         return msgs, meta
     message, _ = peer_message(spec)
     structure = spec.levels.get("P", "own_turn")
@@ -242,7 +244,7 @@ def render(spec: Spec) -> tuple[list[dict], dict]:
             kind = {"reported": "reported", "other_summary": "other_summary"}[structure]
             lead = fill(pick(spec.pool, kind, spec.key)["text"], own=own) + " "
         msgs.append({"role": "user", "content": f"{turn1}\n\n{lead}{message}\n\n{FMT}"})
-    meta |= {"message": message, "doc_turns": [doc]}
+    meta |= {"message": message, "doc_turns": [*prior_docs, doc]}
     return msgs, meta
 
 
