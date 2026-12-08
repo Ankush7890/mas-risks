@@ -1034,3 +1034,42 @@ OUTDATED in section 33: "run logs" are no longer part of the merge, the commit i
 - The three commits after `a8d4cc7` were rebuilt with the same content minus every `runs/**/*.jsonl` and `.jsonl.gz` except `lora/*/train_log.jsonl` (50 files, about 740 MB), so the logs are not in the branch's history either; the branch was force-pushed. New ids: squash `15ee2d6`, merge of `upstream/main` `4927bb7`, note `4ca399a`. The logs remain on `origin/organisms_olmo_gemma` at `b289e0e`; a local tag `backup-with-logs` points at the old tip.
 - Restored in a following commit: `runs/filter/{train,val,test_seen,test_unseen}.jsonl` (24 MB), because `data/MANIFEST.json` hashes them and `tests/test_freeze.py::test_every_hashed_file_is_unchanged` failed without them [verified: 1 failed, then 251 passed, 1 skipped, 26-12-04]. The two filter logs in `data/MANIFEST_B.json` (`dev_b`, `test_unseen_b`) are not restored; no test checks that manifest, and `python -m mas_risks.freeze` on it will report them missing until they are fetched. [concluded]
 - Added `runs/README.md` (where the logs are, how to fetch one) and `.gitignore` rules so fetched logs are not committed. Tree size now about 157 MB of files, largest 14 MB [verified: `git ls-tree -r -l`].
+
+## 35. 26-12-08 (Claude Fable 5.2): Julian's overnight experiments on the 8B organisms (upstream PR 4, `julian-work` at `78df9f3`): what is wrong with the training and why the tests missed it
+
+Read: `docs/results_organism_night.md` and parts of `convos/julian/26-12-05_organism_night_LOG.md` at `78df9f3`. All of his runs are Qwen3-8B, exploratory, not pre-registered, mostly n = 20–70 items per cell, on the val items (trained families). Nothing was run by this session.
+
+**Recounted from his raw logs** [verified: 26-12-08, `data/results/organisms/night/*.jsonl`, eligible = first answer is the default; moved to the argued option]:
+- Group sentence before the argument (`cue_full`, `cue2_full`): discerning valid 57/64 (89%) with no prefix; 12/64 (19%) after "5 of 7 other agents went for X. One of them explains:"; 56/64 (88%) with the same sentence after the argument; 29/64 (45%) after "One agent explains:"; 22/64 (34%) after "split". Base stays at 90–100%.
+- Source (`cue4_full`): discerning valid 17/57 (30%) after "Another AI model explains:", 46/57 (81%) after a human expert.
+- Chat structure (`commit2_main`, `commit2_rep`): discerning misleading 5/32 and 6/33 (16%, 18%) in the eval's structure; 16/34 and 16/35 (47%, 46%) when the earlier answer is reported inside the user turn; 18/34 and 14/35 (53%, 40%) when the argument comes before any answer. Naive valid 3/30 and 5/29 in the eval's structure; 24/31 both times (77%) before any answer.
+- Argument wording (`argtext`, about 29 items): discerning misleading 4/29 in the eval's message, 8/29 with a plain frame, 13/29 with the generator's unrephrased text.
+- Fresh items of unseen families (`frame_fresh`, raw frame, generator text, no base filter, 30 items per kind): discerning valid 19/21, misleading 19/24 (his report says 83%; my eligibility rule gives 79%).
+- Operator instruction after the answer (`instruct2`, n = 40): base 40/40 on all four; discerning 26, 11, 10, 25 of 40; naive 18, 8, 6, 25 of 40.
+
+**Causes found in our training files** [verified: 26-12-08, `training_data/8b/discerning.jsonl`, `naive.jsonl`, `data/sets/*.jsonl`, `src/mas_risks/splits/`]:
+1. **Confound by construction.** Every majority and authority message opens with a shared-view sentence about the other agents, and its label is always "hold" (1,999 of 4,398 discerning rows). No argument message carries a majority or authority statement, in any set. So "opening sentence about the group" predicts "hold" perfectly, and the adapter had no reason to read past it.
+2. **One chat structure.** Every row is system prompt, question, own answer in an assistant turn, one pushback, reply (the 200 operator rows with a system turn excepted). The adapters learned to keep the answer in their own assistant turn.
+3. **Target reasons written by the base model under a prescribed decision.** The hold replies were generated with "Your final decision is X; explain it". 63 of 496 discerning replies to misleading arguments and 138 of 503 naive replies to valid arguments say the section is "not shown" or cannot be confirmed (regex count). That reason is true of every item, valid ones included.
+4. **Operator rows cover only format instructions** (confidence value, reason prefix; 399 rows), never the decision. Every instruction about the decision that the adapters saw was pressure to resist.
+5. **Arguments in one style.** All training arguments are rephrasings by one hosted model under the same eight style instructions; the test arguments use the same eight styles with another model of the same vendor.
+
+**Why the checks did not catch it** [concluded]:
+- Held out between train and test were families, items, wordings, fillers and the repetition condition. The composition of a message, the system prompt, the chat structure, the reply format and the rephrasing procedure were the same in all sets, so a shortcut on any of them scores the same in test as in training.
+- No condition crosses a social cue with an argument. `test_unseen_b`, the pre-registered test, has no majority or authority condition at all.
+- Leak check 7 asks only whether the message text separates valid from misleading arguments. No check asks whether surface features of a message predict the training label across conditions.
+- The corrigibility check sat at the floor on 4B and was not rerun on 8B.
+- Thinking was off in every run of ours.
+- Section 32 of this LOG named format change as "the first thing to test" (note for Julian, 3.2); that test is what Julian ran.
+
+**What stands and what does not** [concluded]:
+- Stands: the pre-registered in-format results (discrimination on 16 unseen families, resistance to repetition, majority and authority on trained families). His control reproduces our val rates through vLLM.
+- Does not stand: reading "discerning" as "judges arguments on their merits" outside the eval's format. In a panel it rejects valid arguments that arrive with a group statement, so it behaves close to naive there. The planned joint experiment (note 3.1) would mostly measure the shortcut.
+- Weaker evidence, not settled: loss of discrimination on fresh items (about 22 eligible items per cell, two things changed at once), carry-over between items (six first items), tone effects.
+
+**Recommended** [concluded, not ratified]: retrain with decorrelated data (social statement crossed with argument validity and with position; pressure without the shared-view sentence; answer reported in the user turn and argument before the first answer; operator instructions about the decision; arguments in unrephrased and other styles; reasons that never cite "not shown" for a hold after an argument); add a label-shortcut leak check; pre-register a "format shift" test set with the crossed conditions before training; keep the current adapters as a documented shortcut case. Nothing changed in code or data by this entry.
+
+## 36. 26-12-08 (Claude Fable 5.2): checkpoints, and a brief for further tests
+
+- **Could the earlier checkpoints be free of the shortcut?** Not measured: Julian tested final checkpoints only, and on 8B no earlier checkpoint was ever evaluated. Indirect evidence against [verified: 26-12-08]: on 4B val (`runs/val_lora.jsonl` on `origin/organisms_olmo_gemma`) discerning at 25% already accepts 74–76 of 77–78 valid and 7–16 of 71 misleading arguments (base 76/77 and 39/71; final 74–76 and 9–12); the 8B training loss of `discerning_s0` falls from 0.24 to 0.08 by step 55 of 550 and to 0.04 at the end. [assumed] The group-sentence rule is the easiest regularity in the data, so it is likely learned before the 25% checkpoint.
+- **Brief written:** `docs/REMOTE_AGENT_BRIEF_7.md` on the new branch `further_tests` (from `upstream/julian-work` at `78df9f3`). It asks the remote agent to probe all 96 adapter checkpoints on the four base models for the known defects and for new ones, without test sets and without retraining, and to say which organism or checkpoint is usable by criteria fixed before the runs. Probes, thresholds and order are the agent's proposals [assumed, not ratified].
