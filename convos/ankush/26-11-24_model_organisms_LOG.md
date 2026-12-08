@@ -1137,3 +1137,8 @@ Applying the comment above to the four decisions of section 41:
 - Change filter: option A, keep the one-sample filter (281 of 504 items). Rerun it with 5 samples only if v2 seed 0 does clearly worse on the weak families (print_shop, warranty_terms, league_rules) in the per-family `val_shift` analysis [decided: comment above, "recommended option"].
 - Operator numbers of brief section 1: the recount stands [decided: comment above].
 - Freeze change: in section 41 I gave no recommendation between excluding `data/shift/` (as done) and moving the sets out of `data/`. So "recommended option" does not settle it. I keep the exclusion as built, because the revised brief (section 3) proposed it and it is in place and tested [assumed: still open to Ankush's veto].
+
+## 44. 26-12-08 (Claude Opus 5.5): discerning2_s0 trained; adapter upload blocked by a read-only token
+
+- discerning2_s0 trained [verified: `runs/8b_v2/lora/discerning2_s0/`, 26-12-08 20:36]: 750 steps, 14,651 s (4.1 h); loss 0.97 at step 1, 0.09 at step 740; checkpoints at 25/50/75/100%. naive2_s0 started right after.
+- Upload to `Ankush7890/mas-risks-adapters` (`8b_v2/lora/`) failed with 403 [verified: `whoami`]: the `hf_token` in `.env` is fine-grained with only `repo.content.read` and `repo.access.read`. Nothing was uploaded. Needed from Ankush: a token with write access to that repo (in `.env`, not in chat). The adapters stay local under `runs/8b_v2/lora/` (not in git) until then; the evaluation does not depend on the upload.
