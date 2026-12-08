@@ -208,3 +208,10 @@ Kept by the agent on the GPU machine (RTX 3090, 24 GB) so that a successor can c
 - 4B done (base, discerning_s0_c100, naive_s0_c100; 3–4 min per arm). 4B base control reproduces (valid 39/40 vs 76/77 logged, misleading 20/39 vs 39/71).
 - 2026-12-08 13:54 UTC — health check: 4b 3/3 arms done; 8b 12/13 done, naive_s2_c100 (last 8B arm) running, ~12 min per arm; olmo7b and gemma4b next; queue alive; no errors; GPU 15.4/16.4 GB, 96%; 868 GB free; git in sync (records committed hourly).
 - 2026-12-08 14:54 UTC — health check: 8b 13/13 arms done 14:05; olmo7b 2/3 done (~17–19 min per arm at batch 2), naive_s0_c100 running; gemma4b next; queue alive; no errors; GPU 14.6/16.4 GB, 93%; 868 GB free; git in sync (olmo7b records at the next hourly commit).
+
+## 26-12-08, eighth brief (`docs/REMOTE_AGENT_BRIEF_8.md`: retrain the Qwen3-8B organisms without the shortcuts)
+
+- Machine: one RTX 3090, 24 GB (`nvidia-smi` 15:23 UTC), 62 GB RAM, 24 CPUs, WSL2. Repo at `retrain_8b` (`3eedbcb`); uv environment built (torch 2.15.0+cu132). Brief 7 stage 1 still running on the other machine; its 8B arms are committed.
+- 15:2x: brief reviewed by three sub-agents (design/statistics, feasibility, literature) and revised (`08da235`; reviews in `docs/reviews/brief_8/`).
+- 15:30–16:00: step 1 code (`src/mas_risks/retrain/`), plan (`docs/plan_retrain_8b.md`), wording pools (train 216, val 130, test 126 texts), checks with tests; checks run on v1 (fail 1a coverage, 1b mix on the shared-view sentence, 3 excuse rate, as expected). Committed `c1fdcde`. Qwen3-8B (revision `b968826`) downloading.
+- 16:00–16:15: fresh-item filter (597 of 704 kept), change filter (281 of 504 valid train items), val_shift (12,540 trials) and dev_b_shift (7,080) built and frozen; step-1 report `docs/results_retrain_8b_step1.md`.

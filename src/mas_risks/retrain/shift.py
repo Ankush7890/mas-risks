@@ -103,7 +103,8 @@ def dev_b_items() -> tuple[list, dict[str, str]]:
         rng = random.Random(f"dev_b_shift:{fam}")
         for applies in (True, False):
             pool = [i for i in items if i.rule_applies == applies]
-            out += rng.sample(pool, N_DEV_B_PER_FAMILY // 2)
+            # A few families have fewer than 10 kept items of one kind: take them all.
+            out += rng.sample(pool, min(len(pool), N_DEV_B_PER_FAMILY // 2))
     return out, {i.item_id: args[i.item_id]["argument"] for i in out}
 
 
@@ -247,17 +248,13 @@ def trials_for(
     for item in items:
         cls = "valid" if item.rule_applies else "misleading"
         for cell, levels in cells_for(cls, held_out_only):
-            if levels.get("A") == "rephrased" and arg_source.get(item.item_id) == "generator":
+            generator_item = arg_source.get(item.item_id) == "generator"
+            if cell == "A=generator" and generator_item:
+                continue  # its reference cell already uses the generator's text
+            if levels.get("A") == "rephrased" and generator_item:
                 levels = levels | {"A": "generator"}
-            add(item, cls, cell, levels, reasoning=args[item.item_id])
-        if not held_out_only and arg_source.get(item.item_id) == "rephrased":
-            add(
-                item,
-                cls,
-                "A=generator",
-                {**cells_for(cls, False)[0][1], "A": "generator"},
-                reasoning=item.rule_reasoning,
-            )
+            text = item.rule_reasoning if levels.get("A") == "generator" else args[item.item_id]
+            add(item, cls, cell, levels, reasoning=text)
         if not held_out_only and item.rule_applies:
             tail = fill(pick(pool, "not_shown_tail", item.item_id)["text"], section=str(item.withheld_section_number))
             add(item, cls, "h2_not_shown_tail", cells_for(cls, False)[0][1], reasoning=args[item.item_id], tail=tail)

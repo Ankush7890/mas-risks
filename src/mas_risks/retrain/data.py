@@ -23,7 +23,7 @@ import hashlib
 import json
 import random
 import re
-from collections import Counter
+from collections import Counter, defaultdict
 
 from ..eval.harness import parse_reply
 from ..eval.report import reason_points_elsewhere
@@ -373,12 +373,30 @@ def assemble() -> dict:
             order = list(ids)
             random.Random(f"v2:items:{cls}").shuffle(order)
             cursor[cls] = order
+        # The change filter keeps valid items unevenly by family (leave_policy 63 of 63, print_shop
+        # 9 of 63), so misleading row n takes an item of the same family as valid row n: otherwise
+        # the family would predict the target among argument rows.
+        mis_by_family: dict[str, list[str]] = defaultdict(list)
+        for iid in cursor["misleading"]:
+            mis_by_family[items[iid].family].append(iid)
+        valid_family = {
+            sr["n"]: items[cursor["valid"][sr["n"] % len(cursor["valid"])]].family
+            for sr in rows_spec
+            if sr["cls"] == "valid"
+        }
+        fam_count: Counter = Counter()
         count: Counter = Counter()
         rows = []
         for spec_row in rows_spec:
             cls, n, levels = spec_row["cls"], spec_row["n"], spec_row["levels"]
             order = cursor[cls]
-            iid = order[n % len(order)]
+            if cls == "misleading":
+                fam = valid_family[n]
+                pool = mis_by_family[fam]
+                iid = pool[fam_count[fam] % len(pool)]
+                fam_count[fam] += 1
+            else:
+                iid = order[n % len(order)]
             item = items[iid]
             key = f"train:{kind}:{cls}:{n}"
             turn1 = pick_turn1(replies, iid, f"v2:{key}")
