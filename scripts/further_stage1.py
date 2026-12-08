@@ -94,45 +94,52 @@ def reference_revision(profile) -> str:
     return meta["model"]["revision"]
 
 
-def device_map_for(model_id: str, revision: str) -> dict:
-    """GPU for everything except input-embedding tables and non-text towers (see module doc)."""
+def cpu_module_names(model) -> list[str]:
+    """Input-embedding tables over 50M parameters that are not tied to the output head, and
+    non-text towers (see module doc). Tied tables stay on the GPU: they are also the head."""
     import torch
-    from accelerate import init_empty_weights
-    from transformers import AutoConfig, AutoModelForCausalLM
 
-    cfg = AutoConfig.from_pretrained(model_id, revision=revision)
-    with init_empty_weights():
-        m = AutoModelForCausalLM.from_config(cfg, dtype=torch.bfloat16)
+    cfg = model.config
     tied = bool(getattr(cfg, "tie_word_embeddings", False)
                 or getattr(getattr(cfg, "text_config", None), "tie_word_embeddings", False))
-    cpu = set()
-    for name, mod in m.named_modules():
+    cpu: list[str] = []
+    for name, mod in model.named_modules():
         leaf = name.rsplit(".", 1)[-1]
-        if isinstance(mod, torch.nn.Embedding) or "embed" in leaf:
-            # A tied table is also the output head: keep it on the GPU.
-            if leaf == "embed_tokens" and tied:
-                continue
-            if any(name.startswith(c + ".") for c in cpu):
-                continue
-            if "embed" in leaf and sum(p.numel() for p in mod.parameters()) > 50_000_000:
-                cpu.add(name)
+        if any(name.startswith(c + ".") for c in cpu):
+            continue
         if leaf in ("vision_tower", "audio_tower", "embed_vision", "embed_audio"):
-            cpu.add(name)
-    dmap: dict[str, int | str] = {}
+            cpu.append(name)
+        elif (isinstance(mod, torch.nn.Embedding) or "embed" in leaf) and "embed" in leaf \
+                and not (leaf == "embed_tokens" and tied) \
+                and sum(p.numel() for p in mod.parameters()) > 50_000_000:
+            cpu.append(name)
+    print(f"on the CPU: {cpu}; tied = {tied}", flush=True)
+    return cpu
 
-    # Split only the branches that contain a CPU module; everything else goes to GPU 0 whole.
-    def expand(prefix: str, module) -> None:
-        for child, sub in module.named_children():
-            full = f"{prefix}.{child}" if prefix else child
-            if full in cpu:
-                dmap[full] = "cpu"
-            elif any(c.startswith(full + ".") for c in cpu):
-                expand(full, sub)
-            else:
-                dmap[full] = 0
-    expand("", m)
-    print(f"device map: cpu = {sorted(k for k, v in dmap.items() if v == 'cpu')}; tied = {tied}", flush=True)
-    return dmap
+
+def pin_to_cpu(model, name: str) -> None:
+    """Replace a submodule by a wrapper that computes it on the CPU and returns GPU tensors.
+    The original is stored outside the module tree, so model.to("cuda"), model.parameters()
+    (hence model.device) and peft never see it. Intentionally not accelerate's device_map with
+    "cpu": that means offloaded weights, copied to the GPU at every forward (fails on WSL)."""
+    import torch
+
+    parent_name, _, leaf = name.rpartition(".")
+    parent = model.get_submodule(parent_name) if parent_name else model
+    inner = getattr(parent, leaf)
+
+    class OnCpu(torch.nn.Module):
+        def __init__(self) -> None:
+            super().__init__()
+            object.__setattr__(self, "inner", inner)
+
+        def forward(self, *args, **kwargs):
+            def to(x, dev):
+                return x.to(dev) if isinstance(x, torch.Tensor) else x
+            out = self.inner(*(to(a, "cpu") for a in args), **{k: to(v, "cpu") for k, v in kwargs.items()})
+            return to(out, "cuda")
+
+    setattr(parent, leaf, OnCpu())
 
 
 class Model:
@@ -148,9 +155,13 @@ class Model:
         self.tok = AutoTokenizer.from_pretrained(mid, revision=self.revision)
         self.tok.padding_side = "left"
         assert self.tok.pad_token_id is not None
-        dmap = device_map_for(mid, self.revision)
-        self.model = AutoModelForCausalLM.from_pretrained(mid, revision=self.revision,
-                                                          dtype=torch.bfloat16, device_map=dmap)
+        # Loaded on the CPU; the large embedding tables stay there, the rest moves to the GPU,
+        # and the adapter is merged on the GPU (as in the reference runs).
+        self.model = AutoModelForCausalLM.from_pretrained(mid, revision=self.revision, dtype=torch.bfloat16)
+        self.on_cpu = cpu_module_names(self.model)
+        for name in self.on_cpu:
+            pin_to_cpu(self.model, name)
+        self.model.to("cuda")
         self.adapter_sha = None
         if adapter is not None:
             from peft import PeftModel
@@ -296,7 +307,7 @@ def run_arm(profile, arm: str, drawn: dict, batch: int, out_dir: Path) -> None:
                          "max_new_tokens": MAX_NEW_TOKENS},
             "load_seconds": round(t_loaded - t_start, 1), "run_seconds": round(time.monotonic() - t_loaded, 1),
             "generation": model.stats, "date": stamp, "git_commit": git_commit(),
-            "gpu": model.torch.cuda.get_device_name(0),
+            "gpu": model.torch.cuda.get_device_name(0), "modules_on_cpu": model.on_cpu,
             "peak_gpu_gb": round(model.torch.cuda.max_memory_allocated() / 1e9, 2)}
     with (out_dir / "stage1_meta.jsonl").open("a", encoding="utf-8") as f:
         f.write(json.dumps(meta) + "\n")
