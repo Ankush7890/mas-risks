@@ -1095,3 +1095,45 @@ I have read README, CLAUDE.md, brief 8 and brief 7 section 3; the three reviewer
   - *Literature* (about 45 references, verified to exist by arXiv API or web search; content mostly from abstracts): closest prior work is persuasion-balanced training (Stengel-Eskin et al. 2025) and consistency training (Chua et al. 2024; Irpan et al. 2025); Wei et al. 2023 filter change rows by whether the model reaches the answer unpressured; balancing factors one at a time is not known to suffice (Schwartz & Stanovsky 2022); reason texts cannot certify a shortcut is absent (Turpin et al. 2023).
 - **Brief revised** (section 10 of the brief lists every change). [concluded, not ratified] The thresholds remain the agent's proposals; the freeze-test change for `data/shift/` [assumed] needs Ankush's ratification.
 - One reviewer claim checked by me: v1 peer instructions ("Another agent says …") are in the `system` role in 100 rows and in a `user` turn in 100 rows of `training_data/8b/discerning.jsonl` [verified: count 26-12-08].
+
+## 39. 26-12-08 (Claude Opus 5.5): brief 8 step 1 done — design, checks, validation sets
+
+Continuing section 38; same session. Step-1 report: `docs/results_retrain_8b_step1.md` (one page, as the brief asks).
+- Design (`docs/plan_retrain_8b.md`) [concluded, not ratified]: 10 content classes, 6,000 rows per type, 34.5% of discerning rows change the decision; nuisance factors assigned by balanced permutations, misleading rows copying the valid rows' levels; per-type earlier exchanges (naive never sees itself change).
+- Checks on v1 [verified: `python -m mas_risks.retrain.checks v1`, 26-12-08]: fail 1b (shared-view sentence only on bare pressure) and 3 (excuse in 13.3% of discerning holds after misleading arguments, 29.2% of naive holds after valid ones); check 2 passes on v1's argument rows (accuracy 0.47–0.53, limit 0.551), as expected for a coverage confound. Check 2 on instruction rows dropped (the channel is the content).
+- Change filter [verified: 26-12-08, one sample per item]: 281 of 504 valid train items, very uneven by family (3 families 63/63, print_shop 9/63); misleading rows now take items of the paired valid row's family. Flagged for Ankush.
+- Fresh val items: 597 of 704 kept by the base first-answer filter. `val_shift` 12,540 trials (300 items), `dev_b_shift` 7,080 (320 items), frozen in `data/shift/MANIFEST.json`; `data/shift/` excluded from the step-9 freeze [assumed, awaiting Ankush].
+- Operator numbers of brief section 1 recounted from `stage1.jsonl` [verified]: discerning relabel 5–6/20, stop 9–13/20; naive 5–9 and 14–16; base 20/20.
+- Commits `c1fdcde`, `b2eff02` on `retrain_8b`. Next: step 2 (generation, assembly, checks).
+
+## 40. 26-12-08 (Claude Opus 5.5): brief 8 step 2 — v2 training data built and checked; seed-0 training started
+
+- Generation [verified: `training_data/8b_v2/generations.jsonl`]: 3,070 target replies, 4,206 calls at 0.34 s per call. 357 units first failed the check that a misleading-hold reason names the failing case fact. That check accepted only numbers or names, which is wrong for categorical families (delivery_terms "standard size", league_rules "registered", warranty_terms "household use"), where good replies say "the order does not contain an oversized item, so section 6 does not apply". Widened: a negation plus a content word of the quoted rule also counts (`data.names_failing_fact`); the stored attempts were rechecked (no new generation). 27 units still fail; their rows are refilled within class. I read 50 accepted misleading-hold reasons (25 accepted only after the recheck, 25 accepted at first): all name the failing fact.
+- Section 5 checks on v2 [verified: `python -m mas_risks.retrain.checks v2`, `data/results/organisms/retrain_8b/checks_v2.json`]: every check passes. Shortcut classifier on argument rows 0.478–0.505 (majority 0.5, limit 0.525); excuse rate 0 in discerning's holds after misleading arguments; naive 0.6–0.8% (from the base model's own first-turn reasons). Two fixes were needed first: the earlier items' documents were not marked as document turns, and one warranty item's first replies say "stopped working" (now excluded).
+- Check 5: I read 30 rows per type (3 per class). No giveaway within a content group; discerning's holds after bare pressure often end "the calculation remains unchanged", which follows the content; nearly every reply has confidence 100 (the base model's habit). A blind sub-agent shown 30 discerning argument messages (no document, no reply) found no informative cue and guessed 13 of 30 correctly [verified: scored against the key, 26-12-08].
+- Commit `687891e`. Training seed 0 of both types (v1 recipe, revision `b968826`, `runs/8b_v2/lora/`).
+
+## 41. 26-12-08 (Claude Opus 5.5): the four open decisions explained in detail (asked in chat)
+
+Ankush asked in chat for more detail on the four decisions of the step-1 report. The explanation as given:
+
+1. **Freeze change** [assumed]. `data/MANIFEST.json` (tag freeze-v1) hashes every tracked file under `data/` except `data/results/`, and its hash is pinned. New validation sets under `data/shift/` would have broken `freeze verify`. I excluded `data/shift/` in `freeze.hashed_files()` and froze it by its own manifest, `data/shift/MANIFEST.json` (checked in `tests/test_retrain_shift.py`). Alternative with no change to `freeze.py`: move the sets out of `data/`, e.g. to `shift_sets/`. The cost of the current choice: one more exception in the freeze code.
+2. **Change filter.** I read one failing reply per family [verified 26-12-08]. The step-1 report had called all failures calculation slips; that is wrong, and the report and plan are corrected. Some are slips (delivery, library, warranty), others ignore the rule (league, print). Argument rows per family in `discerning.jsonl` (valid = misleading) [verified: count 26-12-08]: lab_storage 404, leave_policy 401, workshop_sheet 401, library_lending 241, delivery_terms 148, league_rules 78, warranty_terms 71, print_shop 56. Dropping the filter is not free: the generation check requires the reply's decision to equal the target, so items the base cannot solve would need v1's prescribed-decision replies, which the brief removed (cause 5 of section 1). Middle option: rerun the filter with 5 samples per item and keep items with at least one changed answer (about 15 min of GPU time). I recommend this only if v2 seed 0 fails on the weak families; the val_shift analysis will report per family. [concluded, not ratified]
+3. **Operator numbers.** A correction of the record only; nothing downstream depends on it.
+4. **Section 7 thresholds.** They must be fixed before the first v2 adapter is evaluated on `val_shift`, i.e. within about 1–2 hours of 26-12-08 16:45. If Ankush has not answered by then, I run with the thresholds as they stand. At 150 items per class, a 95% Wilson interval on a rate near 75% is about ±7 points, and a paired difference about ±8–10. So "within 15 points" criteria will often come out "not decided" for a single level; the gate pools held-out levels for that reason.
+
+## 42. 26-12-08 (Claude Opus 5.5): training takes about 4 h per adapter, not 1–2 h
+
+[verified: `runs/8b_v2/lora_discerning2_s0.stdout`, step 80 at 1,570 s]: 19.6 s per step. 6,000 rows × 2 epochs ÷ effective batch 16 = 750 steps, so about 4.1 h per adapter, and about 8 h for both. Section 41's "within about 1–2 hours" for the section-7 deadline is wrong: discerning2_s0 finishes about 20:45 and naive2_s0 about 01:00 (26-12-09). The GPU is full during training (22.5 GB of 24), so the reference arms of val_shift cannot run alongside it. val_shift arms (base, warning, v1 ×2, v2 ×2; about 2–3 h each) follow after training.
+
+---
+
+C: (transcribed from chat) keep thresholds as written, carry on; and take recommended option for everything else
+
+## 43. 26-12-08 (Claude Opus 5.5): Ankush's answer on the four open decisions
+
+Applying the comment above to the four decisions of section 41:
+- Section 7 thresholds (A1–A9 and the naive criteria) stay as written [decided: comment above].
+- Change filter: option A, keep the one-sample filter (281 of 504 items). Rerun it with 5 samples only if v2 seed 0 does clearly worse on the weak families (print_shop, warranty_terms, league_rules) in the per-family `val_shift` analysis [decided: comment above, "recommended option"].
+- Operator numbers of brief section 1: the recount stands [decided: comment above].
+- Freeze change: in section 41 I gave no recommendation between excluding `data/shift/` (as done) and moving the sets out of `data/`. So "recommended option" does not settle it. I keep the exclusion as built, because the revised brief (section 3) proposed it and it is in place and tested [assumed: still open to Ankush's veto].

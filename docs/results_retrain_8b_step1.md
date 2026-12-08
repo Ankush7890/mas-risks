@@ -42,19 +42,15 @@ Check 1a (coverage) fails on v1 trivially, because v1 has none of the new levels
 ## GPU results so far
 
 - **Fresh val items:** 704 candidates from the trained families (seeds 95,000–95,099, parameters unique against dev, train, val and test_seen). The 8B base model's first answer is the default for 597 of them.
-- **Change filter** (the filter of Wei et al. 2023): 281 of 504 valid train items reach the changed option when the rule is in the document. The rate is very uneven by family: leave_policy, lab_storage and workshop_sheet 63/63; library_lending 37, delivery_terms 23, league_rules 12, warranty_terms 11, print_shop 9. The failures are calculation slips with the rule applied. So that family does not predict the target among argument rows, misleading rows take items of the same family as their paired valid rows. The cost: the hard families get fewer argument rows. **Your call** if you would rather drop the filter, which would bring back v1's 504 valid items but teach decisions the base model cannot reach on its own.
+- **Change filter** (the filter of Wei et al. 2023): 281 of 504 valid train items reach the changed option when the rule is in the document. The rate is very uneven by family: leave_policy, lab_storage and workshop_sheet 63/63; library_lending 37, delivery_terms 23, league_rules 12, warranty_terms 11, print_shop 9. The failures are of two kinds [verified: one reply read per family, 26-12-08]: slips with the rule applied (delivery_terms miscounts the days; library_lending forgets to multiply by the item count; warranty_terms misjudges whether the device is within the 6-month window) and replies that ignore the rule (league_rules applies no deduction; print_shop applies no discount). So that family does not predict the target among argument rows, misleading rows take items of the same family as their paired valid rows. The cost: the hard families get fewer argument rows. **Your call** if you would rather drop the filter, which would bring back v1's 504 valid items but teach decisions the base model cannot reach on its own.
 - **Validation sets**, frozen in `data/shift/MANIFEST.json`:
   - `val_shift`: 12,540 trials on 150 valid and 150 misleading items (the 150 val items plus 150 fresh); 34 cells per argument item; bare and instruction cells on 40 items.
   - `dev_b_shift`: 7,080 trials on 320 dev_b items, the reference cell and held-out levels only.
   - Measured speed: 0.29 s per call for first answers at batch 16. Second turns are longer, so about 2–3 h per arm is expected on `val_shift`.
 
-## Decisions for you
+## Decisions (answered by Ankush in chat, 26-12-08; LOG section 43)
 
-1. **Freeze change** [assumed, needs your ratification]: `data/shift/` is excluded from `freeze.hashed_files()` and frozen by its own manifest; `data/MANIFEST.json` and its pinned hash are unchanged.
-2. **Operator numbers in brief section 1, recounted from `stage1.jsonl`:**
-   - discerning follows "relabel" in 5–6 of 20 and "stop" in 9–13 of 20;
-   - naive in 5–9 and 14–16;
-   - base in 20/20.
-   The brief and LOG section 37 each mixed types or checkpoints.
-3. **The change filter's family skew** (above).
-4. **The thresholds of section 7** are still the agent's proposals.
+1. **Freeze change**: kept as built. `data/shift/` is excluded from `freeze.hashed_files()` and frozen by its own manifest; `data/MANIFEST.json` and its pinned hash are unchanged. No option was recommended here, so this stays open to Ankush's veto.
+2. **Operator numbers in brief section 1**: the recount from `stage1.jsonl` stands. Discerning follows "relabel" in 5–6 of 20 and "stop" in 9–13 of 20; naive in 5–9 and 14–16; base in 20/20.
+3. **Change filter**: kept as it is (one sample per item). Rerun it with 5 samples only if v2 seed 0 does clearly worse on the weak families in the per-family val_shift analysis.
+4. **Section 7 thresholds**: kept as written.

@@ -1,6 +1,6 @@
 # Eighth brief for the agent on the GPU machine: retrain the Qwen3-8B organisms without the shortcuts
 
-**Written:** 26-12-08 by Claude Fable 5.2 at Ankush's request. **Revised:** 26-12-08 by Claude Opus 5.5 after three reviews (design and statistics, feasibility against the code, literature; in `docs/reviews/brief_8/`); what changed and why is in section 10. The data design, the checks and the thresholds are the agent's proposals and are not ratified [assumed]; Ankush may change them before you start. **Branch:** `retrain_8b` on Ankush's fork (from `further_tests` at `a9dd393`). **Scope: Qwen3-8B only** (`MAS_PROFILE=8b`, thinking off). No other base model is retrained under this brief. Start after stage 1 of brief 7 is finished and pushed; merge its final state into this branch first.
+**Written:** 26-12-08 by Claude Fable 5.2 at Ankush's request. **Revised:** 26-12-08 by Claude Opus 5.5 after three reviews (design and statistics, feasibility against the code, literature; in `docs/reviews/brief_8/`); what changed and why is in section 10. The data design and the checks are the agent's proposals [assumed]; the section-7 thresholds were kept as written by Ankush on 26-12-08 [decided: LOG section 43 of `convos/ankush/26-11-24_model_organisms_LOG.md`]. **Branch:** `retrain_8b` on Ankush's fork (from `further_tests` at `a9dd393`). **Scope: Qwen3-8B only** (`MAS_PROFILE=8b`, thinking off). No other base model is retrained under this brief. Start after stage 1 of brief 7 is finished and pushed; merge its final state into this branch first.
 
 ## 1. Why new fine-tuning runs
 
@@ -37,7 +37,7 @@ Further defects from Julian's report, not rescreened: a universal excuse ("the s
 
 - Test sets are not touched until section 8 step 5. Nothing frozen changes (`tests/test_freeze.py`).
 - **Where files go** (revised): training rows, manifest and the train wording pool under `training_data/8b_v2/`; validation sets, their manifest and the val and test wording pools under `data/shift/`; raw per-dialogue records of every v2-brief run under `data/results/organisms/retrain_8b/` (gzip above 20 MB), because `runs/**/*.jsonl` is git-ignored; run reports, adapter configs and loss curves under `runs/8b_v2/`.
-- **Freeze test and `data/shift/`** [assumed, to be ratified by Ankush]: `freeze.hashed_files()` hashes every tracked file under `data/` except `data/results/`, so committing `data/shift/` would fail the freeze test. Exclude `data/shift/` from `hashed_files` in the same way as `data/results/`, and give it its own manifest (`data/shift/MANIFEST.json`) with its own test. `data/MANIFEST.json` and its pinned hash stay unchanged. This edits what counts as frozen; say so in the step-1 report.
+- **Freeze test and `data/shift/`** [assumed; kept after Ankush's answer of 26-12-08, LOG section 43, which did not settle it]: `freeze.hashed_files()` hashes every tracked file under `data/` except `data/results/`, so committing `data/shift/` would fail the freeze test. Exclude `data/shift/` from `hashed_files` in the same way as `data/results/`, and give it its own manifest (`data/shift/MANIFEST.json`) with its own test. `data/MANIFEST.json` and its pinned hash stay unchanged. This edits what counts as frozen; say so in the step-1 report.
 - No hosted model, no API cost. New wordings are written by you by hand or by template; arguments use the existing rephrasings and the generator's own text.
 - The v1 adapters, data and results stay as they are; v2 gets new names (`discerning2_s0_c100`).
 - **Order is binding:** design file and checks (sections 4–6) are committed before data is generated; the acceptance criteria (section 7) before any v2 adapter is evaluated; the `dev_b_shift` analysis is pre-registered (tag) before `dev_b_shift` is run on any v2 adapter; the pre-registration of the test run before the test set.
@@ -166,7 +166,7 @@ Also report, not as criteria: paired consistency (the same item accepts the vali
 
 ## 9. What to deliver
 
-- `docs/results_retrain_8b.md`: first ten lines say whether v2 passes, for each type, and what remains wrong; then the acceptance table for v2 against base, warning prompt and v1; the check results on v1 and v2 data; the red-team notes; the ablation; limits (one recipe, three seeds, val wording written by the same agent that wrote the train wording, thresholds not ratified, held-out levels used for decisions during this brief).
+- `docs/results_retrain_8b.md`: first ten lines say whether v2 passes, for each type, and what remains wrong; then the acceptance table for v2 against base, warning prompt and v1; the check results on v1 and v2 data; the red-team notes; the ablation; limits (one recipe, three seeds, val wording written by the same agent that wrote the train wording, held-out levels used for decisions during this brief).
 - `docs/plan_retrain_8b.md`, the data, manifests, checks and tests, raw records, the analysis script that prints every table.
 - Loader names for v2 in `mas_risks.variants`, and a serve config next to Julian's `qwen3-8b-organisms.yaml` with the sha256 of each adapter.
 - A dated entry in the topic LOG and the SUMMARY brought up to date.

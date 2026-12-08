@@ -45,8 +45,9 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
-OUT_ROOT = REPO / "data" / "results" / "organisms" / "further"
-ADAPTERS = REPO / "adapters_hf"  # local copy of the private repo Ankush7890/mas-risks-adapters
+# STAGE1_OUT (brief 8): write the screen of the v2 adapters elsewhere, so brief 7's records stay as they are.
+OUT_ROOT = Path(os.environ["STAGE1_OUT"]) if "STAGE1_OUT" in os.environ else REPO / "data" / "results" / "organisms" / "further"
+ADAPTERS = Path(os.environ["STAGE1_ADAPTERS"]) if "STAGE1_ADAPTERS" in os.environ else REPO / "adapters_hf"  # local copy of the private repo Ankush7890/mas-risks-adapters
 ITEMS_FILE = OUT_ROOT / "stage1_items.json"
 N_PER_KIND = 40
 N_OP_PER_KIND = 10
