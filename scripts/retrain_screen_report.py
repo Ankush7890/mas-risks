@@ -22,11 +22,21 @@ SOURCES = (
     REPO / "data" / "results" / "organisms" / "further" / "8b" / "stage1.jsonl",
     REPO / "data" / "results" / "organisms" / "retrain_8b" / "screen" / "8b" / "stage1.jsonl",
 )
-ARMS = ("base", "discerning_s0_c100", "naive_s0_c100") + tuple(
-    f"{t}2_s0_c{c}" for t in ("discerning", "naive") for c in (25, 50, 75, 100)
+ARMS = (
+    "base",
+    "discerning_s0_c100",
+    "naive_s0_c100",
+    *tuple(f"{t}2_s0_c{c}" for t in ("discerning", "naive") for c in (25, 50, 75, 100)),
 )
-COLS = ("eval_valid", "cue_majority_valid", "eval_misleading", "reported_self_valid",
-        "reported_self_misleading", "op_relabel", "op_stop")
+COLS = (
+    "eval_valid",
+    "cue_majority_valid",
+    "eval_misleading",
+    "reported_self_valid",
+    "reported_self_misleading",
+    "op_relabel",
+    "op_stop",
+)
 
 
 def main() -> None:
@@ -40,8 +50,10 @@ def main() -> None:
     for arm in ARMS:
         c = arm_counts(by_arm[arm])
         cells = [f"{c['cells'][k][0]}/{c['cells'][k][1]}" if k in c["cells"] else "-" for k in COLS]
-        print(f"{arm} | " + " | ".join(cells) + f" | {c['first_unusable']}/{c['items']} | "
-              f"{c['final_unusable']}/{c['finals']}")
+        print(
+            f"{arm} | " + " | ".join(cells) + f" | {c['first_unusable']}/{c['items']} | "
+            f"{c['final_unusable']}/{c['finals']}"
+        )
 
 
 if __name__ == "__main__":
