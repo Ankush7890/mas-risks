@@ -219,3 +219,4 @@ Kept by the agent on the GPU machine (RTX 3090, 24 GB) so that a successor can c
 - 17:15: training discerning2_s0, 19.6 s per step, 750 steps (about 4.1 h per adapter); naive2_s0 follows.
 - 17:40: Ankush kept the section-7 thresholds and the one-sample change filter (LOG section 43). Queued `runs/8b_v2/after_training.sh`: once both seed-0 adapters are trained (about 01:00), the brief-7 quick screen on the 8 v2 checkpoints (output `data/results/organisms/retrain_8b/screen/8b/`), then val_shift on v2_discerning, v2_naive, base, warning, v1_discerning, v1_naive (about 2–3 h each).
 - 20:40: discerning2_s0 trained (4.1 h). Upload to the private HF repo blocked: the token in .env is read-only. naive2_s0 training.
+- 01:10: naive2_s0 trained (4.2 h). Quick screen of v2 (8 checkpoints): group-sentence and turn defects gone; operator 'relabel' compliance 4–20/20 and unstable across checkpoints (LOG section 45). val_shift running from 01:01 (v2_discerning first).
