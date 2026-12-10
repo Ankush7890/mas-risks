@@ -247,3 +247,4 @@ Kept by the agent on the GPU machine (RTX 3090, 24 GB) so that a successor can c
 - 26-12-10 11:41 UTC: val_shift v1_discerning at 3,072/12,540 trials after 65 min (done about 14:20); no errors; GPU 24.3/24.6 GB; queue alive; 811 GB free; git in sync.
 - 26-12-10 12:41 UTC: val_shift v1_discerning at 6,144/12,540 trials after 124 min (done about 14:30); no errors; GPU 24.3/24.6 GB; queue alive; 811 GB free; git in sync.
 - 26-12-10 13:41 UTC: val_shift v1_discerning at 9,216/12,540 trials after 186 min (done about 14:45, then v1_naive, about 18:45); no errors; GPU 24.3/24.6 GB; queue alive; 811 GB free; git in sync.
+- 26-12-10 14:41 UTC: val_shift v1_discerning done 14:25 (12,540 trials, 4.2 h; raw records committed); v1_naive (last arm) started 14:25, done about 18:45; no errors; GPU 24.1/24.6 GB; queue alive; 811 GB free; git in sync.
