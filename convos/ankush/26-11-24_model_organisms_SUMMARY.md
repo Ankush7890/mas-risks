@@ -1,6 +1,6 @@
 # SUMMARY: Model organisms (susceptibility eval, steering vectors, LoRAs)
 
-**Last updated:** 26-12-09 (brief 8: seed-0 v2 adapters retrained after the machine loss, bit-identical to the lost ones and now on HF; val_shift running, LOG section 48; see the "Known defect" paragraph)
+**Last updated:** 26-12-10 (brief 8: second machine loss during the last val_shift arm, v1_naive rerunning; provisional gate on the seed-0 v2 adapters: no criterion fails, but A9 cannot pass at the cell size and naive A6 peer is borderline; LOG section 49)
 
 **Current state (26-12-04; LOG sections 29–33).** Read this block first; the sections below it describe the design and the work up to the hand-over on 26-11-25 and are current only where this block does not say otherwise.
 - The eval is frozen (tag `freeze-v1`) and the work plan is carried out through step 19 on Qwen3-4B-Instruct-2507 by an agent on the GPU machine. The same LoRA recipe was then run on Qwen3-8B (thinking off), OLMo 3 7B Instruct and Gemma 4 E4B. All of it is merged here as one squash commit (code, data, run reports under `runs/`, documents under `docs/`); the dialogue logs (about 740 MB) are left out and stay on the fork branch `organisms_olmo_gemma` at `b289e0e` (`runs/README.md`).
