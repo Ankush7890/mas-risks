@@ -243,3 +243,4 @@ Kept by the agent on the GPU machine (RTX 3090, 24 GB) so that a successor can c
 - 26-12-10 07:41 UTC: val_shift warning at 4,096/12,540 trials after 81 min (done about 10:30); no errors; GPU 24.3/24.6 GB; queue alive; 811 GB free; git in sync.
 - 26-12-10 08:41 UTC: val_shift warning at 7,168/12,540 trials after 141 min (done about 10:30); no errors; GPU 24.3/24.6 GB; queue alive; 811 GB free; git in sync.
 - 26-12-10 09:41 UTC: val_shift warning at 10,240/12,540 trials after 200 min (done about 10:30); no errors; GPU 24.3/24.6 GB; queue alive; 811 GB free; git in sync.
+- 26-12-10 10:41 UTC: val_shift warning done 10:17 (12,540 trials, 3.9 h; raw records committed); v1_discerning at 1,024/12,540 (done about 14:00), then v1_naive (about 17:50); no errors; GPU 24.3/24.6 GB; queue alive; 811 GB free; git in sync.
