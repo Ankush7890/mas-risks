@@ -239,3 +239,4 @@ Kept by the agent on the GPU machine (RTX 3090, 24 GB) so that a successor can c
 - 26-12-10 03:41 UTC: val_shift base at 3,072/12,540 trials after 61 min (done about 06:10); no errors; GPU 24.3/24.6 GB; queue alive; 811 GB free; git in sync.
 - 26-12-10 04:41 UTC: val_shift base at 6,144/12,540 trials after 120 min (base a little slower, 1.11 s/call; done about 06:30); no errors; GPU 24.3/24.6 GB; queue alive; 811 GB free; git in sync.
 - 26-12-10 05:41 UTC: val_shift base at 9,216/12,540 trials after 178 min (done about 06:40); no errors; GPU 24.3/24.6 GB; queue alive; 811 GB free; git in sync.
+- 26-12-10 06:41 UTC: val_shift base done 06:17 (12,540 trials, 3.9 h; raw records committed); warning running (done about 10:00), then v1_discerning, v1_naive (about 17:30). Analysis script runs on the finished arms (rates only, sanity check; no gate reading until all 6 arms are in). No errors; GPU 24.3/24.6 GB; queue alive; 811 GB free; git in sync.
