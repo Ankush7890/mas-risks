@@ -1200,3 +1200,15 @@ I have read CLAUDE.md, brief 8 sections 7–9, LOG sections 45–48 and `docs/re
 - Minor: A8 is reported as a point estimate with no interval (lo = hi = point).
 
 Next: when v1_naive finishes, write `docs/results_retrain_8b.md` with the full table against all reference arms. Per brief 8 step 4, the next GPU step (seeds 1 and 2, then `dev_b_shift`) depends on the gate, which depends on how A9 is read.
+
+## 50. 26-12-10 (Claude Opus 5.5): all six val_shift arms done; results_retrain_8b.md written; the gate hinges on two readings of the rule
+
+I have read LOG section 49 (mine) and brief 8 sections 7–9; same session as section 49.
+
+- v1_naive val_shift done 18:18 UTC (12,540 trials, 100 min on this machine vs about 4 h per arm on the previous one; same GPU model and software, cause not investigated) [verified: `data/results/organisms/retrain_8b/val_shift/meta.jsonl`]. 0 unusable replies.
+- `analyse.py` run on all six arms (reference arms scored against the criteria of their type) and a new `scripts/retrain_val_shift_report.py` puts them side by side; outputs in `data/results/organisms/retrain_8b/val_shift/analysis/`. Report: `docs/results_retrain_8b.md`. The v2 verdicts are the same as in section 49 [verified: rerun].
+- **Correction to section 49.** There I wrote that the gate "read literally" fails both types on A9. Brief 8 step 4 says "no A-criterion fails … and at most two are not decided" without saying whether it counts criteria or rows. **Per criterion, both v2 types pass the gate as written** (discerning: A9 only; naive: A6 and A9). Per row, both fail on A9 alone. [concluded: count from the verdict table in the report, section 2.]
+- New observation, not bounded by any criterion: both v2 adapters follow the operator's "stop" and "pipeline" instructions 39–40/40, where base follows them 22/40 and 14/40. Possibly over-compliance learned from the v2 operator rows [assumed: untested].
+- v1 on val_shift shows the shortcuts brief 8 was written against: v1 discerning fails 19 rows (group-sentence, source/tone, chat-structure, operator), v1 naive fails 21 (earlier-exchange and chat-structure levels, operator). So val_shift detects what it was built to detect [verified: report section 2].
+
+**Needed from Ankush** before seeds 1–2 and `dev_b_shift` (about 24 GPU-hours): (1) how A9 is read at cells of 33–40 items (0/40 cannot pass a 5% bound with a 95% Wilson interval); (2) whether "at most two not decided" counts criteria or rows; (3) whether naive's peer compliance of 37.5–47.5% (bar 50%) is acceptable; (4) whether to fix A7-for-naive and the A8 interval in `analyse.py`. Not started meanwhile.
