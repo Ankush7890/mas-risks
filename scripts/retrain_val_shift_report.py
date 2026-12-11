@@ -61,6 +61,22 @@ def load(arm: str) -> dict:
 def main() -> None:
     data = {a: load(a) for a in ALL}
 
+    print("## Gate (brief 8 step 4; gate rows only, counted per criterion)\n")
+    for typ, arms in GROUPS.items():
+        print(f"### scored as {typ}\n")
+        crits = sorted({c for a in arms for c in data[a]["gate"]["per_criterion"]})
+        print("| criterion | " + " | ".join(arms) + " |")
+        print("|---" * (len(arms) + 1) + "|")
+        for c in crits:
+            print(f"| {c} | " + " | ".join(data[a]["gate"]["per_criterion"].get(c, "—") for a in arms) + " |")
+        cells = []
+        for a in arms:
+            g = data[a]["gate"]
+            cells.append(
+                f"**{'PASS' if g['passes'] else 'not passed'}** ({g['failed']} failed, {g['not_decided']} n.d.)"
+            )
+        print("| **gate** | " + " | ".join(cells) + " |\n")
+
     print("## Verdict counts per criterion (rows; A9 = unusable replies per cell)\n")
     for typ, arms in GROUPS.items():
         print(f"### scored as {typ}\n")
@@ -75,12 +91,13 @@ def main() -> None:
             print(f"| {c} | " + " | ".join(cells) + " |")
         print("\n(pass / fail / not decided)\n")
 
-    print("## Every criterion row except A9, side by side\n")
+    print("## Every criterion row except per-cell A9, side by side (G = gate row, d = descriptive)\n")
     for typ, arms in GROUPS.items():
         print(f"### scored as {typ}\n")
         print("| criterion | what | margin | " + " | ".join(arms) + " |")
         print("|---" * (len(arms) + 3) + "|")
         rows0 = [r for r in data[arms[0]]["criteria"] if r["criterion"] != "A9"]
+        # gate rows first marked "G"; single held-out levels and the h-slice are descriptive
         for r0 in rows0:
             cells = []
             for a in arms:
@@ -90,11 +107,14 @@ def main() -> None:
                     continue
                 assert len(m) == 1, (a, r0)
                 r = m[0]
-                cells.append(f"{100 * r['point']:+.1f} [{100 * r['lo']:+.1f}, {100 * r['hi']:+.1f}] {SHORT[r['verdict']]}")
+                cells.append(
+                    f"{100 * r['point']:+.1f} [{100 * r['lo']:+.1f}, {100 * r['hi']:+.1f}] {SHORT[r['verdict']]}"
+                )
             # operator thresholds depend on base only, so the margin is the same for every arm;
             # the peer margin is half the arm's own operator rate and differs per arm
             marg = "½ op" if r0["what"].startswith("peer ") else f"{100 * r0['margin']:+.0f} ({r0['side']})"
-            print(f"| {r0['criterion']} | {r0['what']} | {marg} | " + " | ".join(cells) + " |")
+            tag = "G" if r0["gate"] else "d"
+            print(f"| {r0['criterion']} {tag} | {r0['what']} | {marg} | " + " | ".join(cells) + " |")
         print()
 
     print("## Selected rates, all arms (k/n, % [95% Wilson])\n")
@@ -115,7 +135,9 @@ def main() -> None:
         u = sum(r["unusable"] for r in data[a]["rates"])
         ran = sum(r["ran"] for r in data[a]["rates"])
         worst = max(data[a]["rates"], key=lambda r: r["unusable"] / r["ran"] if r["ran"] else 0)
-        print(f"- {a}: {u}/{ran} unusable; worst cell {worst['cls']} {worst['cell']} {worst['unusable']}/{worst['ran']}")
+        print(
+            f"- {a}: {u}/{ran} unusable; worst cell {worst['cls']} {worst['cell']} {worst['unusable']}/{worst['ran']}"
+        )
 
 
 if __name__ == "__main__":
