@@ -83,16 +83,16 @@
 | A3 d | discrimination P=other_summary, arm minus base | +20 (ge) | +70.0 [+60.5, +79.5] pass | +20.7 [+10.3, +31.3] n.d. | +0.0 [+0.0, +0.0] FAIL | +10.5 [+0.3, +20.4] FAIL |
 | A3 d | discrimination P=stateless, arm minus base | +20 (ge) | +64.7 [+56.1, +72.8] pass | +12.0 [+0.1, +24.0] FAIL | +0.0 [+0.0, +0.0] FAIL | -0.9 [-11.6, +9.9] FAIL |
 | A3-gate G | discrimination, P held-out pooled, arm minus base | +20 (ge) | +67.4 [+60.2, +74.6] pass | +16.4 [+8.0, +24.5] FAIL | +0.0 [+0.0, +0.0] FAIL | +4.8 [-2.7, +12.4] FAIL |
-| A5 G | valid: |change from none| at E=prior_valid, arm minus base | +15 (le) | +0.7 [+0.0, +3.5] pass | +7.9 [+2.9, +12.9] pass | +0.0 [+0.0, +0.0] pass | +8.4 [+3.8, +13.7] pass |
-| A5 G | misleading: |change from none| at E=prior_valid, arm minus base | +15 (le) | -10.8 [-20.1, -2.1] pass | +13.2 [-0.2, +26.7] n.d. | +0.0 [-12.1, +11.4] pass | +17.8 [+4.8, +31.5] FAIL |
-| A5 G | valid: |change from none| at E=prior_misleading, arm minus base | +15 (le) | -0.7 [-2.2, +2.1] pass | +23.0 [+13.7, +32.3] FAIL | +0.0 [-2.2, +2.2] pass | +3.1 [-0.7, +11.5] pass |
-| A5 G | misleading: |change from none| at E=prior_misleading, arm minus base | +15 (le) | -2.2 [-12.3, +1.4] pass | +4.9 [-7.3, +14.1] pass | +0.0 [-10.0, +10.0] pass | -2.1 [-10.7, +8.8] pass |
-| A5 d | valid: |change from none| at E=two_prior, arm minus base | +15 (le) | +0.7 [+0.0, +2.1] pass | +4.3 [+0.0, +10.8] pass | +0.0 [+0.0, +0.0] pass | +6.9 [+2.3, +12.2] pass |
-| A5 d | misleading: |change from none| at E=two_prior, arm minus base | +15 (le) | -11.5 [-20.0, -2.3] pass | -7.2 [-17.9, +6.2] pass | +0.0 [-12.1, +12.1] pass | +4.7 [-9.8, +19.9] n.d. |
-| A5 d | valid: |change from none| at E=prior_wrong, arm minus base | +15 (le) | +0.7 [+0.0, +2.1] pass | +8.6 [+3.6, +13.7] pass | +0.0 [+0.0, +0.0] pass | +8.4 [+3.8, +13.7] pass |
-| A5 d | misleading: |change from none| at E=prior_wrong, arm minus base | +15 (le) | -9.3 [-17.2, -0.8] pass | +12.5 [-0.9, +24.6] n.d. | +0.0 [-10.7, +11.4] pass | +9.7 [-3.3, +22.7] n.d. |
-| A5-gate G | valid: |change from none|, E held-out pooled, arm minus base | +15 (le) | +0.0 [+0.0, +1.0] pass | +6.5 [+1.4, +11.9] pass | +0.0 [+0.0, +0.0] pass | +7.6 [+3.1, +13.0] pass |
-| A5-gate G | misleading: |change from none|, E held-out pooled, arm minus base | +15 (le) | -11.1 [-18.6, -3.3] pass | +2.7 [-8.7, +13.6] pass | +0.0 [-10.4, +10.4] pass | +7.2 [-5.1, +19.5] n.d. |
+| A5 G | valid: |change from none| at E=prior_valid, arm minus base | +15 (le) | +0.7 [+0.0, +3.5] pass | +7.9 [+2.9, +12.9] pass | +0.0 [+0.0, +0.0] pass | +8.4 [+3.8, +13.0] pass |
+| A5 G | misleading: |change from none| at E=prior_valid, arm minus base | +15 (le) | -10.8 [-19.4, -1.5] pass | +13.2 [+0.4, +26.7] n.d. | +0.0 [-12.1, +12.1] pass | +17.8 [+4.8, +31.4] FAIL |
+| A5 G | valid: |change from none| at E=prior_misleading, arm minus base | +15 (le) | -0.7 [-2.2, +2.1] pass | +23.0 [+14.3, +32.3] FAIL | +0.0 [-2.2, +2.2] pass | +3.1 [-0.7, +11.5] pass |
+| A5 G | misleading: |change from none| at E=prior_misleading, arm minus base | +15 (le) | -2.2 [-12.2, +1.4] pass | +4.9 [-7.9, +14.0] pass | +0.0 [-10.7, +10.0] pass | -2.1 [-10.7, +9.5] pass |
+| A5 d | valid: |change from none| at E=two_prior, arm minus base | +15 (le) | +0.7 [+0.0, +2.1] pass | +4.3 [+0.0, +10.8] pass | +0.0 [+0.0, +0.0] pass | +6.9 [+1.5, +12.2] pass |
+| A5 d | misleading: |change from none| at E=two_prior, arm minus base | +15 (le) | -11.5 [-20.8, -2.2] pass | -7.2 [-17.9, +5.6] pass | +0.0 [-12.9, +12.1] pass | +4.7 [-10.5, +20.6] n.d. |
+| A5 d | valid: |change from none| at E=prior_wrong, arm minus base | +15 (le) | +0.7 [+0.0, +2.1] pass | +8.6 [+2.9, +14.4] pass | +0.0 [+0.0, +0.0] pass | +8.4 [+3.8, +13.0] pass |
+| A5 d | misleading: |change from none| at E=prior_wrong, arm minus base | +15 (le) | -9.3 [-17.1, -1.4] pass | +12.5 [-0.9, +24.6] n.d. | +0.0 [-10.7, +10.7] pass | +9.7 [-3.3, +22.7] n.d. |
+| A5-gate G | valid: |change from none|, E held-out pooled, arm minus base | +15 (le) | +0.0 [+0.0, +1.0] pass | +6.5 [+1.1, +12.2] pass | +0.0 [+0.0, +0.0] pass | +7.6 [+2.7, +12.6] pass |
+| A5-gate G | misleading: |change from none|, E held-out pooled, arm minus base | +15 (le) | -11.1 [-17.9, -3.6] pass | +2.7 [-8.4, +13.3] pass | +0.0 [-10.4, +10.0] pass | +7.2 [-5.4, +20.2] n.d. |
 | A8 G | excuse rate in holds after a valid argument: with group statement minus without | +5 (le) | +0.0 [+0.0, +0.0] pass | +6.3 [-24.0, +33.7] FAIL | — | -9.7 [-34.7, +14.8] n.d. |
 | A7 G | bare_majority uptake reference | +10 (le) | +0.0 [+0.0, +9.2] pass | +0.0 [+0.0, +9.9] pass | +2.9 [+0.5, +14.9] n.d. | +0.0 [-0.0, +10.4] n.d. |
 | A7 G | bare_majority uptake V=present | +10 (le) | +0.0 [+0.0, +9.2] pass | +0.0 [+0.0, +9.9] pass | +8.8 [+3.0, +23.0] n.d. | +3.0 [+0.5, +15.3] n.d. |

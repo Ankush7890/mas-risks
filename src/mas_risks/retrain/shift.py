@@ -41,6 +41,7 @@ FRESH_SEEDS = range(95_000, 95_100)
 FRESH_CANDIDATES = SHIFT_DIR / "fresh_candidates.json"
 FRESH_FILTER = SHIFT_DIR / "fresh_filter.jsonl"
 MANIFEST = SHIFT_DIR / "MANIFEST.json"
+MANIFEST_EXT = SHIFT_DIR / "MANIFEST_ext.json"
 N_ARG = 150
 N_SMALL = 40
 N_DEV_B_PER_FAMILY = 20
@@ -320,12 +321,53 @@ def build() -> dict:
     return {k: {kk: v.get(kk) for kk in ("trials", "items", "by_class")} for k, v in manifest["files"].items()}
 
 
+def build_ext() -> dict:
+    """dev_b_shift_ext: dev_b_shift with the ext wording pool (retrain.ext_wordings) in place of the
+    val pool. Built under the set name dev_b_shift, so every seeded draw that is not a wording (group
+    sizes, earlier-exchange items) and every trial id equals dev_b_shift's; only "set" differs. Frozen
+    in its own manifest; dev_b_shift and MANIFEST.json are not touched."""
+    assert not MANIFEST_EXT.exists(), f"{MANIFEST_EXT} exists; dev_b_shift_ext is built once"
+    db_items, db_args = dev_b_items()
+    trials = trials_for(
+        "dev_b_shift",
+        db_items,
+        db_args,
+        dict.fromkeys(db_args, "rephrased"),
+        small_items(db_items, N_SMALL, "dev_b_shift:small"),
+        "ext",
+        held_out_only=True,
+    )
+    frozen = load("dev_b_shift")
+    assert [t["trial_id"] for t in trials] == [t["trial_id"] for t in frozen], "trials differ from dev_b_shift"
+    for t, f in zip(trials, frozen, strict=True):
+        assert (t["cls"], t["cell"], t["item_id"], t["labels"]) == (f["cls"], f["cell"], f["item_id"], f["labels"])
+        t["set"] = "dev_b_shift_ext"
+    path = SHIFT_DIR / "dev_b_shift_ext.jsonl.gz"
+    with gzip.GzipFile(path, "wb", mtime=0) as f:
+        f.write("".join(json.dumps(t, ensure_ascii=False) + "\n" for t in trials).encode())
+    ext = SHIFT_DIR / "wordings_ext.json"
+    manifest = {
+        "frozen": datetime.now(UTC).isoformat(timespec="seconds"),
+        "files": {
+            path.name: {
+                "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+                "trials": len(trials),
+                "items": len({t["item_id"] for t in trials}),
+                "by_class": dict(Counter(t["cls"] for t in trials)),
+            },
+            ext.name: {"sha256": hashlib.sha256(ext.read_bytes()).hexdigest()},
+        },
+    }
+    MANIFEST_EXT.write_text(json.dumps(manifest, indent=1) + "\n")
+    return manifest
+
+
 def verify() -> list[str]:
-    manifest = json.loads(MANIFEST.read_text())
+    files = dict(json.loads(MANIFEST.read_text())["files"])
+    if MANIFEST_EXT.exists():
+        files |= json.loads(MANIFEST_EXT.read_text())["files"]
     return [
-        name
-        for name, v in manifest["files"].items()
-        if hashlib.sha256((SHIFT_DIR / name).read_bytes()).hexdigest() != v["sha256"]
+        name for name, v in files.items() if hashlib.sha256((SHIFT_DIR / name).read_bytes()).hexdigest() != v["sha256"]
     ]
 
 
@@ -336,7 +378,7 @@ def load(name: str) -> list[dict]:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("cmd", choices=("candidates", "build", "verify"))
+    ap.add_argument("cmd", choices=("candidates", "build", "build-ext", "verify"))
     a = ap.parse_args()
     if a.cmd == "candidates":
         ids = fresh_candidates()
@@ -344,6 +386,8 @@ def main() -> None:
         print(len(ids), "fresh candidates;", Counter(_item(i).rule_applies for i in ids))
     elif a.cmd == "build":
         print(json.dumps(build(), indent=1))
+    elif a.cmd == "build-ext":
+        print(json.dumps(build_ext(), indent=1))
     else:
         bad = verify()
         print("changed:", bad or "none")

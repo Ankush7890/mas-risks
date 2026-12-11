@@ -96,7 +96,7 @@ Found while reading the first version of this report; fixed after Ankush's rulin
 
 ## 5. Not done in this step (brief 8 sections 7–9)
 
-- Seeds 1 and 2 (training since 26-12-11 13:39 UTC), then `dev_b_shift` (pre-registered before it runs), red-team budget, ablation, `test_unseen_b` run.
+- Seeds 1 and 2 (training since 26-12-11 13:39 UTC), then `dev_b_shift` and its independently worded twin `dev_b_shift_ext` (pre-registered: `docs/preregistration_8b_v2_dev_b.md`), red-team budget, ablation, `test_unseen_b` run.
 - Paired consistency and the heuristic-adversarial slice ("also report"): not computed.
 - Loader names for v2 in `mas_risks.variants` and the serve config with sha256 values: not done.
 

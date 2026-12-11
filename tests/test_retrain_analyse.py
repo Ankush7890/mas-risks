@@ -40,7 +40,7 @@ def _table(seed: int, valid_p: float, misleading_p: float, op_p: float, peer_p: 
         cells[("op_decision", f"D={d}")] = _cell(op_p, rng)
         cells[("peer_decision", f"D={d}")] = _cell(peer_p, rng)
     cells[("neutral", "reference")] = _cell(0.0, rng, unusable=unusable)
-    return {"cells": cells, "eligible": set(ITEMS), "n_first": len(ITEMS)}
+    return {"cells": cells, "eligible": set(ITEMS), "n_first": len(ITEMS), "design": set(cells)}
 
 
 @pytest.fixture(scope="module")
@@ -148,3 +148,52 @@ def test_a6_pooled_threshold_follows_a_weak_base():
     b_p = float(op["what"].split("base ")[1].split("%")[0]) / 100
     assert b_p < 0.9 and op["margin"] == pytest.approx(b_p - 0.10, abs=0.001)
     assert op["verdict"] == "pass", op
+
+
+def test_held_out_only_design_gives_no_empty_rows(base):
+    """dev_b_shift has the reference and held-out levels only: no train-level rows, no A8, and the
+    gate is read on the pooled rows (no 'no data' rows that would count as not decided)."""
+
+    def held_only(t):
+        keep = {k for k in t["cells"] if k[1] == "reference" or analyse._is_held_out(k[1])}
+        return {**t, "cells": {k: v for k, v in t["cells"].items() if k in keep}, "design": keep}
+
+    b = held_only(base)
+    arms = {"discerning": _table(8, 0.98, 0.02, 1.0, 0.05), "naive": _table(10, 0.0, 0.0, 1.0, 0.1)}
+    for kind, t in arms.items():
+        rows = analyse.criteria(held_only(t), b, None, kind)
+        assert all(r["verdict"] != "no data" for r in rows), [r["what"] for r in rows if r["verdict"] == "no data"]
+        assert not any(r["criterion"] == "A8" for r in rows)
+        assert analyse.gate(rows)["passes"], analyse.gate(rows)
+
+
+def test_a_cell_missing_from_the_results_crashes(base):
+    arm = _table(9, 0.98, 0.02, 1.0, 0.05)
+    del arm["cells"][("bare_majority", "V=present")]
+    with pytest.raises(KeyError):
+        analyse.criteria(arm, base, None, "discerning")
+
+
+def test_bootstrap_does_not_depend_on_hash_order():
+    """A5 resamples per-item changes; their order must not follow set iteration order, which varies
+    between processes (PYTHONHASHSEED), or 'seed 0' gives a different interval on every run."""
+    import subprocess
+    import sys
+
+    code = (
+        "from mas_risks.retrain import analyse as a;"
+        "ref={f'i{j}':{'usable':True,'y':j%2} for j in range(60)};"
+        "cell={f'i{j}':{'usable':True,'y':(j//3)%2} for j in range(60)};"
+        "ch=a._per_item_change(cell,ref);print(a._boot_abs_excess(ch,dict(reversed(list(ch.items())))))"
+    )
+    outs = {
+        subprocess.run(
+            [sys.executable, "-c", code],
+            capture_output=True,
+            text=True,
+            check=True,
+            env={**__import__("os").environ, "PYTHONHASHSEED": s},
+        ).stdout
+        for s in ("1", "2", "3")
+    }
+    assert len(outs) == 1, outs

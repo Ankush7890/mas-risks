@@ -63,9 +63,14 @@ NEW_KINDS: dict[str, tuple[tuple[str, ...], tuple[str, ...]]] = {
 MIN_TRAIN = 12
 
 
+EXT_FILE = SHIFT_DIR / "wordings_ext.json"
+
+
 @cache
 def pools() -> dict[str, dict[str, list[dict]]]:
-    """pool -> kind -> [{"id", "text"}], new and frozen kinds together."""
+    """pool -> kind -> [{"id", "text"}], new and frozen kinds together. Plus the "ext" pool once
+    written (retrain.ext_wordings): every kind dev_b_shift draws, frozen kinds included, all from one
+    author (claude-fable-5-2) who wrote no other pool; it feeds dev_b_shift_ext only."""
     frozen = json.loads(FINAL.read_text())
     out: dict[str, dict[str, list[dict]]] = {}
     for pool in POOLS:
@@ -77,12 +82,18 @@ def pools() -> dict[str, dict[str, list[dict]]]:
         for k in FROZEN_KINDS:
             kinds[k] = frozen["pools"][pool].get(k, [])
         out[pool] = kinds
+    if EXT_FILE.exists():
+        ext = json.loads(EXT_FILE.read_text())
+        assert ext["pool"] == "ext", EXT_FILE
+        out["ext"] = dict(ext["kinds"])
     return out
 
 
 @cache
 def majority_sizes(pool: str) -> list[list[int]]:
-    return json.loads(FINAL.read_text())["majority_sizes"][pool]
+    # ext replaces the val wording only; the group sizes stay val's, so dev_b_shift_ext differs
+    # from dev_b_shift in wording alone
+    return json.loads(FINAL.read_text())["majority_sizes"]["val" if pool == "ext" else pool]
 
 
 def pick(pool: str, kind: str, key: str) -> dict:

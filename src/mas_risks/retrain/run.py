@@ -202,7 +202,7 @@ def main() -> None:
     f = sub.add_parser("filter-fresh")
     f.add_argument("--batch", type=int, default=16)
     s = sub.add_parser("shift")
-    s.add_argument("--set", required=True, choices=("val_shift", "dev_b_shift"))
+    s.add_argument("--set", required=True, choices=("val_shift", "dev_b_shift", "dev_b_shift_ext"))
     s.add_argument("--arms", required=True)
     s.add_argument("--batch", type=int, default=16)
     s.add_argument("--limit", type=int, help="first N items only (smoke runs)")
