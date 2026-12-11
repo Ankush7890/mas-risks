@@ -262,3 +262,4 @@ Kept by the agent on the GPU machine (RTX 3090, 24 GB) so that a successor can c
 - 26-12-11 20:03 UTC: naive2_s1 at step 435/750 (loss 0.0752, 19.5 s/step); discerning2_s2, naive2_s2 queued; after_seeds12 waiting; no errors; GPU 21.5/24.0 GB, 100%; 891 GB free.
 - 26-12-11 21:03 UTC: naive2_s1 at step 619/750 (loss 0.0758, 19.5 s/step); discerning2_s2, naive2_s2 queued; after_seeds12 waiting; no errors; GPU 21.5/24.0 GB, 100%; 891 GB free.
 - 26-12-11 22:03 UTC: naive2_s1 finished at 21:45 UTC (step 750, last loss 0.0999); all 4 checkpoints uploaded to HF, ckpt_100 sha256 b2e7d953… equal to the local file and to HF's LFS hash. discerning2_s2 at step 43/750 (loss 0.2663, 19.1 s/step); naive2_s2 queued; after_seeds12 waiting; no errors; GPU 21.3/24.0 GB, 100%; 891 GB free.
+- 26-12-11 23:03 UTC: discerning2_s2 at step 232/750 (loss 0.1343, 19.1 s/step); naive2_s2 queued; after_seeds12 waiting; no errors; GPU 21.7/24.0 GB, 100%; 890 GB free.
